@@ -1,45 +1,45 @@
 {
-  "updatedAt": "2026-11-02T00:24:39.429Z",
+  "updatedAt": "2026-12-01T09:46:58.156Z",
   "schedule": {
     "코스모뷰티 서울(서울국제화장품미용박람회)": {
       "date": "2027.05.27",
       "status": "estimated",
-      "checkedAt": 1793579074637
+      "checkedAt": 1796118413816
     },
     "in-cosmetics Korea": {
       "date": "2027.07.01",
       "status": "estimated",
-      "checkedAt": 1793579075260
+      "checkedAt": 1796118414326
     },
     "K-BEAUTY EXPO KOREA": {
       "date": "2027.10.15",
       "status": "estimated",
-      "checkedAt": 1793579075850
+      "checkedAt": 1796118414966
     },
     "부산국제화장품미용박람회(BICE)": {
       "date": "2027.09.10",
       "status": "estimated",
-      "checkedAt": 1793579076371
+      "checkedAt": 1796118415433
     },
     "대구국제뷰티엑스포": {
       "date": "2027.06.11",
       "status": "estimated",
-      "checkedAt": 1793579076929
+      "checkedAt": 1796118415896
     },
     "올리브영 뷰티 기획전(다이브인페스티벌 등 시즌 세일)": {
       "date": null,
       "status": "unknown",
-      "checkedAt": 1793579077555
+      "checkedAt": 1796118416386
     },
     "코리아팩(KOREA PACK)": {
       "date": "2028.03.28",
       "status": "estimated",
-      "checkedAt": 1793579077774
+      "checkedAt": 1796118416593
     },
     "한국포장전(H-PACK)": {
       "date": "2027.10.27",
       "status": "estimated",
-      "checkedAt": 1793579078362
+      "checkedAt": 1796118417024
     }
   },
   "discovered": []
