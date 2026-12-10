@@ -1,17 +1,17 @@
 {
-  "collectedAt": "2026-12-09T05:22:29.880Z",
+  "collectedAt": "2026-12-10T09:16:32.178Z",
   "sig": {
     "climate": {
-      "score": 3,
-      "interpret": "겨울철 저온 기조 → 보습·고영양 크림 수요 우위 · 평년 기준 전망: 1개월 후(1월) 평균최고 0.2℃ · 3개월 후(3월) 평균최고 8.3℃ · 6개월 후(6월) 평균최고 28.2℃",
+      "score": 2.9,
+      "interpret": "겨울철 저온 기조 → 보습·고영양 크림 수요 우위 · 16일 단기예보 하강추세(-6.2℃, 참고용) → 보습라인 전환 고려 · 평년 기준 전망: 1개월 후(1월) 평균최고 0.2℃ · 3개월 후(3월) 평균최고 8.9℃ · 6개월 후(6월) 평균최고 28.4℃",
       "chips": [
-        "기온 5℃",
+        "기온 4.2℃",
         "PM10 —",
-        "습도 81%",
-        "UV 0.3",
-        "평년대비 +0.4℃",
-        "16일추세 -0.5℃",
-        "평년전망 1m 0.2℃/3m 8.3℃/6m 28.2℃"
+        "습도 91%",
+        "UV 0",
+        "평년대비 -1℃",
+        "16일추세 -6.2℃",
+        "평년전망 1m 0.2℃/3m 8.9℃/6m 28.4℃"
       ],
       "_sample": false
     },
@@ -39,13 +39,13 @@
       "score": 3,
       "method": "v2",
       "components": [],
-      "interpret": "뷰티미디어 4개 매체 기사 160건 수집 · 키워드 46종 언급 집계 · 축 분포 소비>기능>제형 · 최다 \"수출·메이크업·보습·더마·각질\" — 증감 축(검색·구매·수출)이 없어 점수는 중립 3.0 (네이버 키 등록 시 변화율 산출)",
+      "interpret": "뷰티미디어 4개 매체 기사 160건 수집 · 키워드 54종 언급 집계 · 축 분포 소비>제형>기능 · 최다 \"수출·메이크업·크림·더마·K뷰티\" — 증감 축(검색·구매·수출)이 없어 점수는 중립 3.0 (네이버 키 등록 시 변화율 산출)",
       "chips": [
         "기사 160건",
         "모멘텀 미측정",
-        "수출 16건",
-        "메이크업 10건",
-        "보습 6건"
+        "수출 17건",
+        "메이크업 8건",
+        "크림 5건"
       ],
       "_sample": true
     }
@@ -67,25 +67,25 @@
         "platform": "Sephora",
         "mode": "뉴스 대리",
         "ok": true,
-        "items": 77
+        "items": 79
       },
       {
         "platform": "Ulta",
         "mode": "뉴스 대리",
         "ok": true,
-        "items": 78
+        "items": 79
       },
       {
         "platform": "@cosme",
         "mode": "뉴스 대리",
         "ok": true,
-        "items": 48
+        "items": 50
       },
       {
         "platform": "샤오홍슈",
         "mode": "뉴스 대리",
         "ok": true,
-        "items": 46
+        "items": 48
       }
     ],
     "formulations": [
@@ -104,32 +104,27 @@
   "salesTrends": null,
   "salesErr": null,
   "exportTrends": null,
-  "exportErr": "auth",
+  "exportErr": "network",
   "newsTrends": [
     {
       "name": "수출",
-      "count": 16,
+      "count": 17,
       "axis": "소비"
     },
     {
       "name": "메이크업",
-      "count": 10,
+      "count": 8,
       "axis": "소비"
     },
     {
-      "name": "보습",
-      "count": 6,
-      "axis": "기능"
+      "name": "크림",
+      "count": 5,
+      "axis": "제형"
     },
     {
       "name": "더마",
-      "count": 6,
-      "axis": "소비"
-    },
-    {
-      "name": "각질",
       "count": 5,
-      "axis": "기능"
+      "axis": "소비"
     },
     {
       "name": "K뷰티",
@@ -137,12 +132,22 @@
       "axis": "소비"
     },
     {
-      "name": "크림",
+      "name": "각질",
+      "count": 4,
+      "axis": "기능"
+    },
+    {
+      "name": "오일",
       "count": 3,
       "axis": "제형"
     },
     {
-      "name": "오일",
+      "name": "보습",
+      "count": 3,
+      "axis": "기능"
+    },
+    {
+      "name": "에센스",
       "count": 3,
       "axis": "제형"
     },
@@ -152,19 +157,14 @@
       "axis": "제형"
     },
     {
-      "name": "장벽",
-      "count": 3,
-      "axis": "기능"
+      "name": "지속가능",
+      "count": 2,
+      "axis": "포맷"
     },
     {
-      "name": "앰플",
+      "name": "PDRN",
       "count": 2,
-      "axis": "제형"
-    },
-    {
-      "name": "모공",
-      "count": 2,
-      "axis": "기능"
+      "axis": "성분"
     }
   ],
   "rssFeedStatus": [
@@ -276,13 +276,6 @@
         "via": "news"
       },
       {
-        "title": "트렌디어, 해외 바이어에 K뷰티 트렌드 소개 - 주간신문씨엠엔",
-        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBoMm13cURwc0R6dExlZnFGSjBLZWpYV1FiR0lQQlkwU3JoVXVjRTJmSkdRNXVUMHJNUnNtR0l4d0FuSDFCVDRKR016NE5Va3hRMDVyUktOQmtjc0JPQ1ktbm5NOTktTU9NelF3?oc=5",
-        "date": "Thu, 01 Aug 2024 07:00:00 GMT",
-        "publisher": "트렌디어 라이브러리",
-        "via": "news"
-      },
-      {
         "title": "트렌디어AI, ‘K-뷰티 트렌드 서밋 2025’ 개막 - 코스모닝",
         "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5SLWlEWndpUVo3dzB5MnExa0tXUzZpbjByMXg2eWhSVU9UX1pYVmpYb0R1NG0wU3E1d0JNZnVYMFAtNUJiblhWaDgzZXE3NzBIM000RWNtLTE1TmVWbUNIOEVNcw?oc=5",
         "date": "Tue, 04 Nov 2025 08:00:00 GMT",
@@ -290,9 +283,16 @@
         "via": "news"
       },
       {
-        "title": "트렌디어 AI, ‘K-뷰티 트렌드 서밋 2025’ 개막 - 코스인코리아닷컴",
-        "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1mOEZJV1BnbUlORmZadVJ0V1JnVjZUa1UyMk0xMG1CMEwtUlRqM28wV2FQb2xlVDZVZElEWVdtWXhyVHBldHVjR3YxckFyLVFhYmNTalZUcnJRSmN3QUE?oc=5",
-        "date": "Mon, 03 Nov 2025 08:00:00 GMT",
+        "title": "트렌디어 AI, ‘K-뷰티 트렌드 서밋 2025’ 개막 - 약업신문",
+        "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1lc2QtZ0hBTVlWTEdpSXNwUVV1eXhra3NQclVXZjJDdEFPeEswbTdnenhsTUQyT3FWZF9lVmZWUE5oR0lwZVFOZFJhT1ZETEZSdUNvdXh5ZWVVaUgtSWRLOUdJSnZsZ3dZYmVzWnhIRVFnMU1hS0Zj?oc=5",
+        "date": "Tue, 04 Nov 2025 08:00:00 GMT",
+        "publisher": "트렌디어 라이브러리",
+        "via": "news"
+      },
+      {
+        "title": "K-뷰티, PDRN 등 임상 검증된 성분으로 ‘인기’ - 주간신문씨엠엔",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBrWlNFb0Z6QnhvZ0g1TUpWU3hGRWtIZG1GMVpiY1kyb1ZlNHY5XzB6XzhFYm1CektLZGIxbk9oRWlDZm1wNEJ6bE4tNHVpRkdLRmlyRlA3UUcwdl9QNVI3LUlQdEtMa2RuYUpn?oc=5",
+        "date": "Fri, 24 Oct 2025 07:00:00 GMT",
         "publisher": "트렌디어 라이브러리",
         "via": "news"
       },
@@ -353,13 +353,6 @@
         "via": "news"
       },
       {
-        "title": "네모인사이트, ‘위조상품 대응기술 세미나’ 참가 - 주간신문씨엠엔",
-        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1pUVljSDNNMXBZQWlCNWVRRVJmekg0R2JfYUJaOGtrcVJDWkNNNG9mYnBsZUp4ajdCcEdaX1pxV0RKeVg3NDNrZlFDanppUXoyVjcwZkFGZkIxTHlkMkZOWHVqV21wRFJ4enBv?oc=5",
-        "date": "Sun, 06 Dec 2026 06:04:19 GMT",
-        "publisher": "올리브영 인사이트 스튜디오",
-        "via": "news"
-      },
-      {
         "title": "CJ올리브영, ’26 하반기 신입사원 채용… ‘일자리 확대’ 넘어 ‘인재 육성’ 가속화 - CJ올리브영",
         "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE92WHdvWG1Uc01HOTlCdUNoZ0dGOGNHdkxydnotbnJSUWFPNGNka2RvZHBRNkYteDVFNVNySXk2d05Bbi05WEF2NjdwU09YRlhERjdlcFNUVm1NWmZrMFE?oc=5",
         "date": "Thu, 17 Sep 2026 07:00:00 GMT",
@@ -374,9 +367,9 @@
         "via": "news"
       },
       {
-        "title": "인터코스, 2027 글로벌 뷰티 트렌드 리포트 발표 - 주간신문씨엠엔",
-        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBUdklZSHV3RHU1RmpLVDNaejdLUjdhRUQ0QU5HUzhwLUxlM05IRHlyVUFJRTVjM056OE10TTlnZUtTRFBNZ1JCN3p5ZEIwazVvXzdhZWFHN1JxOE80djJvRDZsMVpOeUN6N2VJ?oc=5",
-        "date": "Tue, 02 Jun 2026 07:00:00 GMT",
+        "title": "‘온전한 나’를 향한 소비 트렌드 부상 - 주간신문씨엠엔",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9fYlJvOUJ4UloyLTB0eUZ1b2F2NHBNNW52VnBfRDJtX2ZEV2F4UUN3a0cwNjJRSlZqQTRKQnNUd2x2NlpMMXJtVzBBMXNiVlo3blRpc1JfRjVLZnJWUjY0bU5kazA4bTVZbGhr?oc=5",
+        "date": "Sat, 20 Dec 2025 08:00:00 GMT",
         "publisher": "올리브영 인사이트 스튜디오",
         "via": "news"
       },
@@ -405,6 +398,13 @@
         "title": "[팝업리뷰] 올리브영N 성수, 뷰티 트렌드의 정점과 글로벌 IP가 만나다 - kmjournal",
         "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9aVGlROXRPb2JGYmxpbHZGT3BUMXZraVdVcHN4NkRXNjRRLTFhSUpoS1lpY1N5bEZyaG03MU1hekh4dmJndUZuMlBLd3BDa2xDZjJBZVpLYmFCS2JMOUdjanFiQi1qczdMVVE?oc=5",
         "date": "Sun, 07 Dec 2025 08:00:00 GMT",
+        "publisher": "올리브영 인사이트 스튜디오",
+        "via": "news"
+      },
+      {
+        "title": "[트렌드 인사이트] 코스모닝 11월 독자의 관심기사 - 코스모닝",
+        "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBueTA4MXNad1NXLUJubURpNnY5bVZhRVFVTWk3SzVJV3F6bkpHWDRLUWFKeDJRRDV2Sl9zM0hzajJMUXFwTHpfaUtFS192V0QtRjlKX3lJTjJmZ0FnQVdCVmJWYw?oc=5",
+        "date": "Thu, 10 Dec 2026 01:59:30 GMT",
         "publisher": "올리브영 인사이트 스튜디오",
         "via": "news"
       },
@@ -451,25 +451,25 @@
         "via": "news"
       },
       {
-        "title": "[기획] 피부색도 모질도 제각각… 남미, K-뷰티 시험대로 - 매일일보",
-        "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1CMVhNQ21aOWlqSUMtdE80NHpmclFyVkY3TXRPdTRTc3pMWDVOc2dFU0VZdDBLUWVvc3pxT01LalFVRDgxRXpQTWdZZk9fWWVEVzdGWnBOc1NLZlBMbUYxdEpOSmQ?oc=5",
-        "date": "Thu, 06 Aug 2026 07:00:00 GMT",
+        "title": "대한화장품산업연구원, 서울서 글로벌 화장품 시장 동향 세미나 개최 - Traders Union",
+        "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPVThhN2htbVROeHR5aEVOTU9BVmNBbFJ0Tl85ejg4M2p0ZDhhWU5hNFFrZzNxekJwd2M0TWZDNmpuVmlhdG1ZM25qaWJTM0pfVnIxSkJRNDRwVDZydnlnUGF4cWt1TnNRdkEtQUZUUFJVWVRNRzFLdUtSakx0MWVtUzZlWlpLOVU5aGc2X0pyZ2hoQmZ5bi1qMnpn?oc=5",
+        "date": "Thu, 26 Nov 2026 08:00:00 GMT",
         "publisher": "대한화장품산업연구원",
         "via": "news"
       },
       {
-        "title": "대한화장품산업연구원 2026년 사업계획 프리뷰 - 코스모닝",
-        "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE14X2FnSHpNUkF2ZXVSRXJwT01qZHV1MlNmV1hlTzNSUEVmY2QxSGJqVk9jTEVHemdFTEZqdWxlTUNjWlJlcnBMdEhyaXVPbWJORDBVek1SeldlLWlUS25vU1lPTQ?oc=5",
-        "date": "Mon, 26 Jan 2026 08:00:00 GMT",
+        "title": "[기획] 피부색도 모질도 제각각… 남미, K-뷰티 시험대로 - 매일일보",
+        "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1CMVhNQ21aOWlqSUMtdE80NHpmclFyVkY3TXRPdTRTc3pMWDVOc2dFU0VZdDBLUWVvc3pxT01LalFVRDgxRXpQTWdZZk9fWWVEVzdGWnBOc1NLZlBMbUYxdEpOSmQ?oc=5",
+        "date": "Thu, 06 Aug 2026 07:00:00 GMT",
         "publisher": "대한화장품산업연구원",
         "via": "news"
       }
     ],
     "keywords": [
       {
-        "name": "K뷰티",
+        "name": "PDRN",
         "count": 1,
-        "axis": "소비"
+        "axis": "성분"
       },
       {
         "name": "다이소",
@@ -491,28 +491,23 @@
   "kwVolume": [
     {
       "name": "수출",
-      "count": 16,
+      "count": 17,
       "axis": "소비"
     },
     {
       "name": "메이크업",
-      "count": 10,
+      "count": 8,
       "axis": "소비"
     },
     {
-      "name": "보습",
-      "count": 6,
-      "axis": "기능"
+      "name": "크림",
+      "count": 5,
+      "axis": "제형"
     },
     {
       "name": "더마",
-      "count": 6,
-      "axis": "소비"
-    },
-    {
-      "name": "각질",
       "count": 5,
-      "axis": "기능"
+      "axis": "소비"
     },
     {
       "name": "K뷰티",
@@ -520,12 +515,22 @@
       "axis": "소비"
     },
     {
-      "name": "크림",
+      "name": "각질",
+      "count": 4,
+      "axis": "기능"
+    },
+    {
+      "name": "오일",
       "count": 3,
       "axis": "제형"
     },
     {
-      "name": "오일",
+      "name": "보습",
+      "count": 3,
+      "axis": "기능"
+    },
+    {
+      "name": "에센스",
       "count": 3,
       "axis": "제형"
     },
@@ -535,30 +540,25 @@
       "axis": "제형"
     },
     {
-      "name": "장벽",
-      "count": 3,
-      "axis": "기능"
+      "name": "지속가능",
+      "count": 2,
+      "axis": "포맷"
     },
     {
-      "name": "앰플",
+      "name": "PDRN",
       "count": 2,
-      "axis": "제형"
-    },
-    {
-      "name": "모공",
-      "count": 2,
-      "axis": "기능"
+      "axis": "성분"
     }
   ],
   "kwSurge": null,
   "kwHighFreq": null,
-  "rssText": "해피엘앤비, ‘천만불 수출의 탑’ 수상 화장품 연구개발 및 제조생산 전문기업 ㈜해피엘앤비(HAPPY L&B)가 지속적인 기술혁신과 해외시장 개척을 통해 의미 있는 수출 성과를 달성하며 글로벌 기업으로서의 경쟁력을 다시 한번 입증했다.해피엘앤비는 지난 12월 4일 서울 코엑스에서 개최된 ‘제63회 무역의 날’ 기념식을 맞아 ‘천만불 수출의 탑’을 수상했으며, 김두상 대표이사는 수출 확대와 무역 진흥에 기여한 공로를 인정받아 국무총리 표창을 수상하는 영예를 안았다.산업통상부와 한국무역협회가 개최하는 무역의 날 기념식은 해외시장 개척과 수출 증대를 통해 국가경제 발전에 기여한 (주)스킨오로, 인도 최대 유통 릴라이언스 ‘스마트 바자’ 입점 K-뷰티 전문 기업 (주)스킨오로(대표 손원)가 인도 현지법인 SW INTERNATIONAL PVT. LTD.를 통해 인도 최대 유통기업 릴라이언스 리테일(Reliance Retail)의 하이퍼마켓 체인 &#39;스마트 바자(Smart Bazaar)&#39;에 8일 공식 입점했다고 밝혔다. 인도 오프라인 뷰티 시장 공략에 본격적으로 닻을 올린 것이다.릴라이언스 리테일은 2026년 3월 기준 인도 전역에 2만 160개 매장을 운영하는 인도 1위 유통기업이다. 스킨오로가 입점한 곳은 매장 1,000여 개를 갖춘 Smart Bazaar의 K-뷰티 미용용품 특허등록 세계 1위…4건 중 1건 한국 특허 K-뷰티의 약진이 화장품 용기와 뷰티 디바이스 등 미용용품 전반의 특허 경쟁력에서도 입증됐다. 중국의 출원 물량 공세 속에서도 실제 등록 특허 점유율에서 세계 1위를 차지하며 기술의 질적 우위를 보여줬다는 분석이다.지식재산처(처장 김용선)는 최근 12년간(2014~2025년) 세계 5대 지식재산기관(IP5: 한국·미국·일본·중국·유럽)에 출원된 미용용품(기초 화장품, 색조 화장품, 화장품 용기, 미용 기기) 특허 약 11만 건을 분석한 결과, 한국 특허권자의 특허등록 점유율이 26.8%(1만2,627건)로 1위를 차지했다고 밝혔다. 조선미녀×오드 밸런스, 덴마크 코펜하겐 크리스마스 팝업 운영 에밀리 신들레브(Emili Sindlev)의 덴마크 말차 브랜드 오드 밸런스(Odd Balance)가 12월 11일부터 13일까지 구다이글로벌의 조선미녀(Beauty of Joseon)와 함께 한국 스킨케어와 말차를 함께 즐길 수 있는 크리스마스 팝업 카페를 연다.방문객들은 조선미녀 한정판 말차 음료를 맛보고, 크리스마스 선물과 특별 구성의 뷰티 세트, 오드 밸런스의 말차 제품을 구매할 수 있다. 방문객이 참여할 수 있는 다양한 행사도 열린다.서로 다른 개성을 지닌 두 브랜드가 일상 속 자기 관리와 건강한 삶, 소소한 생활 습관이라 파마리서치, 대한레이저피부모발학회서 토탈 에스테틱 솔루션 제시 파마리서치가 국내 주요 학술대회에서 대표 에스테틱 제품의 시술 전략과 임상 지견을 공유하며 학술 마케팅에 속도를 내고 있다.재생의학 전문기업 파마리서치(대표이사 손지훈)는 지난 6일 그랜드 인터컨티넨탈 서울 파르나스에서 열린 ‘제54차 대한레이저피부모발학회 추계 국제 학술대회’에 참가해 리쥬란·에버클·리쥬비엘을 중심으로 한 토탈 에스테틱 솔루션을 선보였다고 9일 밝혔다.대한레이저피부모발학회(KALDAT)는 국내 피부·미용의학 분야를 대표하는 학술 단체로, 이번 추계 학술대회에는 국내외 의료진 2,000여 명이 참석해 미용의료 분야의 토니모리 본셉, ‘2026 다이소몰 뷰티 결산’서 5관왕 차지 토니모리의 서브 브랜드 ‘본셉(BONCEPT)’이 ‘2026 다이소몰 뷰티 결산&#39;에서 5개 부문 1위를 차지했다고 9일 밝혔다. 기존 히트 제품과 올해 신제품 등 다방면에서 1위에 오르면서 다이소 대표 뷰티 브랜드로서 입지를 다졌다.다이소몰 뷰티 결산은 지난 1년간 다이소몰 뷰티 제품의 판매·리뷰 데이터를 분석해 카테고리별 베스트 상품을 선정했다. 기존에는 생활용품과 함께 ‘다이소몰 연말결산’으로 발표했으나, 올해는 뷰티 카테고리가 더욱 늘어나면서 별도 결산으로 분리하여 발표했다.본셉의 ‘비타씨 동결건조 더블샷 앰플 키트 에이블리, 벤처창업진흥 유공 대통령 표창 수상  큐텐재팬 뷰티 어워즈, 종합상 톱10 중 9개 K-뷰티  콜마비앤에이치, 농림축산식품부 장관표창 수상  세포랩, 화장품 공병 1만2366개로 크리스마스 트리 제작  애경산업, 자립준비청년 지원에 5억4000만원 상당 물품 후원  [인터뷰]남들과 다른 차별화가 경쟁력…세르본, 홈쇼핑 매출 80억원  네모인사이트, GPS·히든QR 결합한 위조상품 방지 솔루션 공개  조선미녀, 덴마크 말차 브랜드와 코펜하겐서 팝업 카페 운영  전환율 높이는 마케팅, '감'보단 '실험'  시세이도, 중국 상해 화장품 제조공장 가동중단  K-Beauty’s Next Growth Wave Emerges as Derma Beauty and Haircare Gain Ground in the U.S. K-beauty's global success has long been driven by skincare products such as sheet masks, serums and moisturizers.However, recent sales data from major U.S. e-commerce platforms suggest that the industry's next growth wave may come from derma beauty and haircare.During Amazon's Black Friday-Cyber Mon K-Beauty Toner Sales Drop 41% in China as Consumers Shift Toward High-Performance Skincare The Korean toner category experienced one of the sharpest declines among major K-Beauty segments on China's Tmall Korea Pavilion in November 2026, highlighting a broader transformation in consumer skincare behavior.Sales across the category's top 10 brands fell to 9,700 units, down 40.9% from 16,400 샤오홍슈 AI로 본 중국 뷰티 트렌드②: PDRN 급부상…성분보다 효능 따지는 中 소비자들 [편집자 주] '샤오홍슈로 본 중국 뷰티 트렌드'는 뷰티경제가 샤오홍슈 AI 분석 서비스 뎬뎬(点点)과 소비자 반응 데이터를 바탕으로 중국 뷰티 시장의 주요 트렌드를 분석하는 연재물입니다.2026년 중국 화장품 시장에서는 PDRN, 콜라겐, 펩타이드 등 기능성 성분과 시카, 세라마이드 등 피부 장벽 관리 성분이 주목받고 있다.다만 중국 소비자들은 단순히 인기 성분이 포함된 제품보다 실제 효능과 사용 경험, 가격 대비 만족도를 더욱 중요하게 평가하는 것으로 나타났다.뷰티경제가 샤오홍슈 AI 분석 서비스 뎬뎬(点点)을 활용해 분석한 결 체취 관리...각질 케어? 나에게 적합한 겨울철 바디케어 최근 오딧세이와 럽센트가 각각 신제품을 선보이며 겨울철 바디케어 시장을 공략한다. 두 제품 모두 향을 강조한 바디케어 제품이지만, 소비자에게 제공하는 가치에는 차이가 있다.오딧세이 바디워시는 체취 관리에 초점을 맞추었다. 향으로 냄새를 감소하기 보다 체취 원인 물질을 씻어내는 데 중점을 뒀다. 제품에는 땀 냄새와 발 냄새, 중년 남성의 체취 원인 물질로 알려진 노넨알 등을 세정하는 기능이 적용됐으며, 항균 효과와 여드름성 피부 완화 기능성도 갖췄다.사용 편의성도 주목된다. 바디워시 형태로 매일 사용하기 적합하며, 운동이나 골프 등 11월 티몰 K-뷰티 에센스 분석⑧: 판매량 29.9% 증가...기능성 수요 확대 [편집자 주] 뷰티경제는 2019년부터 중국 티몰(Tmall) 한국관의 K-뷰티 8개 주요 품목의 판매 데이터를 추적·분석하고 있다. 이번 기사에서는 2026년 11월 에센스 카테고리 판매 현황을 통해 중국 시장의 변화와 소비 동향을 살펴본다.TOP10 판매량 2만3000개...전년 대비 29.9% 증가",
+  "rssText": "수출 발목 잡는 해외인증, 내년 1월부터 ‘원스톱’ 해결 산업통상부 국가기술표준원(원장 직무대리 박종섭, 이하 국표원)은 12월 7일(월) SETEC 컨벤션센터에서 해외인증 지원기관 협의체 및 글로벌 시험인증기관과 합동으로 「해외인증 트렌드 2026」을 개최하였다.최근 EU는 탄소국경조정제도(CBAM, ‘26.1월 시행), 포장 및 포장폐기물 규정(PPWR, ‘26.8월 시행), 사이버복원력법(CRA, ‘26.9월 신고의무 시행)을 잇달아 시행하며 환경·디지털 분야의 인증 요건을 강화하고 있다. 또한, 동남아, 중동, 유라시아경제연합(EAEU) 등 신흥시장의 인증 요구도 함께 강화되는 추 엔코스, ‘3천만불 수출의 탑’ 수상…글로벌 K뷰티 제조 경쟁력 입증 화장품 ODM 전문기업 엔코스(ANCORS)가 제63회 무역의 날을 맞아 ‘3,000만 달러 수출의 탑’을 수상했다. 스킨케어와 하이드로겔 분야에서 축적한 제품 개발 역량과 생산·품질 경쟁력을 바탕으로 해외 사업을 확대한 성과다.K뷰티에 대한 글로벌 관심이 높아지는 가운데 엔코스는 브랜드의 아이디어를 제품으로 구현하는 제조 파트너로서 입지를 넓히고 있다.엔코스는 소비자 반응과 국가별 선호 제형을 분석해 고객 브랜드에 제품을 제안하고, 연구개발부터 생산까지 연결하는 ‘뷰티 파운드리(Beauty Foundry)’ 모델을 지향한다. 아마 로레알 그룹, CDP 환경평가에서 세계 유일 11년 연속 AAA 등급 획득 로레알 그룹(이하 로레알)이 국제 지속가능경영 평가 기관인 탄소정보공개프로젝트(이하 CDP, Carbon Disclosure Project)에서 환경 정보 공개의 투명성과 글로벌 환경 리더십을 인정받아 11년 연속 AAA 등급을 획득했다. 로레알은 11년 연속 AAA 등급을 획득한 세계 유일의 기업이다.로레알이 2025년 달성한 주요 성과로는 ▲직접 운영하는 사업장 및 매장의 재생에너지 100% 달성 ▲2019년 대비 사업장 운영에 따른 직·간접 온실가스 배출량(스코프 1·2) 총량 기준 58% 감축 ▲제품 포뮬러 및 패키징에 사용 2027 세계시장 키워드 ‘인공지능‧현지화‧K-소비재’ 산업통상부(장관 김정관)와 대한무역투자진흥공사(이하 코트라, 사장 강경성)는 ‘2027 세계시장 진출전략 설명회’에서 10개 권역별 해외시장 기회와 진출방안을 제시했다. 12월 8일 서울 파르나스호텔에서 개최된 제28회 설명회에서는 유명희 고려대 국제대학원 특임교수(전 통상교섭본부장)의 ‘통상환경 변화와 세계경제 전망’에 대한 기조연설에 이어 코트라 10개 해외지역본부장 전원이 연사로 나섰다.올해 세진회는 수출 1조 달러 달성을 기념해 ‘세계시장 진출전략 주간’으로 확대 개최된다. 8일 본 설명회에 이어 9일에는 코트라 본사에서 대 스킨1004, 명동 플래그십 3주년 맞아 연말 고객 감사 이벤트 글로벌 뷰티 밸류체인 기업 크레이버코퍼레이션(이하 크레이버, 대표 전항일)이 전개하는 원료주의 스킨케어 브랜드 스킨1004(스킨천사)가 명동 플래그십 스토어 오픈 3주년과 연말 시즌을 맞아 국내외 고객을 위한 특별한 브랜드 이벤트를 진행한다. 오는 12일부터 13일까지 이틀간 명동 플래그십 스토어에서 진행되는 이번 행사는 고객 참여형 체험 프로그램과 다양한 쇼핑 혜택을 통해 스킨1004의 제품과 브랜드를 더욱 다채롭게 경험할 수 있도록 기획됐다.이번 행사는 ‘피부와 마음을 재충전하는 빛나는 연말’을 테마로, 한 해를 돌아보고 새로운 필립스, 네이버 ‘홀리데이+세일’ 참여…연말 선물 인기 품목 할인 헬스 테크놀로지 분야 선도 기업 ㈜필립스코리아(대표: 최낙훈)가 연말 쇼핑 시즌을 맞아 네이버 ‘홀리데이+세일’에 참여해 오는 24일까지 전기면도기, 음파전동칫솔, 헤어드라이어 등 주요 퍼스널 헬스 제품을 최대 63% 할인 판매한다.필립스는 이번 프로모션에서 프리미엄 전기면도기 ‘i9000 프레스티지(XP9213/73)’를 36% 할인된 가격에 선보이고, ‘S3000 전기면도기·코털 트리머 세트(S3243/12+NT1650/16)’에는 63% 할인율을 적용한다. 이 밖에도 다른 전기면도기 모델 '초격차' 올리브영 vs '후발주자' 무신사, 정면충돌  뷰티 브랜드, 소비자 접점 넓히는 방법도 제각각  코스메카코리아, K-뷰티 수요 확대에 공급망 정비  롬앤 한올브로우카라, 큐텐 메가 뷰티 어워즈 종합 1위  더후 APEC 국빈세트, '2026 굿디자인 어워드' 동상 수상  아마존 블프 휩쓴 K-뷰티, 흥행 열쇠는 '검색'  외국인 고객 잡는 K-뷰티, '검색 의도'에 주목  미국화장품협회, 전미 대외무역위원회연합 동참  ‘도브’가 4년 연속 ‘슈퍼볼’서 광고하는 이유는..  해피엘앤비, 천만불 수출의 탑 수상  “우리쌀의 변신, 한 잔의 명주로”… 포항시, ‘전통주 빚기 클래스’ 호응 식습관 변화로 쌀 소비량이 해마다 줄어드는 가운데, 경북 포항시가 우리쌀의 고부가가치 활용법을 알리고 전통 발효 식문화를 생활 속으로 끌어들이기 위한 맞춤형 체험 교육에 나섰다.포항시는 지난 8일부터 오는 22일까지 포항시농업기술센터 농산물가공교육장에서 ‘2026 우리쌀로 빚는 전통주 클래스’를 운영한다고 10일 밝혔다.지역 농업인과 시민 24명이 참여해 총 5회에 걸쳐 진행되는 이번 강좌는 단순한 이론 전달을 넘어 쌀과 누룩을 활용해 직접 술을 빚어보는 현장 실습 중심으로 구성됐다.이번 교육에는 지역 전통주 전문가인 신수정 청목주 의성군, 보건소 통합돌봄 우수기관 선정… 보건복지부 장관 표창 경북 의성군이 농촌 지역에 최적화된 방문의료·통합돌봄 체계를 구축한 공로로 정부 포상을 받았다.의성군은 지난 9일 서울 피스앤파크컨벤션에서 열린 보건복지부 주최·한국건강증진개발원 주관 ‘2026년 보건소 통합돌봄 우수사례 공유회’에서 우수기관으로 선정돼 보건복지부 장관 표창을 수상했다고 10일 밝혔다.군은 초고령화와 넓은 면적, 의료 자원 부족이라는 농촌의 구조적 한계를 극복하기 위해 공공의료 인프라를 중심으로 민간 의료기관과 협업하는 수요자 중심 방문의료 체계를 안착시킨 점에서 높은 평가를 받았다.특히 읍·면 단위 보건지소와 마을 “올겨울 한파 걱정 덜었습니다”… 청도읍 지역사회보장협의체, 취약계층 20가구에 방한용품 전달 본격적인 겨울 한파가 찾아온 가운데, 경북 청도군 청도읍 민관 협력 복지 기구가 지역 내 어려운 이웃들의 겨울나기를 돕기 위해 발 벗고 나섰다.청도읍 지역사회보장협의체는 지난 9일 지역 저소득 취약계층 20가구를 직접 방문해 방한용품 꾸러미를 전달하고 안부를 확인했다고 10일 밝혔다.이번 나눔은 지역 주민과 기업, 단체 등이 자발적으로 기탁한 성금으로 운영되는 ‘함께모아 행복금고’ 특화사업의 일환으로 추진됐다. 기온이 급격히 떨어지는 겨울철, 난방비 부담과 추위에 취약한 독거노인과 중증장애인 등 저소득 가구가 건강하고 안전하게 계절 대구 수성구, 사회연대경제 활성화 유공 대구시장 표창 수상 대구 수성구가 대구시 주관 ‘2026년 사회연대경제 활성화 유공’ 포상에서 기관 부문 대구광역시장 표창을 받는다.수성구는 10일 한 해 동안 지역 사회연대경제 활성화와 공공구매 판로 확대에 기여한 공로를 인정받아 수상 기관으로 선정됐다고 밝혔다.이번 포상은 사회적 가치를 실현하는 지역 기업의 성장 환경을 조성한 우수 구·군과 공무원을 격려하기 위해 마련됐으며, 기관 2곳과 공무원 4명 등 총 6점의 표창이 수여된다.수성구는 사회연대경제기업의 지속 가능한 성장과 자립 기반을 다지기 위해 △공공구매 실행체계 구축 △정부 공모사업 참여 하수 찌꺼기 96.6% 걸러내고, 수돗물은 최첨단 막여과로… 경산시, ‘물 관리 전국 1위’ 일궜다 경북 경산시가 하수 처리부터 수돗물 공급에 이르는 ‘물 관리 전 과정’에서 전국 최고 수준의 행정 역량을 입증했다.경산시는 기후에너지환경부가 주관한 ‘2026년도 공공하수도 운영·관리 실태점검’에서 우수기관으로 선정돼 포상금 600만원을 받는다.전국 80개 지자체를 대상으로 공통·운영관리 등 4개 분야 35개 항목과 소규모 하수도 분야 9개 항목을 정밀 평가한 결과, 경산시는 소규모 하수도 분야에서 전국 66개 지자체 중 최고점인 37점을 기록하며 당당히 전국 1위에 올랐다.경산시는 그동안 농촌 지역 ",
   "climateTrend": {
     "trend16": {
-      "week1": 6.5,
-      "week2": 6.1,
-      "delta": -0.5
+      "week1": 6.8,
+      "week2": 0.6,
+      "delta": -6.2
     },
-    "deviation": 0.4
+    "deviation": -1
   }
 }
