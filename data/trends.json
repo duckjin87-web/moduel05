@@ -1,17 +1,17 @@
 {
-  "collectedAt": "2026-12-11T10:48:50.496Z",
+  "collectedAt": "2026-12-12T10:54:52.225Z",
   "sig": {
     "climate": {
-      "score": 3.3,
-      "interpret": "겨울철 저온 기조 → 보습·고영양 크림 수요 우위 · 평년 대비 +2℃ → 시즌 조기 진입 가능성 · 16일 단기예보 하강추세(-3.3℃, 참고용) → 보습라인 전환 고려 · 평년 기준 전망: 1개월 후(1월) 평균최고 0.7℃ · 3개월 후(3월) 평균최고 9.9℃ · 6개월 후(6월) 평균최고 29.2℃",
+      "score": 2.9,
+      "interpret": "겨울철 저온 기조 → 보습·고영양 크림 수요 우위 · 16일 단기예보 하강추세(-4.7℃, 참고용) → 보습라인 전환 고려 · 평년 기준 전망: 1개월 후(1월) 평균최고 1.2℃ · 3개월 후(3월) 평균최고 10.8℃ · 6개월 후(6월) 평균최고 29.8℃",
       "chips": [
-        "기온 3.7℃",
+        "기온 2.6℃",
         "PM10 —",
-        "습도 79%",
+        "습도 53%",
         "UV 0",
-        "평년대비 +2℃",
-        "16일추세 -3.3℃",
-        "평년전망 1m 0.7℃/3m 9.9℃/6m 29.2℃"
+        "평년대비 +0.5℃",
+        "16일추세 -4.7℃",
+        "평년전망 1m 1.2℃/3m 10.8℃/6m 29.8℃"
       ],
       "_sample": false
     },
@@ -39,13 +39,13 @@
       "score": 3,
       "method": "v2",
       "components": [],
-      "interpret": "뷰티미디어 4개 매체 기사 160건 수집 · 키워드 54종 언급 집계 · 축 분포 소비>제형>기능 · 최다 \"수출·메이크업·향수·크림·앰플\" — 증감 축(검색·구매·수출)이 없어 점수는 중립 3.0 (네이버 키 등록 시 변화율 산출)",
+      "interpret": "뷰티미디어 4개 매체 기사 160건 수집 · 키워드 53종 언급 집계 · 축 분포 소비>제형>기능 · 최다 \"수출·메이크업·향수·크림·앰플\" — 증감 축(검색·구매·수출)이 없어 점수는 중립 3.0 (네이버 키 등록 시 변화율 산출)",
       "chips": [
         "기사 160건",
         "모멘텀 미측정",
-        "수출 14건",
+        "수출 13건",
         "메이크업 10건",
-        "향수 5건"
+        "향수 6건"
       ],
       "_sample": true
     }
@@ -67,13 +67,13 @@
         "platform": "Sephora",
         "mode": "뉴스 대리",
         "ok": true,
-        "items": 78
+        "items": 80
       },
       {
         "platform": "Ulta",
         "mode": "뉴스 대리",
         "ok": true,
-        "items": 79
+        "items": 80
       },
       {
         "platform": "@cosme",
@@ -116,7 +116,7 @@
   "newsTrends": [
     {
       "name": "수출",
-      "count": 14,
+      "count": 13,
       "axis": "소비"
     },
     {
@@ -126,7 +126,7 @@
     },
     {
       "name": "향수",
-      "count": 5,
+      "count": 6,
       "axis": "소비"
     },
     {
@@ -140,27 +140,12 @@
       "axis": "제형"
     },
     {
-      "name": "오일",
-      "count": 3,
-      "axis": "제형"
-    },
-    {
-      "name": "에센스",
-      "count": 3,
-      "axis": "제형"
-    },
-    {
-      "name": "각질",
-      "count": 3,
-      "axis": "기능"
-    },
-    {
-      "name": "더마",
+      "name": "퍼퓸",
       "count": 3,
       "axis": "소비"
     },
     {
-      "name": "세럼",
+      "name": "오일",
       "count": 3,
       "axis": "제형"
     },
@@ -171,6 +156,21 @@
     },
     {
       "name": "올리브영",
+      "count": 2,
+      "axis": "소비"
+    },
+    {
+      "name": "튜브",
+      "count": 2,
+      "axis": "포맷"
+    },
+    {
+      "name": "유튜브",
+      "count": 2,
+      "axis": "소비"
+    },
+    {
+      "name": "K뷰티",
       "count": 2,
       "axis": "소비"
     }
@@ -251,7 +251,7 @@
       {
         "title": "화장품신문 (Beautynury.com) :: [뷰티누리×트렌디어] 2027 스킨케어 트렌드 5가지, 윤곽·회복 케어에 주목 - 뷰티누리",
         "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9wMFB3QjVDOVZFRDQtYmZwNko3d3NnZmdVYkpFNV9KUTczb1lXd1FmekF3cVR5b0R4bFNtQi1KXzBBb05uOEpXSWZ4WndER0N1OGU1by1hUVQ1WWp3MlVF?oc=5",
-        "date": "Wed, 02 Dec 2026 08:00:00 GMT",
+        "date": "Wed, 09 Dec 2026 08:00:00 GMT",
         "publisher": "트렌디어 라이브러리",
         "via": "news"
       },
@@ -285,7 +285,7 @@
       },
       {
         "title": "트렌디어AI, ‘K-뷰티 트렌드 서밋 2025’ 개막 - 코스모닝",
-        "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5SLWlEWndpUVo3dzB5MnExa0tXUzZpbjByMXg2eWhSVU9UX1pYVmpYb0R1NG0wU3E1d0JNZnVYMFAtNUJiblhWaDgzZXE3NzBIM000RWNtLTE1TmVWbUNIOEVNcw?oc=5",
+        "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQUzIyV3Q4MFVnaTRoWXdCbEJiZGFxLXpySS1mLWF6dE1lQjYwMXBJN243Sm1maUN3RElsNVJlM05ldkYweXFLWlhhTURWVi1tWUlkN1JGTmtONUJHX3V5YzktNFEwQTVaVUg4X3hwVnhxVU82Rl81N284NVJxdjlCeUlR?oc=5",
         "date": "Tue, 04 Nov 2025 08:00:00 GMT",
         "publisher": "트렌디어 라이브러리",
         "via": "news"
@@ -361,9 +361,9 @@
         "via": "news"
       },
       {
-        "title": "CJ올리브영, ’26 하반기 신입사원 채용… ‘일자리 확대’ 넘어 ‘인재 육성’ 가속화 - CJ올리브영",
-        "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE92WHdvWG1Uc01HOTlCdUNoZ0dGOGNHdkxydnotbnJSUWFPNGNka2RvZHBRNkYteDVFNVNySXk2d05Bbi05WEF2NjdwU09YRlhERjdlcFNUVm1NWmZrMFE?oc=5",
-        "date": "Thu, 17 Sep 2026 07:00:00 GMT",
+        "title": "2026 올리브영 채용 설명회에서 가장 많이 나온 질문들 - CJ올리브영",
+        "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNOURHamlzZy1uN3ZOSThwMklWeHppV3FlYUEtSlNGVm9nc1YyVTNqTktJT0RCSlJRdDR6VUh2c1dSbGJ0RmVGWFZrY3hZalNET3VsdjdFdG1uWlI1V3BNZ2c1WlpJX2ltSW1tZ1p0cU1jTUtfTTgxY1h0NTNsaDJJVmFORFZ5UThzM1htTDdTdUVjWWNBUzN6Q293d0dOQQ?oc=5",
+        "date": "Tue, 29 Sep 2026 07:00:00 GMT",
         "publisher": "올리브영 인사이트 스튜디오",
         "via": "news"
       },
@@ -382,16 +382,16 @@
         "via": "news"
       },
       {
-        "title": "올리브영, 뷰티&amp;헬스 분석 ‘트렌드 리포트’ 펴낸다 - 코스모닝",
-        "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFAzLVdkYnRibHh0Sm1sTndpcWotRlBBTC1RM1IxM1pQX3V2ZU5vMlRvYzdmT09TNlpEVXg1TlJiR1BtYjQ3eXB0SnU5OXp4Wk8yM0dGQzlwSmh5NS1TenhYUHBCdw?oc=5",
-        "date": "Tue, 14 Oct 2025 07:00:00 GMT",
+        "title": "CJ올리브영, ’26 하반기 신입사원 채용… ‘일자리 확대’ 넘어 ‘인재 육성’ 가속화 - CJ올리브영",
+        "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE92WHdvWG1Uc01HOTlCdUNoZ0dGOGNHdkxydnotbnJSUWFPNGNka2RvZHBRNkYteDVFNVNySXk2d05Bbi05WEF2NjdwU09YRlhERjdlcFNUVm1NWmZrMFE?oc=5",
+        "date": "Thu, 17 Sep 2026 07:00:00 GMT",
         "publisher": "올리브영 인사이트 스튜디오",
         "via": "news"
       },
       {
-        "title": "‘온전한 나’를 향한 소비 트렌드 부상…CJ올리브영, '2026 트렌드 키워드’ 발표 - CJ올리브영",
-        "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1XZUFERlZHV1FWMl9aRzhGMFdvaW9kd2MtR1UxNXMzQ0lpd1RaZTBuTk5MOG9HSV9jbXAyNHJfc0xiWkxzN1lXQmtZZ1FrOUZuUm9NWWhJOEtiMVlp?oc=5",
-        "date": "Fri, 19 Dec 2025 08:00:00 GMT",
+        "title": "올리브영, 뷰티&amp;헬스 분석 ‘트렌드 리포트’ 펴낸다 - 코스모닝",
+        "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFAzLVdkYnRibHh0Sm1sTndpcWotRlBBTC1RM1IxM1pQX3V2ZU5vMlRvYzdmT09TNlpEVXg1TlJiR1BtYjQ3eXB0SnU5OXp4Wk8yM0dGQzlwSmh5NS1TenhYUHBCdw?oc=5",
+        "date": "Tue, 14 Oct 2025 07:00:00 GMT",
         "publisher": "올리브영 인사이트 스튜디오",
         "via": "news"
       },
@@ -410,9 +410,9 @@
         "via": "news"
       },
       {
-        "title": "[공간혁신] 1억9000만건 구매데이터로 보는 K-뷰티 트렌드…CJ올리브영, ‘2026 올리브영 어워즈’ 공개 - 뉴스스페이스",
-        "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1xc3NvcHVnMFRSVzJoME9OV1N5VHdTWTR5V2NSZXMtRVItRVhoRTFIVEJCZXBFYi1xbnNCWE9pM3psR2pMYU53Q1lWOGVrTS1TWUVqQzdyRmNueE0tUGJQTQ?oc=5",
-        "date": "Sun, 29 Nov 2026 08:00:00 GMT",
+        "title": "올리브영, '2026 어워즈' 발표…글로벌·웰니스 강화해 K뷰티 트렌드 선도 - 전자신문",
+        "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE8tcFFPbS0zVEZ4b3BwazQ0Y2JoT2w3TGJIY01ORmhSS1NvQVNpM3RWLUMtTGJYVkx6cndkZThEcmN5QjdQX0l3Mm9VdVU0dw?oc=5",
+        "date": "Sun, 29 Nov 2026 00:19:42 GMT",
         "publisher": "올리브영 인사이트 스튜디오",
         "via": "news"
       },
@@ -424,9 +424,9 @@
         "via": "news"
       },
       {
-        "title": "화장품 수출·안전성 평가도 AI 시대... 연구원, '코스뷰AI' 공개 - 시장경제신문",
-        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9IbDFzWkRyVUcySExTTmJfV1BOcHNTZVlTNWNnQlZHX3Z5SUhVZ09MWU9ONHhMb1lENFotck0wNTRmVDlBZmF4TlpFTmgxVEw5M1lUbUZBek9HT3BEVWFlVnZfNzBIYW0tNXhhUEg5dWE?oc=5",
-        "date": "Thu, 26 Nov 2026 08:00:00 GMT",
+        "title": "“피부특성 분석부터 원료 국산화까지”... K뷰티 글로벌 경쟁력 높인다 - 시장경제신문",
+        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5FN0w1Z2JmaUszOFg2alB4SEhRZG5vck5fWGlEZzFIeEZyQWJCWDJKdHZhb1E2R0tOQ0FyanZjOW1hMkdEZTFSMkNkMGlBZmNTSXFHOGdlYm5vQldMdmdYcE9nT0NwN21TdWg1RlgtSmc?oc=5",
+        "date": "Thu, 26 Nov 2026 09:23:28 GMT",
         "publisher": "대한화장품산업연구원",
         "via": "news"
       },
@@ -445,13 +445,6 @@
         "via": "news"
       },
       {
-        "title": "생성형 AI 활용한 피부 데이터 분석 전략 공개 - 주간신문씨엠엔",
-        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBpMmNCRkNGSWFhRHl4dnBrbHFWZk5iUHFuNG1yTjVMZ0Q4Tm5IeVByV0dXaThkbW1zcFJERzl1Z0ZnWjRSY3Raa1hoNEtQQmJITlAxaUJmVVhmQzUzUWNvOWZWVk5qU1VkaE1V?oc=5",
-        "date": "Mon, 14 Sep 2026 07:00:00 GMT",
-        "publisher": "대한화장품산업연구원",
-        "via": "news"
-      },
-      {
         "title": "브라질 규제 장벽 돌파 - 뷰티누리",
         "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1xSjRNSi1QdlRjTncwd1JVY0xsZ1Rlbk9CS3pONFQtSWJUX3c2RVBfM1JwVy1UWldIenZqZTBHbzRueFpXRW92UkxxNmJwcHpCWHh3aGxKWlByMmFlZldj?oc=5",
         "date": "Tue, 24 Mar 2026 07:00:00 GMT",
@@ -466,14 +459,26 @@
         "via": "news"
       },
       {
-        "title": "[기획] 피부색도 모질도 제각각… 남미, K-뷰티 시험대로 - 매일일보",
-        "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1CMVhNQ21aOWlqSUMtdE80NHpmclFyVkY3TXRPdTRTc3pMWDVOc2dFU0VZdDBLUWVvc3pxT01LalFVRDgxRXpQTWdZZk9fWWVEVzdGWnBOc1NLZlBMbUYxdEpOSmQ?oc=5",
-        "date": "Thu, 06 Aug 2026 07:00:00 GMT",
+        "title": "화장품 수출·안전성 평가도 AI 시대... 연구원, '코스뷰AI' 공개 - 시장경제신문",
+        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9IbDFzWkRyVUcySExTTmJfV1BOcHNTZVlTNWNnQlZHX3Z5SUhVZ09MWU9ONHhMb1lENFotck0wNTRmVDlBZmF4TlpFTmgxVEw5M1lUbUZBek9HT3BEVWFlVnZfNzBIYW0tNXhhUEg5dWE?oc=5",
+        "date": "Thu, 26 Nov 2026 08:00:00 GMT",
+        "publisher": "대한화장품산업연구원",
+        "via": "news"
+      },
+      {
+        "title": "생성형 AI 활용한 피부 데이터 분석 전략 공개 - 주간신문씨엠엔",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBpMmNCRkNGSWFhRHl4dnBrbHFWZk5iUHFuNG1yTjVMZ0Q4Tm5IeVByV0dXaThkbW1zcFJERzl1Z0ZnWjRSY3Raa1hoNEtQQmJITlAxaUJmVVhmQzUzUWNvOWZWVk5qU1VkaE1V?oc=5",
+        "date": "Mon, 14 Sep 2026 07:00:00 GMT",
         "publisher": "대한화장품산업연구원",
         "via": "news"
       }
     ],
     "keywords": [
+      {
+        "name": "K뷰티",
+        "count": 2,
+        "axis": "소비"
+      },
       {
         "name": "수출",
         "count": 2,
@@ -499,7 +504,7 @@
   "kwVolume": [
     {
       "name": "수출",
-      "count": 14,
+      "count": 13,
       "axis": "소비"
     },
     {
@@ -509,7 +514,7 @@
     },
     {
       "name": "향수",
-      "count": 5,
+      "count": 6,
       "axis": "소비"
     },
     {
@@ -523,27 +528,12 @@
       "axis": "제형"
     },
     {
-      "name": "오일",
-      "count": 3,
-      "axis": "제형"
-    },
-    {
-      "name": "에센스",
-      "count": 3,
-      "axis": "제형"
-    },
-    {
-      "name": "각질",
-      "count": 3,
-      "axis": "기능"
-    },
-    {
-      "name": "더마",
+      "name": "퍼퓸",
       "count": 3,
       "axis": "소비"
     },
     {
-      "name": "세럼",
+      "name": "오일",
       "count": 3,
       "axis": "제형"
     },
@@ -556,17 +546,32 @@
       "name": "올리브영",
       "count": 2,
       "axis": "소비"
+    },
+    {
+      "name": "튜브",
+      "count": 2,
+      "axis": "포맷"
+    },
+    {
+      "name": "유튜브",
+      "count": 2,
+      "axis": "소비"
+    },
+    {
+      "name": "K뷰티",
+      "count": 2,
+      "axis": "소비"
     }
   ],
   "kwSurge": null,
   "kwHighFreq": null,
-  "rssText": "신세계V 연말 결산 ‘뷰티 베스트 어워즈’ 진행 신세계인터내셔날의 자체 디지털 플랫폼 신세계V(SHINSEGAE V)는 이달 말까지 ‘2026 뷰티 베스트 어워즈’를 열고 연말 쇼핑 수요 공략에 나선다고 11일 밝혔다.이번 행사는 한 해 동안의 뷰티 소비 트렌드를 결산하고 고객들에게 풍성한 구매 혜택을 제공하기 위해 마련됐다. 행사 기간 브랜드별 중복 할인이 가능한 10% 쇼핑백 쿠폰 또는 10% 더블 쿠폰을 제공하며, 일부 상품은 최대 55% 할인 판매한다. 브랜드와 구매 금액대에 따라 다양한 사은품도 증정한다.신세계V는 이번 어워즈를 통해 니치 향수부터 프래그런스, 메이크업, 폴앤조보떼, ‘아로마 핸드 솝’ 프렌치 감성 뷰티 브랜드 폴앤조 보떼(PAUL & JOE BEAUTÉ)가 데일리 핸드워시 &#39;아로마 핸드 솝&#39;을 12월 1일 출시했다.풍부한 수분감을 지닌 거품이 손을 깨끗하게 세정하고 은은한 향을 남기는 이번 신제품은 ▲은은한 플로럴 시트러스 계열의 ‘오렌지 플라워’ ▲신선하고 상큼한 그린 계열의 ‘시트러스 그린’ ▲편안하면서도 차분한 우디 계열의 ‘우디 머스크’까지 기분과 취향에 따라 선택할 수 있는 감미로운 세 가지 향으로 출시된다. 특히 동일한 향을 지닌 ‘핸드 케어 크림’과 함께 사용하면 촉촉함과 은은한 잔향을 세화피앤씨, 중부유럽 메인스트림 화장품 시장 집중 공략 세화피앤씨가 중부유럽 메인스트림 화장품 시장을 집중 공략한다.뷰티·헤어케어 코스닥기업 세화피앤씨(대표 이훈구)는 자사의 헤어케어 브랜드 모레모가 오는 2027년 3~4월경 유럽 최대 드럭스토어 체인 &#39;DM&#39;(dm-drogerie markt)의 슬로바키아 약 160개 오프라인 매장에 공식 입점한다고 10일 밝혔다.이번에 슬로바키아 DM 매장에 입점하는 품목은 글로벌 시장에서 제품력을 검증받은 모레모의 핵심 베스트셀러 라인업이다. 모레모 리페어샴푸 R(300ml)을 비롯해 모레모 앰플 워터트리트먼트 미라클 100(200m CJ올리브영, 쇼핑·체험·휴식 함께 즐기는 ‘제주연북로점’ 오픈 CJ올리브영(이하 올리브영)이 제주시 연북로에 쇼핑공간과 라운지, 산책로까지 갖춘 ‘올리브영 제주연북로점’을 오픈했다고 11일 밝혔다.제주연북로점은 도민의 일상과 제주를 찾는 내·외국인 관광객 수요를 모두 아우르는 새로운 랜드마크 매장이다. 제주특별자치도관광협회에 따르면 올해 11월 누계 제주 입도 관광객은 약 1276만 명을 기록했으며, 이 가운데 외국인 관광객은 약 241만 명인 것으로 나타났다. 이처럼 관광객 유입이 꾸준히 이어지는 가운데 올리브영은 제주시 동서 출퇴근과 일상 이동이 집중되고 주요 주거·상업 지역을 잇는 연북로 콩밭 통째로 담은 원료주의 ‘믹순’, 홍현희 ‘무(無)속인’서 프로모션 스킨케어 브랜드 믹순(mixsoon)이 유튜브 커머스 예능 ‘무(無)속인 홍현희’와 협업해 공식 자사몰에서 7일간 특별 프로모션을 진행한다고 밝혔다.‘무(無)속인’은 방송인 홍현희가 다양한 브랜드를 찾아 제품을 직접 살펴보고, 브랜드 관계자와 가격 협상을 통해 특별한 구매 혜택을 이끌어내는 커머스형 웹예능이다. 이번 믹순 편에서 홍현희는 믹순을 전개하는 파켓의 황주업 대표를 만나 브랜드 철학과 주요 제품을 소개받고, 특별 할인 혜택을 협의했다.이번 협업에서는 ‘홍현희 PICK 무(無)속인 한정 기획세트’를 선보인다. 기획세트는 믹순 제주대-㈜머지랩, 제주 화장품산업 경쟁력 강화 업무협약 체결 제주대학교(총장 양덕순) 넥스트젠코스메틱사업단·바이오산업AI혁신사업단과 상품기획 전문기업 ㈜머지랩(대표이사 이동현)은 12월 10일 제주 바이오·화장품산업 활성화 및 고부가가치 상품 개발을 위한 업무협약(MOU)을 체결했다.이번 협약은 제주대학교가 보유한 기업 샌드박스 연구공간 Co-Lab과 인공지능 기반 후보물질 탐색 시스템 BioCosmo-AI™를 ㈜머지랩의 상품기획 및 사업화 역량과 연계해 시장 수요 발굴부터 기능성 소재 개발, 제품기획, 시제품 제작 및 시장 진출까지 이어지는 전주기 산학협력 체계를 구축하기 위해 마련됐다. 내년 수출 1조  코리아나화장품 라비다, 국제백신연구소 15년 연속 후원  LG생활건강, 비만치료 경험자 대상 피부 탄력 연구  20세 미만 인공선탠 사용 흑색종 위험 47% ↑  K-뷰티 200억 달러 수출 시대 성큼  미국 뉴스킨, 민간투자그룹이 3.2억달러 조건 인수  중국 하이난, 글로벌 화장품 신제품 유치 나선다  조향사의 컬렉션 꼬네(CO:NEZ), 홀리데이 향수·바디 기프트 제안  '초격차' 올리브영 vs '후발주자' 무신사, 정면충돌  뷰티 브랜드, 소비자 접점 넓히는 방법도 제각각  코스메카코리아, K-뷰티 수요 확대에 공급망 정비  LG생활건강, '비만치료 후 안티에이징' 시장 가능성 탐색 LG생활건강이 비만치료제(GLP-1) 확산이 가져올 새로운 안티에이징 시장을 공략한다.그동안 화장품업계의 안티에이징 시장은 자연 노화(Aging), 광노화(Photo-aging), 피부 장벽 손상, 갱년기에 따른 피부 변화 관리에 초점이 맞춰져 있었다.그러나 최근 GLP-1 계열 비만치료제 사용이 늘면서 급격한 체중 감량 이후 나타나는 피부 탄력 저하와 얼굴 볼륨 감소가 새로운 과제로 부상하고 있다.LG생활건강의 프리미엄 화장품 브랜드 오휘(OHUI)는 GLP-1 계열 비만치료제 투여 후 피부 탄력 저하를 경험한 성인 30명을 대상 K-뷰티, 14억 인도 시장 공략 탄력… 전용 산단·경협 확대 K-뷰티가 14억 인구의 인도 시장에서 꾸준한 성장세를 이어가는 가운데, 현지 시장을 적극적으로 공략할 수 있는 우호적인 환경이 조성되고 있다.정부차원의 한·인도 경제협력이 확대되는 가운데 인도 내 한국기업 전용 산업단지 조성도 추진되면서 현지 생산과 유통 기반 구축에 대한 기대가 커지고 있기 대문이다.한국무역협회는 최근 산업통상자원부, 주한인도상공회의소(ICCK)와 공동으로 '2026 한·인도 비즈니스 포럼'을 개최하고 양국 간 경제협력 확대 방안을 논의했다.현재 한국과 인도의 교역 규모는 256억 달러 수준이다. 양국은 2030 성주군, 2026년 성주지역자활센터 자활가족한마당 개최 성주군은 12월 10일 성주문환예술회관 별고을아트센터 소강당에서 자활사업 참여자와 사회서비스 종사자, 사회복지시설 및 유관기관 관계자 등 180여 명이 참석한 가운데 「2026년 성주지역자활센터 자활가족한마당」을 개최했다.행사에는 허윤홍 부군수를 비롯한 김종식 성주군의회 의장과 군의회 의원들이 참석해 자활사업 참여자와 사회서비스 종사자들을 격려하고 행사의 의미를 함께 나눴다.행사는 한 해 동안 추진한 자활사업의 성과를 공유하고, 자활사업 참여자와 사회서비스 종사자들의 노고를 격려하며 소통과 화합을 다지기 위해 마련되었다.행사는 식전 China's K-Beauty Market Enters a New Phase as Functional Skincare Outpaces Traditional Categories The latest sales data from China's Tmall Korea Pavilion suggests that the K-Beauty market is undergoing a significant structural transformation rather than a simple market slowdown.Combined sales across the top 10 brands in eight major beauty categories reached 251,700 units in November 2026, down 7 아모레퍼시픽 2035 뷰티 혁신 청사진 'AI·디바이스·바이오' 아모레퍼시픽이 AI(인공지능), 디바이스, 바이오를 미래 성장의 3대 축으로 육성한다.단순한 신사업이 아니라 개인 맞춤형 뷰티와 뷰티 디바이스, 장수(Longevity) 연구를 결합해 화장품의 경계를 넘어서는 글로벌 뷰티&웰니스 기업으로 진화하겠다는 구상이다.최근 일본 도쿄에서 열린 'ASIA BEAUTYTECH AWARDS 2026'에서 김승환 대표가 이 같은 방향을 제시한 가운데, 아모레퍼시픽은 뷰티경제와의 추가 인터뷰를 통해 AI·디바이스·바이오 전략이 회사",
+  "rssText": "신세계V 연말 결산 ‘뷰티 베스트 어워즈’ 진행 신세계인터내셔날의 자체 디지털 플랫폼 신세계V(SHINSEGAE V)는 이달 말까지 ‘2026 뷰티 베스트 어워즈’를 열고 연말 쇼핑 수요 공략에 나선다고 11일 밝혔다.이번 행사는 한 해 동안의 뷰티 소비 트렌드를 결산하고 고객들에게 풍성한 구매 혜택을 제공하기 위해 마련됐다. 행사 기간 브랜드별 중복 할인이 가능한 10% 쇼핑백 쿠폰 또는 10% 더블 쿠폰을 제공하며, 일부 상품은 최대 55% 할인 판매한다. 브랜드와 구매 금액대에 따라 다양한 사은품도 증정한다.신세계V는 이번 어워즈를 통해 니치 향수부터 프래그런스, 메이크업, 폴앤조보떼, ‘아로마 핸드 솝’ 프렌치 감성 뷰티 브랜드 폴앤조 보떼(PAUL & JOE BEAUTÉ)가 데일리 핸드워시 &#39;아로마 핸드 솝&#39;을 12월 1일 출시했다.풍부한 수분감을 지닌 거품이 손을 깨끗하게 세정하고 은은한 향을 남기는 이번 신제품은 ▲은은한 플로럴 시트러스 계열의 ‘오렌지 플라워’ ▲신선하고 상큼한 그린 계열의 ‘시트러스 그린’ ▲편안하면서도 차분한 우디 계열의 ‘우디 머스크’까지 기분과 취향에 따라 선택할 수 있는 감미로운 세 가지 향으로 출시된다. 특히 동일한 향을 지닌 ‘핸드 케어 크림’과 함께 사용하면 촉촉함과 은은한 잔향을 세화피앤씨, 중부유럽 메인스트림 화장품 시장 집중 공략 세화피앤씨가 중부유럽 메인스트림 화장품 시장을 집중 공략한다.뷰티·헤어케어 코스닥기업 세화피앤씨(대표 이훈구)는 자사의 헤어케어 브랜드 모레모가 오는 2027년 3~4월경 유럽 최대 드럭스토어 체인 &#39;DM&#39;(dm-drogerie markt)의 슬로바키아 약 160개 오프라인 매장에 공식 입점한다고 10일 밝혔다.이번에 슬로바키아 DM 매장에 입점하는 품목은 글로벌 시장에서 제품력을 검증받은 모레모의 핵심 베스트셀러 라인업이다. 모레모 리페어샴푸 R(300ml)을 비롯해 모레모 앰플 워터트리트먼트 미라클 100(200m CJ올리브영, 쇼핑·체험·휴식 함께 즐기는 ‘제주연북로점’ 오픈 CJ올리브영(이하 올리브영)이 제주시 연북로에 쇼핑공간과 라운지, 산책로까지 갖춘 ‘올리브영 제주연북로점’을 오픈했다고 11일 밝혔다.제주연북로점은 도민의 일상과 제주를 찾는 내·외국인 관광객 수요를 모두 아우르는 새로운 랜드마크 매장이다. 제주특별자치도관광협회에 따르면 올해 11월 누계 제주 입도 관광객은 약 1276만 명을 기록했으며, 이 가운데 외국인 관광객은 약 241만 명인 것으로 나타났다. 이처럼 관광객 유입이 꾸준히 이어지는 가운데 올리브영은 제주시 동서 출퇴근과 일상 이동이 집중되고 주요 주거·상업 지역을 잇는 연북로 콩밭 통째로 담은 원료주의 ‘믹순’, 홍현희 ‘무(無)속인’서 프로모션 스킨케어 브랜드 믹순(mixsoon)이 유튜브 커머스 예능 ‘무(無)속인 홍현희’와 협업해 공식 자사몰에서 7일간 특별 프로모션을 진행한다고 밝혔다.‘무(無)속인’은 방송인 홍현희가 다양한 브랜드를 찾아 제품을 직접 살펴보고, 브랜드 관계자와 가격 협상을 통해 특별한 구매 혜택을 이끌어내는 커머스형 웹예능이다. 이번 믹순 편에서 홍현희는 믹순을 전개하는 파켓의 황주업 대표를 만나 브랜드 철학과 주요 제품을 소개받고, 특별 할인 혜택을 협의했다.이번 협업에서는 ‘홍현희 PICK 무(無)속인 한정 기획세트’를 선보인다. 기획세트는 믹순 제주대-㈜머지랩, 제주 화장품산업 경쟁력 강화 업무협약 체결 제주대학교(총장 양덕순) 넥스트젠코스메틱사업단·바이오산업AI혁신사업단과 상품기획 전문기업 ㈜머지랩(대표이사 이동현)은 12월 10일 제주 바이오·화장품산업 활성화 및 고부가가치 상품 개발을 위한 업무협약(MOU)을 체결했다.이번 협약은 제주대학교가 보유한 기업 샌드박스 연구공간 Co-Lab과 인공지능 기반 후보물질 탐색 시스템 BioCosmo-AI™를 ㈜머지랩의 상품기획 및 사업화 역량과 연계해 시장 수요 발굴부터 기능성 소재 개발, 제품기획, 시제품 제작 및 시장 진출까지 이어지는 전주기 산학협력 체계를 구축하기 위해 마련됐다. 내년 수출 1조  바틀랩, COMEUP 2026 참가…화장품 리필로 친환경 뷰티 제안  코리아나화장품 라비다, 국제백신연구소 15년 연속 후원  LG생활건강, 비만치료 경험자 대상 피부 탄력 연구  20세 미만 인공선탠 사용 흑색종 위험 47% ↑  K-뷰티 200억 달러 수출 시대 성큼  미국 뉴스킨, 민간투자그룹이 3.2억달러 조건 인수  중국 하이난, 글로벌 화장품 신제품 유치 나선다  조향사의 컬렉션 꼬네(CO:NEZ), 홀리데이 향수·바디 기프트 제안  '초격차' 올리브영 vs '후발주자' 무신사, 정면충돌  뷰티 브랜드, 소비자 접점 넓히는 방법도 제각각  India’s Beauty Market Projected to Reach $45 Billion by 2030 as Korean Cosmetics Expand Their Presence India’s beauty market, backed by a population of 1.4 billion, is expanding rapidly as Korean cosmetics extend their presence beyond skincare into color cosmetics and haircare. Strengthening economic ties between South Korea and India, alongside discussions on establishing local manufacturing infrast LG H&amp;H Bets on the Next Beauty Category: Anti-Aging Care for GLP-1 Users As the rapid adoption of GLP-1 weight-loss medications reshapes consumer health and wellness habits, LG Household & Health Care is exploring a new frontier in the anti-aging market: addressing skin concerns associated with significant weight loss.Until recently, the beauty industry's anti-aging cate China’s Facial Mask Market Shifts Toward Skin Repair as Dermocosmetic Brands Rise China's facial mask market underwent a notable transformation in November 2026, reflecting broader changes in consumer attitudes toward skincare efficacy and skin health.For the first time in recent years, French brands occupied the top two positions in Tmall's facial mask rankings.The performance s 11월 티몰 뷰티 트렌드 리포트② 선케어, 프랑스·태국 브랜드 강세…K-뷰티 감소세 [편집자 주] 뷰티경제는 2022년 7월부터 중국 최대 전자상거래 플랫폼 티몰(Tmall)을 통해 8개 주요 품목의 중국 뷰티시장 동향을 분석하고 있다. 아울러 국내 화장품의 중국 시장 경쟁력도 함께 진단하고 있다. 이번 기사에서는 2026년 11월 티몰 선케어 시장의 소비 트렌드를 점검했다.태국·프랑스 브랜드 강세 지속2026년 11월 중국 티몰 선케어 시장에서는 태국과 프랑스 브랜드가 강세이었다.지난해에 이어 태국 브랜드 미스틴(Mistine)이 판매량 1위를 차지했고, 프랑스 브랜드 로레알이 2위에 오르며 글로벌 브랜드의 경쟁 온라인 향수 시장 급성장…신세계, 향수 매출 38% 껑충 국내 프리미엄 온라인 향수 시장이 가파르게 성장하고 있다.신세계인터내셔날의 자체 디지털 플랫폼 신세계V(SHINSEGAE V)는 올해 향수 부문 매출이 전년 동기 대비 38% 증가했다고 11일 밝혔다.특히 신세계인터내셔날이 운영하는 자사 향수 브랜드의 매출",
   "climateTrend": {
     "trend16": {
-      "week1": 5.9,
-      "week2": 2.6,
-      "delta": -3.3
+      "week1": 5,
+      "week2": 0.4,
+      "delta": -4.7
     },
-    "deviation": 2
+    "deviation": 0.5
   }
 }
