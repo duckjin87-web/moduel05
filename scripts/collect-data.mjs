@@ -44,10 +44,12 @@ function makeEl(id) {
   };
 }
 const els = {};
+/* data.go.kr 'Encoding 키'(%2B 등)를 넣어도 동작하게 한 번 풀어 둔다 — 호출 시 다시 인코딩한다 */
+const decodeKey = v => { v = String(v || '').trim(); try { return /%[0-9A-F]{2}/i.test(v) ? decodeURIComponent(v) : v; } catch { return v; } };
 const lsStore = {
   /* Vercel이 PUBLIC_ 접두사를 공개 변수로 취급해 DATAGO_KEY를 정식 이름으로 쓴다.
      GitHub Secrets에는 접두사 제약이 없으므로 기존 PUBLIC_KEY도 그대로 인식한다. */
-  public_key: process.env.DATAGO_KEY || process.env.PUBLIC_KEY || '',
+  public_key: decodeKey(process.env.DATAGO_KEY || process.env.PUBLIC_KEY),
   naver_id: process.env.NAVER_CLIENT_ID || '',
   naver_sec: process.env.NAVER_CLIENT_SECRET || '',
   ecos_key: process.env.ECOS_KEY || '',
@@ -323,19 +325,7 @@ const TREND_PUBLISHERS = [
     news:'대한화장품산업연구원 화장품 산업 보고서', site:'https://www.kcii.re.kr' },
 ];
 
-function parseFeedItems(xml, cap = 15) {
-  const blocks = [...xml.matchAll(/<(?:item|entry)[\s>][\s\S]*?<\/(?:item|entry)>/g)].map(m => m[0]);
-  const out = [];
-  for (const b of blocks.slice(0, cap)) {
-    const tm = b.match(/<title[^>]*>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/);
-    const lm = b.match(/<link[^>]*href=["']([^"']+)["']/) || b.match(/<link[^>]*>([^<]+)<\/link>/);
-    const dm = b.match(/<(?:pubDate|published|updated|dc:date)[^>]*>([^<]+)</);
-    const title = tm ? tm[1].replace(/<[^>]+>/g, '').trim() : '';
-    if (!title) continue;
-    out.push({ title: title.slice(0, 160), link: (lm ? lm[1] : '').trim(), date: dm ? dm[1].trim() : '' });
-  }
-  return out;
-}
+const parseFeedItems = (xml, cap = 15) => sandbox.parseFeedItems(xml, cap);   /* app.js와 같은 파서 */
 
 async function collectTrendReports() {
   const sources = [], items = [];
@@ -446,7 +436,7 @@ function buildHistoryRecord(o) {
   (o.kwVolume || []).forEach(k => { if (typeof k.rate === 'number') kwRate[k.name] = k.rate; });
   const topSurge = (o.kwSurge || []).slice(0, 5).map(k => ({ n: k.name, d: k.delta }));
   return {
-    date: new Date().toISOString().slice(0, 10),
+    date: sandbox.kstDate(),
     ts: Date.now(),
     /* 4대 신호 점수 + 실데이터 여부 */
     sig: {
@@ -495,7 +485,7 @@ console.log(`누적 이력: ${history.length}일치 (오늘 ${rec.date} · 실�
 const expoPath = path.join(root, 'data', 'expos.json');
 let expoPrev = null;
 try { expoPrev = JSON.parse(fs.readFileSync(expoPath, 'utf8')); } catch {}
-const thisMonth = new Date().toISOString().slice(0, 7);
+const thisMonth = sandbox.kstDate().slice(0, 7);
 if (!expoPrev || String(expoPrev.updatedAt || '').slice(0, 7) !== thisMonth || process.env.FORCE_EXPO === '1') {
   console.log('박람회 다음 회차 일정 갱신 (월 1회)...');
   try {
@@ -547,7 +537,10 @@ const TRACKB_CATEGORIES = [
   { type: '맞춤형 화장품 키트 (처방 배합)', packaging: '소분 앰플 2ml×5 + 베이스 크림 30ml 세트', tech: '소용량 다품종 혼합 충진 + 개인화 라벨링' },
 ];
 
-const trackBFallback = {};
+/* 장애·한도 초과·키 미설정으로 비어 버린 날에 전날 백업을 지우지 않는다 */
+let trackBPrev = {};
+try { trackBPrev = JSON.parse(fs.readFileSync(path.join(root, 'data', 'trackb-fallback.json'), 'utf8')) || {}; } catch {}
+const trackBFallback = { ...trackBPrev };
 if (lsStore.naver_id && lsStore.naver_sec) {
   console.log('TRACK B 사전수집 시작 —', TRACKB_CATEGORIES.length, '개 대표 카테고리');
   for (const cat of TRACKB_CATEGORIES) {
@@ -555,14 +548,15 @@ if (lsStore.naver_id && lsStore.naver_sec) {
     const kw = cat.type.split(' ')[0];
     try {
       const top = await sandbox.findNewManufacturers(cat.type, cat.tech);
-      trackBFallback[kw] = (top || []).map(c => ({
+      const list = (top || []).map(c => ({
         name: c.name, evidence_type: c.evidence_type, production: c.production,
         evidence_detail: c.evidence_detail, region: c.region || '',
         sourceLink: c.sourceLink || '', homepage: c.homepage || '',
         gmpConfirmed: !!c.gmpConfirmed, localVerified: !!c.localVerified,
         confidence: c.confidence ?? 0,
       }));
-      console.log(` · ${kw}: ${trackBFallback[kw].length}곳`);
+      if (list.length) trackBFallback[kw] = list;
+      console.log(` · ${kw}: ${list.length}곳${list.length ? '' : ' — 전날 백업 유지'}`);
     } catch (e) {
       console.log(` · ${kw}: 수집 실패 (${e.message})`);
     }

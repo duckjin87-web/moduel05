@@ -28,22 +28,29 @@
 const ENV_ALIASES = {
   DATAGO_KEY: ['DATAGO_KEY', 'PUBLIC_KEY'],
 };
+const safeDecode = v => { try { return decodeURIComponent(v); } catch { return v; } };
 const readEnv = name => {
   for (const n of (ENV_ALIASES[name] || [name])) {
     /* 앞뒤 공백·줄바꿈 제거 — 대시보드에 붙여넣을 때 섞인 공백이 '키 무효'의 흔한 원인이다 */
     const v = String(process.env[n] || '').trim();
-    if (v) return v;
+    /* data.go.kr은 'Encoding 키'(%2B 등)도 준다 — 아래에서 한 번 인코딩하므로 여기서 풀어 둔다 */
+    if (v) return /%[0-9A-F]{2}/i.test(v) ? safeDecode(v) : v;
   }
   return '';
 };
 
-/* 호스트 → 치환 키 매핑. 값이 null이면 키 불필요(통과만) */
+/* 호스트 → 치환 키 매핑. 값이 null이면 키 불필요(통과만). paths가 있으면 그 경로로만 호출 허용 —
+   키가 붙는 호스트는 우리가 쓰는 API 경로 밖(다른 유료 모델·서비스)으로 키가 쓰이지 않게 막는다 */
 const HOST_RULES = {
-  'openapi.naver.com':                  { env: null, naverHeaders: true },
+  'openapi.naver.com':                  { env: null, naverHeaders: true, paths: ['/v1/search/', '/v1/datalab/'] },
   'apis.data.go.kr':                    { env: 'DATAGO_KEY' },
-  'ecos.bok.or.kr':                     { env: 'ECOS_KEY' },
-  'generativelanguage.googleapis.com':  { env: 'GEMINI_KEY', headerKey: 'x-goog-api-key' },
-  'www.googleapis.com':                 { env: 'YOUTUBE_KEY' },
+  'ecos.bok.or.kr':                     { env: 'ECOS_KEY', paths: ['/api/'] },
+  'kosis.kr':                           { env: 'KOSIS_KEY', paths: ['/openapi/'] },
+  'generativelanguage.googleapis.com':  { env: 'GEMINI_KEY', headerKey: 'x-goog-api-key', paths: ['/v1beta/models', '/v1/models'] },
+  'www.googleapis.com':                 { env: 'YOUTUBE_KEY', paths: ['/youtube/v3/'] },
+  /* 성분 레이더 — 논문 수(PubMed)·해외 관심도(Wikipedia 조회수), 키 불필요 */
+  'eutils.ncbi.nlm.nih.gov':            { env: null },
+  'wikimedia.org':                      { env: null },
   'plus.kipris.or.kr':                  { env: 'KIPRIS_KEY' },
   'kipo-api.kipi.or.kr':                { env: 'KIPRIS_KEY' },
   'api.open-meteo.com':                 { env: null },
@@ -62,9 +69,17 @@ const HOST_RULES = {
   'news.google.com':                    { env: null },
 };
 
+/* 이 프록시를 부를 수 있는 화면 — 자사 배포(Vercel 본·미리보기, GitHub Pages)와 로컬 개발만.
+   그 밖의 사이트에서 회사 키로 API를 쓰는 것을 막는다. 추가 주소는 ALLOWED_ORIGINS(쉼표 구분)로.
+   shortcut: Origin 헤더가 없는 호출(같은 사이트 GET·서버)은 통과 — curl 직접 호출까지 막으려면 Vercel Authentication 사용 */
+const ORIGIN_RE = /^https:\/\/(trend-analysis[a-z0-9-]*\.vercel\.app|duckjin87-web\.github\.io)$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+const originAllowed = o => !o || ORIGIN_RE.test(o)
+  || String(process.env.ALLOWED_ORIGINS || '').split(',').map(x => x.trim()).filter(Boolean).includes(o);
+
 export default async function handler(req, res) {
-  /* CORS — GitHub Pages 등 다른 오리진의 프론트도 이 백엔드를 쓸 수 있게 허용 */
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  const origin = req.headers?.origin || '';
+  if (!originAllowed(origin)) return res.status(403).json({ error: `허용되지 않은 화면에서의 호출: ${origin}` });
+  if (origin) { res.setHeader('Access-Control-Allow-Origin', origin); res.setHeader('Vary', 'Origin'); }
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   if (req.method === 'OPTIONS') return res.status(204).end();
@@ -92,6 +107,7 @@ export default async function handler(req, res) {
       gemini:  Object.assign(probe('Gemini', ['GEMINI_KEY']), { format: (() => { const k = readEnv('GEMINI_KEY'); return !k ? null : k.startsWith('AIza') ? 'AIza' : k.startsWith('AQ.') ? 'AQ.' : 'other'; })() }),
       youtube: probe('YouTube', ['YOUTUBE_KEY']),
       kipris:  probe('KIPRIS', ['KIPRIS_KEY']),
+      kosis:   probe('KOSIS', ['KOSIS_KEY']),
     };
     /* 이름은 맞는데 값이 공백뿐인 경우도 잡아낸다 */
     const blank = Object.keys(process.env)
@@ -116,6 +132,12 @@ export default async function handler(req, res) {
 
   const rule = HOST_RULES[target.hostname];
   if (!rule) return res.status(403).json({ error: `허용되지 않은 호스트: ${target.hostname}` });
+  /* 키가 평문으로 나가지 않게 http는 https로 올린다(허용 호스트는 모두 https 지원) */
+  if (target.protocol === 'http:') target.protocol = 'https:';
+  if (target.protocol !== 'https:') return res.status(400).json({ error: 'https 주소만 허용' });
+  if (rule.paths && !rule.paths.some(p => target.pathname.startsWith(p))) {
+    return res.status(403).json({ error: `허용되지 않은 경로: ${target.hostname}${target.pathname}` });
+  }
 
   /* 센티널 → 실키 치환 (쿼리·경로 모두 — ECOS는 키가 경로 세그먼트) */
   const headers = {};

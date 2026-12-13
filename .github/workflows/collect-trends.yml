@@ -46,6 +46,9 @@ jobs:
         with:
           node-version: 20
 
+      - name: Self-test (프록시 규칙·날짜·파서)
+        run: node --test tests/*.test.mjs
+
       - name: Run collector
         env:
           NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
@@ -67,4 +70,6 @@ jobs:
             exit 0
           fi
           git commit -m "chore: 트렌드 데이터 자동 수집 ($(date '+%Y-%m-%d %H:%M %Z'))"
+          # 수집 중 main에 다른 푸시가 있었으면 거절되므로 먼저 합친다(data/는 봇만 쓰므로 충돌 없음)
+          git pull --rebase origin "${GITHUB_REF_NAME}"
           git push

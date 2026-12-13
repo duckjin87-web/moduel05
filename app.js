@@ -9,11 +9,44 @@ function escHtml(s) {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
+/* onclick="...('${escJs(x)}')" 처럼 HTML 속성 안의 JS 문자열에 넣는 값 — 따옴표·&·꺾쇠·줄바꿈을
+   \xNN으로 바꿔 속성도, JS 문자열도 깨지지 않게 한다(뉴스·쇼핑 판매자명 같은 외부 텍스트가 들어온다) */
 function escJs(s) {
-  return String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  return String(s || '').replace(/[\\'"&<>\n\r]/g, c => '\\x' + c.charCodeAt(0).toString(16).padStart(2, '0'));
 }
+/* RSS·Atom 기사 파서 — 화면·박람회 검색·서버 수집기(sandbox.parseFeedItems)가 함께 쓴다.
+   기사(item/entry) 단위로 먼저 쪼개야 채널 제목이나 오류 HTML의 <title>이 기사로 세지지 않는다 */
+function parseFeedItems(xml, cap = Infinity) {
+  const clean = v => String(v || '').replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, ' ')
+    .replace(/&(amp|lt|gt|quot|#39|apos);/g, (m, e) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", apos: "'" })[e])
+    .replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
+  const out = [];
+  for (const m of String(xml || '').matchAll(/<(item|entry)[\s>][\s\S]*?<\/\1>/gi)) {
+    if (out.length >= cap) break;
+    const b = m[0];
+    const get = re => { const x = b.match(re); return x ? x[1] : ''; };
+    const title = clean(get(/<title[^>]*>([\s\S]*?)<\/title>/i));
+    if (!title) continue;
+    const date = clean(get(/<(?:pubDate|published|updated|dc:date)[^>]*>([\s\S]*?)<\//i));
+    out.push({
+      title: title.slice(0, 200),
+      desc: clean(get(/<(?:description|summary|content)[^>]*>([\s\S]{0,1200}?)<\/(?:description|summary|content)>/i)).slice(0, 600),
+      link: safeUrl(clean(get(/<link[^>]*href=["']([^"']+)["']/i) || get(/<link[^>]*>([\s\S]*?)<\/link>/i))),
+      date, pub: date ? new Date(date).getTime() : NaN,
+    });
+  }
+  return out;
+}
+/* 외부에서 온 링크는 http(s)만 — javascript: 같은 주소가 href·window.open에 들어가는 것을 막는다 */
+function safeUrl(u) {
+  const v = String(u || '').trim();
+  return /^https?:\/\//i.test(v) ? v : '';
+}
+/* 날짜 키는 한국시간 기준 — toISOString()은 UTC라 KST 0~9시 실행이 전날로 기록된다 */
+function kstDate(t = Date.now()) { return new Date(t).toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' }); }
 function ls(k, v) {
   if (v !== undefined) { localStorage.setItem(k, v); return v; }
   return localStorage.getItem(k) || '';
@@ -411,7 +444,7 @@ function renderZ3() {
       <div class="reg-body">
         <div class="reg-meta">${escHtml(r.auth)} · ${escHtml(r.date)}</div>
         <div class="reg-detail">${escHtml(r.detail)}</div>
-        <div class="reg-action">${escHtml(r.action)}${r.url ? ` <a href="${escHtml(r.url)}" target="_blank" style="font-size:9px;color:var(--blue2)">${escHtml(r.srcLabel || '근거 자료 바로가기')} →</a>` : ''}</div>
+        <div class="reg-action">${escHtml(r.action)}${r.url ? ` <a href="${escHtml(safeUrl(r.url)) || '#'}" target="_blank" style="font-size:9px;color:var(--blue2)">${escHtml(r.srcLabel || '근거 자료 바로가기')} →</a>` : ''}</div>
       </div>
     </div>`;
   }).join('');
@@ -746,8 +779,8 @@ function renderZ4() {
         </div>
 
         <div class="reg-action">
-          ${x.url ? `<a href="${escHtml(x.url)}" target="_blank" style="font-size:9px;color:var(--blue2)">${escHtml(x.srcLabel || '공식 홈페이지')} →</a>` : ''}
-          ${v?.link ? ` <a href="${escHtml(v.link)}" target="_blank" style="font-size:9px;color:var(--blue2)">근거 기사 →</a>` : ''}
+          ${x.url ? `<a href="${escHtml(safeUrl(x.url)) || '#'}" target="_blank" style="font-size:9px;color:var(--blue2)">${escHtml(x.srcLabel || '공식 홈페이지')} →</a>` : ''}
+          ${v?.link ? ` <a href="${escHtml(safeUrl(v.link)) || '#'}" target="_blank" style="font-size:9px;color:var(--blue2)">근거 기사 →</a>` : ''}
           <button class="exp-confirm-btn" onclick="toggleExpoManualConfirm('${nm}')">${m ? '담당자 확인 취소' : '담당자 확인 처리'}</button>
           <button class="exp-confirm-btn" onclick="openExpoForm('${nm}')">편집</button>
           <button class="exp-confirm-btn exp-del" onclick="deleteExpo('${nm}','${x._custom ? 'custom' : x._auto ? 'auto' : 'seed'}')">삭제</button>
@@ -786,14 +819,7 @@ async function expoNewsSearch(query, cap = 20) {
   }
   try {
     const xml = await fetchProxy(`https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=ko&gl=KR&ceid=KR:ko`, 9000);
-    if (xml && /<item[\s>]/i.test(xml)) {
-      [...xml.matchAll(/<item[\s>][\s\S]*?<\/item>/gi)].slice(0, cap).forEach(m => {
-        const blk = m[0];
-        const g = re => { const x = blk.match(re); return x ? x[1].replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').trim() : ''; };
-        out.push({ title: g(/<title[^>]*>([\s\S]*?)<\/title>/i), desc: g(/<description[^>]*>([\s\S]*?)<\/description>/i),
-          link: g(/<link[^>]*>([\s\S]*?)<\/link>/i), pub: new Date(g(/<pubDate[^>]*>([\s\S]*?)<\/pubDate>/i)).getTime(), src: 'Google 뉴스' });
-      });
-    }
+    parseFeedItems(xml, cap).forEach(it => out.push({ title: it.title, desc: it.desc, link: it.link, pub: it.pub, src: 'Google 뉴스' }));
   } catch {}
   return out;
 }
@@ -1060,7 +1086,7 @@ function sourceLinksHtml(key) {
   if (!links.length) return '';
   return `<div class="gm-block">
     <div class="gm-block-title">데이터 출처</div>
-    <ul class="gm-list">${links.map(l => `<li><a class="gm-link" href="${escHtml(l.url)}" target="_blank">${escHtml(l.label)} →</a></li>`).join('')}</ul>
+    <ul class="gm-list">${links.map(l => `<li><a class="gm-link" href="${escHtml(safeUrl(l.url)) || '#'}" target="_blank">${escHtml(l.label)} →</a></li>`).join('')}</ul>
   </div>`;
 }
 function chipsHtml(chips) {
@@ -1086,7 +1112,7 @@ function articleListHtml(title, list) {
     <div class="gm-block-title">${escHtml(title)}</div>
     <ul class="gm-list">${list.slice(0, 10).map(a =>
       a.link
-        ? `<li><a class="gm-link" href="${escHtml(a.link)}" target="_blank">${escHtml(a.source ? '[' + a.source + '] ' : '')}${escHtml(a.title)} →</a></li>`
+        ? `<li><a class="gm-link" href="${escHtml(safeUrl(a.link)) || '#'}" target="_blank">${escHtml(a.source ? '[' + a.source + '] ' : '')}${escHtml(a.title)} →</a></li>`
         : `<li>${escHtml(a.source ? '[' + a.source + '] ' : '')}${escHtml(a.title)}</li>`
     ).join('')}</ul>
   </div>`;
@@ -1190,7 +1216,7 @@ function buildSigDetailHtml(key) {
           `<li><b>${escHtml(x.publisher)}</b> — ${x.ok
             ? `${escHtml(x.mode)}${x.path ? ` <span style="color:var(--ink3)">(${escHtml(x.path)})</span>` : ''} · ${x.items}건`
             : `<span style="color:var(--ink3)">공개 피드 없음${x.note ? ' · ' + escHtml(x.note) : ''}</span>`}
-            ${x.site ? ` — <a class="gm-link" href="${escHtml(x.site)}" target="_blank">원문 →</a>` : ''}</li>`).join('')}</ul>
+            ${x.site ? ` — <a class="gm-link" href="${escHtml(safeUrl(x.site)) || '#'}" target="_blank">원문 →</a>` : ''}</li>`).join('')}</ul>
         ${(tr.keywords||[]).length ? `<div class="gm-p" style="margin-top:8px"><b>리포트 제목 키워드</b>: ${
           tr.keywords.map(k=>`${escHtml(k.name)}(${k.count})`).join(' · ')}</div>` : ''}
         <div class="gm-note2">구독 전용 본문은 수집하지 않습니다. 제목·링크·발행일만 모아 원문으로 연결하며,
@@ -1316,7 +1342,7 @@ function buildPredEvidenceHtml(idx) {
   /* 리테일 실측 앵커 — 실구매·실사용 공식 리포트(연간 정적 참조) */
   if (RETAIL_ANCHORS.length) {
     lead += `<div class="gm-block"><div class="gm-block-title">리테일 실측 앵커 (실구매·실사용 공식 리포트 — 연간)</div><ul class="gm-list">${
-      RETAIL_ANCHORS.map(a => `<li><b>${escHtml(a.src)}</b> (${escHtml(a.basis)}): ${escHtml(a.themes.join(' · '))} — <a class="gm-link" href="${escHtml(a.url)}" target="_blank">${escHtml(a.srcLabel)} →</a></li>`).join('')
+      RETAIL_ANCHORS.map(a => `<li><b>${escHtml(a.src)}</b> (${escHtml(a.basis)}): ${escHtml(a.themes.join(' · '))} — <a class="gm-link" href="${escHtml(safeUrl(a.url)) || '#'}" target="_blank">${escHtml(a.srcLabel)} →</a></li>`).join('')
     }</ul></div>`;
   }
   /* 규제 D-day */
@@ -1395,8 +1421,9 @@ function getMidFcstTime() {
 /* 네이버 API 전용 프록시 — X-Naver-* 헤더 포워딩 필요
    사내망·방화벽 환경에 따라 차단 프록시가 다르므로 4종 순차 시도 */
 async function fetchNaverAPI(targetUrl, nid, nsec, timeout = 11000, opts = {}) {
-  /* 백엔드 모드 — 서버가 네이버 헤더 키를 환경변수에서 주입해 대신 호출(프록시 4종 불필요) */
-  if (BK.on() && (nid === '__BK__' || nsec === '__BK__')) {
+  /* 백엔드 모드 — 서버가 네이버 헤더 키를 환경변수에서 주입해 대신 호출(프록시 4종 불필요).
+     브라우저에 키를 따로 저장했더라도 공용 프록시로는 보내지 않는다 — 키가 제3자 서버 로그에 남는다 */
+  if (BK.on()) {
     try {
       const r = await bkFetch(targetUrl, opts, timeout);
       if (!r.ok) return { _error: r.status, _body: await r.text().catch(() => '') };
@@ -1448,6 +1475,7 @@ async function fetchNaverAPI(targetUrl, nid, nsec, timeout = 11000, opts = {}) {
   return lastErr; /* 모든 프록시 403 → lastErr 반환, 완전 실패 → null */
 }
 
+const KEYED_HOST_RE = /^https?:\/\/[^/]*(data\.go\.kr|ecos\.bok\.or\.kr|kosis\.kr|kipris|kipi\.or\.kr|googleapis\.com|openapi\.naver\.com)/i;
 async function fetchProxy(url, timeout = 9000) {
   /* HTML 에러 페이지 / 프록시 자체 오류 텍스트 걸러냄 */
   const BAD = ['<!doctype', '<html', 'unexpected error', 'something went wrong',
@@ -1471,6 +1499,8 @@ async function fetchProxy(url, timeout = 9000) {
       const t = await r.text();
       if (isGoodText(t)) return t;
     } catch {}
+    /* 키가 붙는 API는 여기서 끝 — 아래 공용 프록시로 넘기면 URL 속 키가 제3자에게 간다 */
+    if (KEYED_HOST_RE.test(url)) return null;
   }
 
   /* 0. 직접 요청 — CORS 허용 API(에어코리아 등)는 프록시 불필요 */
@@ -2438,21 +2468,6 @@ const SOCIETY_ANCHORS = [
     impl:'소용량 기획세트 · 다국어 표시 · 휴대 규격' },
 ];
 
-/* 행안부 주민등록 인구통계(data.go.kr, PUBLIC_KEY 공용) — 연령 구조 실데이터.
-   실패해도 조용히 null을 반환해 정적 앵커만으로 동작한다. */
-async function collectPopulationStructure(pub) {
-  if (!pub) return null;
-  try {
-    const t = await fetchProxy(
-      `https://apis.data.go.kr/1741000/admmSexdAgePpltn/selectAdmmSexdAgePpltn?serviceKey=${encodeURIComponent(pub)}&numOfRows=100&pageNo=1&type=json`, 11000);
-    if (!t) return null;
-    const j = JSON.parse(t);
-    const rows = j?.admmSexdAgePpltn?.[1]?.row || j?.response?.body?.items?.item || [];
-    if (!Array.isArray(rows) || !rows.length) return null;
-    return { rows: rows.length };
-  } catch { return null; }
-}
-
 async function collectSociety() {
   setSdot('sd-kosis', 'warn');
   const ecosKey = K.ecos();
@@ -2510,8 +2525,11 @@ function savePredHistory(predictions, period) {
     if (dupIdx >= 0) hist.splice(dupIdx, 1);
     const entry = { ts: Date.now(), period, predictions: predictions.map(p => ({rank:p.rank, type:p.type, confidence:p.confidence})) };
     hist.unshift(entry);
-    /* 원장 보존을 위해 24개 유지(판정 완료분 우선 보존) */
-    ls('m5_history', JSON.stringify(hist.slice(0, 24)));
+    /* 판정·검증이 끝난 회차는 항상 보존하고, 나머지는 최근 400회차까지 — 3·6·12개월 뒤 검증하려면
+       그만큼 오래된 예측이 남아 있어야 한다(하루 1회 기준 약 1년, 수십 KB) */
+    const keep = hist.filter(h => h.judgments || h.backtested);
+    const rest = hist.filter(h => !(h.judgments || h.backtested)).slice(0, 400);
+    ls('m5_history', JSON.stringify([...keep, ...rest].sort((a, b) => b.ts - a.ts)));
   } catch {}
 }
 
@@ -2786,7 +2804,7 @@ function checkWatchdog() {
   const el = document.getElementById('watchdogBar');
   if (!el) return;
   const thr = +(ls('m5_watch_threshold') || 25);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = kstDate();
   if (ls('m5_watch_dismiss') === today) { el.style.display = 'none'; return; }
   const hits = [];
   (window._dlTrends || []).forEach(t => { if ((t.delta ?? 0) >= thr) hits.push(`'${t.name}' 검색 +${t.delta}%`); });
@@ -2865,15 +2883,7 @@ async function collectBeautyRSS() {
       /* 기사(item/entry) 단위로 먼저 쪼갠 뒤 제목·요약을 짝지어 파싱한다.
          이전에는 문서 전체에서 <title>을 긁어 채널 제목까지 기사로 셌고, 오류 HTML의
          <title> 하나가 '1건'으로 잡히는 원인이 됐다. */
-      const blocks = [...t.matchAll(/<(item|entry)[\s>][\s\S]*?<\/\1>/g)].map(m => m[0]);
-      const items = blocks.map(blk => {
-        const tm = blk.match(/<title[^>]*>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/);
-        const dm = blk.match(/<(?:description|summary|content)[^>]*>(?:<!\[CDATA\[)?([\s\S]{0,600}?)(?:\]\]>)?<\/(?:description|summary|content)>/);
-        const lm = blk.match(/<link[^>]*href=["']([^"']+)["']/) || blk.match(/<link[^>]*>([^<]+)<\/link>/);
-        const title = tm ? tm[1].replace(/<[^>]+>/g, '').trim() : '';
-        const desc  = dm ? dm[1].replace(/<[^>]+>/g, '').trim() : '';
-        return { title, desc, link: lm ? lm[1].trim() : '' };
-      }).filter(x => x.title);
+      const items = parseFeedItems(t);
       count += items.length;
       companyMentions.push(items.map(x => `${x.title} ${x.desc}`).join(' ').slice(0, 2000));
       /* 제목+요약을 기사 단위로 스캔 — 한 기사 내 중복은 1로 계수 */
@@ -3515,11 +3525,19 @@ function chartSignals(hist) {
     const pts = hist.map((h, i) => ({ i, v: h.sig?.[sr.key], s: h.sample?.[sr.key] }))
                     .filter(p => typeof p.v === 'number');
     if (!pts.length) return;
-    const d = pts.map((p, k) => `${k ? 'L' : 'M'}${x(p.i)},${y(p.v)}`).join(' ');
-    const allSample = pts.every(p => p.s);
-    lines += `<path class="ch-line${allSample ? ' ch-sample' : ''}" d="${d}" stroke="${sr.color}"></path>`;
+    /* 실데이터 구간과 샘플 구간을 따로 그린다 — 두 점 중 하나라도 샘플이면 그 구간은 점선 */
+    const P = p => `${x(p.i)},${y(p.v)}`;
+    let cur = null, d = `M${P(pts[0])}`;
+    const flush = () => { lines += `<path class="ch-line${cur ? ' ch-sample' : ''}" d="${d}" stroke="${sr.color}"></path>`; };
+    for (let k = 1; k < pts.length; k++) {
+      const st = !!(pts[k - 1].s || pts[k].s);
+      if (cur !== null && st !== cur) { flush(); d = `M${P(pts[k - 1])}`; }
+      cur = st; d += ` L${P(pts[k])}`;
+    }
+    if (cur === null) cur = !!pts[0].s;
+    flush();
     const last = pts[pts.length - 1];
-    ends.push({ sr, last, allSample, cy: y(last.v) });
+    ends.push({ sr, last, allSample: !!last.s, cy: y(last.v) });
   });
   /* 문화 점수 산식이 바뀐 날 — 그 전후 값을 같은 척도로 읽으면 안 되므로 표시한다 */
   const mIdx = hist.findIndex((h, i) => i > 0 && (h.methods || {}).culture === 'v2' && (hist[i - 1].methods || {}).culture !== 'v2');
@@ -3610,7 +3628,8 @@ function renderHistory() {
   const first = hist[0], last = hist[n - 1];
   const sig = chartSignals(hist);
   const avg = k => {
-    const v = hist.map(h => h.sig?.[k]).filter(x => typeof x === 'number');
+    /* 샘플(키 미등록 날의 기본값)은 평균에서 뺀다 */
+    const v = hist.filter(h => !h.sample?.[k]).map(h => h.sig?.[k]).filter(x => typeof x === 'number');
     return v.length ? (v.reduce((s, x) => s + x, 0) / v.length).toFixed(1) : '—';
   };
   el.innerHTML = `
@@ -3684,7 +3703,7 @@ function recordMomentumSnapshot() {
     (window._reddit || []).forEach(t => items.push({ name: t.name, count: t.count, src: 'reddit' }));
     if (!items.length) return;
     const hist = JSON.parse(ls('m5_momentum_hist') || '[]');
-    const today = new Date().toISOString().slice(0, 10);
+    const today = kstDate();
     const di = hist.findIndex(h => h.date === today);
     if (di >= 0) hist.splice(di, 1);              /* 같은 날 재수집은 최신으로 대체 */
     hist.unshift({ date: today, items });
@@ -3830,7 +3849,7 @@ function renderRadar() {
   const r = window._productRadar;
   if (!r || !r.length) { el.style.display = 'none'; return; }
   el.innerHTML = `<span class="radar-lb">신제품 레이더</span> 최근 45일 출시 보도 중 예측 관련 <b>${r.length}건</b> 감지 — ` +
-    r.slice(0, 3).map(m => `<a href="${escHtml(m.link)}" target="_blank" class="radar-item">[${m.rank}위 관련] ${escHtml(m.title.slice(0, 28))}…</a>`).join(' · ') +
+    r.slice(0, 3).map(m => `<a href="${escHtml(safeUrl(m.link)) || '#'}" target="_blank" class="radar-item">[${m.rank}위 관련] ${escHtml(m.title.slice(0, 28))}…</a>`).join(' · ') +
     ` <span class="radar-note">→ 원장에 검증 증거로 자동 첨부됨</span>`;
   el.style.display = '';
 }
@@ -3962,7 +3981,7 @@ async function geminiGenerateWithKey(key, promptText, { maxTokens = 800, tempera
         const txt = await attempt(m);
         window._geminiFellBack = { from: first, to: m, reason: e1.status || e1.name };
         /* 자동 탐색으로 살린 모델은 다음부터 바로 쓰도록 기억한다 */
-        if (model && m !== first) { ls('gemini_model_predict', m); }
+        if (model && m !== first && isModelProblem(e1)) { ls('gemini_model_predict', m); }   /* 일시 오류(503·429)로 넘어간 건 기억하지 않는다 */
         return txt;
       } catch (e) { lastErr = e; }
     }
@@ -4103,11 +4122,10 @@ async function runGeminiPrediction(period) {
     return false;
   }
   window._predError = null;
-  const model = K.model();
   const now = new Date();
   const yr = now.getFullYear();
   const horizon = period === '3m'
-    ? `향후 3개월 이내 (${yr}년 ${now.getMonth()+1}월~${((now.getMonth()+3)%12)+1}월, 즉시 대응·시즌 임박 구간)`
+    ? (() => { const e = new Date(now.getFullYear(), now.getMonth()+2, 1); return `향후 3개월 이내 (${yr}년 ${now.getMonth()+1}월~${e.getFullYear()!==yr?e.getFullYear()+'년 ':''}${e.getMonth()+1}월, 즉시 대응·시즌 임박 구간)`; })()
     : period === '6m'
     ? `${yr}년 하반기~${yr+1}년 상반기 (약 6개월 후)`
     : `${yr+1}년 전반 (약 12개월 후)`;
@@ -5101,9 +5119,9 @@ function newCardHtml(c, idx) {
                    : c.evidence_type === 'blog'    ? '근거 블로그 →'
                    : c.evidence_type === 'news'    ? '근거 기사 →'
                    : '근거 출처 →';
-    detailBtn = `<button class="btn-mc btn-detail" onclick="window.open('${escJs(c.sourceLink)}','_blank')">${srcLabel}</button>`;
+    detailBtn = `<button class="btn-mc btn-detail" onclick="window.open('${escJs(safeUrl(c.sourceLink))}','_blank')">${srcLabel}</button>`;
   } else if (c.homepage) {
-    detailBtn = `<button class="btn-mc btn-detail" onclick="window.open('${escJs(c.homepage)}','_blank')">공식 홈페이지 →</button>`;
+    detailBtn = `<button class="btn-mc btn-detail" onclick="window.open('${escJs(safeUrl(c.homepage))}','_blank')">공식 홈페이지 →</button>`;
   } else {
     detailBtn = `<button class="btn-mc btn-detail" onclick="alert('홈페이지 또는 KIPRIS에서 확인: ${escJs(c.name)}')">근거 확인</button>`;
   }
@@ -5389,7 +5407,7 @@ const RPT_GLOSSARY = [
 
 function rptSignalRows() {
   const hist = Array.isArray(window._history) ? window._history : [];
-  const weekAgo = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+  const weekAgo = kstDate(Date.now() - 7 * 86400000);
   return ['climate', 'society', 'economy', 'culture'].map(k => {
     const v = SIG_DATA[k];
     const base = [...hist].reverse().find(h => h.date <= weekAgo && h.sample && !h.sample[k] && typeof (h.sig || {})[k] === 'number');
