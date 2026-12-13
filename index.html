@@ -129,6 +129,7 @@
         </div>
       </div>
     </div>
+    <button class="btn-hd btn-report" id="btnLetters" title="매일 아침 발송된 트렌드 레터를 날짜별로 봅니다">레터 보관함</button>
     <button class="btn-hd btn-report" id="btnRepPanel" title="지금까지의 분석을 임원 보고용 1장으로 정리합니다">보고서</button>
     <button class="btn-hd btn-collect" id="btnCollect">전체 수집 실행</button>
   </div>
@@ -362,6 +363,21 @@
       <button class="gm-close" id="btnSigClose">×</button>
     </div>
     <div class="gm-body" id="sigModalBody"></div>
+  </div>
+</div>
+
+<!-- ── 레터 보관함: data/letters/index.json → 날짜별 레터(메일 본문과 동일) ── -->
+<div class="rpt-overlay" id="letterOverlay">
+  <div class="rpt-sheet lt-sheet">
+    <div class="rpt-bar">
+      <span class="rpt-bar-title">레터 보관함</span>
+      <a class="btn-regen" id="letterOpenNew" href="#" target="_blank" rel="noopener">새 창으로 열기</a>
+      <button class="rp-close" id="btnLetterClose" aria-label="닫기">×</button>
+    </div>
+    <div class="lt-body">
+      <ul class="lt-list" id="letterList"><li class="lt-empty">불러오는 중…</li></ul>
+      <iframe class="lt-frame" id="letterFrame" title="레터 미리보기" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe>
+    </div>
   </div>
 </div>
 

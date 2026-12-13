@@ -6476,6 +6476,30 @@ async function loadStatsRadar() {
   } catch { renderStatsRadar(null); }
 }
 
+/* ════ 레터 보관함 — 매일 발송된 레터(data/letters)를 날짜별로 ════ */
+async function openLetterArchive() {
+  const ov = document.getElementById('letterOverlay');
+  ov.classList.add('open');
+  const list = document.getElementById('letterList');
+  let idx = [];
+  try {
+    const r = await fetch(`data/letters/index.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (r.ok) idx = await r.json();
+  } catch {}
+  if (!idx.length) { list.innerHTML = '<li class="lt-empty">아직 레터가 없습니다 — 다음 자동 수집(매일 06시) 후 생깁니다.</li>'; return; }
+  list.innerHTML = idx.map(x => `<li><button data-d="${escHtml(x.date)}"><b>${escHtml(x.date)}</b>`
+    + `<span>${x.sentAt ? '발송됨' : x.sendError ? '발송 실패' : '미발송'} · 변화 ${Number(x.changes) || 0}건</span></button></li>`).join('');
+  const show = d => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+    const url = `data/letters/${d}.html`;
+    document.getElementById('letterFrame').src = url;
+    document.getElementById('letterOpenNew').href = url;
+    list.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.d === d));
+  };
+  list.querySelectorAll('button').forEach(b => b.addEventListener('click', () => show(b.dataset.d)));
+  show(idx[0].date);
+}
+
 function init() {
   loadKeys();
   const purged = purgeLegacyFallbackLedger();
@@ -6497,6 +6521,9 @@ function init() {
   /* 버튼 이벤트 */
   document.getElementById('btnApiSet').addEventListener('click', toggleApiPanel);
   document.getElementById('btnRepPanel').addEventListener('click', toggleRepPanel);
+  document.getElementById('btnLetters').addEventListener('click', openLetterArchive);
+  document.getElementById('btnLetterClose').addEventListener('click', () => document.getElementById('letterOverlay').classList.remove('open'));
+  document.getElementById('letterOverlay').addEventListener('click', e => { if (e.target.id === 'letterOverlay') e.currentTarget.classList.remove('open'); });
   document.getElementById('btnRepClose').addEventListener('click', closeReport);
   document.getElementById('rptOverlay').addEventListener('click', e => { if (e.target.id === 'rptOverlay') closeReport(); });
   document.getElementById('btnGuide').addEventListener('click', toggleGuidePanel);

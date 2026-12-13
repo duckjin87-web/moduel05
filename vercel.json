@@ -15,6 +15,15 @@
   "functions": {
     "api/proxy.js": {
       "maxDuration": 120
+    },
+    "api/kick.js": {
+      "maxDuration": 15
     }
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/kick",
+      "schedule": "0 21 * * *"
+    }
+  ]
 }

@@ -421,6 +421,39 @@ const out = {
   climateTrend: sandbox.window._climateTrend || null,
 };
 
+/* ══════════ 제형 레이더 · 예측 TOP5 — 레터(신호등 대시보드)와 누적 이력용 ══════════
+   화면과 같은 함수(computeFormulationRadar·runGeminiPrediction)를 그대로 쓴다. */
+Object.assign(sandbox.window, { _globalRetail: globalRetail, _trendReports: trendReports, _gtrends: gtrendsTrends, _reddit: redditTrends });
+try {
+  out.formRadar = (sandbox.computeFormulationRadar() || []).map(r => ({
+    code: r.code, name: r.name, score: r.score, grade: r.grade, coverage: r.coverage,
+    comp: Object.fromEntries(Object.entries(r.comp).map(([k, c]) => [k, c ? c.score : null])),
+  }));
+  console.log(`제형 레이더: ${out.formRadar.length}종 (${out.formRadar.slice(0, 3).map(f => `${f.name} ${f.score}`).join(', ') || '없음'})`);
+} catch (e) { out.formRadar = null; console.log(` · 제형 레이더 계산 실패: ${e.message}`); }
+out.predictions = null;
+if (lsStore.gemini_key) {
+  console.log('예측 TOP5 (Gemini, 6개월)...');
+  try {
+    const ok = await Promise.race([
+      sandbox.runGeminiPrediction('6m'),
+      new Promise((_, rej) => setTimeout(() => rej(new Error('240초 초과')), 240000)),
+    ]);
+    if (ok) {
+      out.predictions = (sandbox.PREDICTIONS || []).slice(0, 5).map((p, i) => ({
+        rank: p.rank || i + 1, type: p.type, confidence: p.confidence ?? null,
+        season: p.season || '', packaging: p.packaging || '', agree: p.agree ?? null,
+      }));
+      console.log(` · ${out.predictions.map(p => `${p.rank}.${p.type}`).join(' / ')}`);
+    } else {
+      out.predError = sandbox.window._predError || null;
+      console.log(` · 예측 실패: ${out.predError?.status} ${out.predError?.message || ''}`);
+    }
+  } catch (e) { out.predError = { status: 'ERR', message: String(e.message || e) }; console.log(` · 예측 실패: ${e.message}`); }
+} else {
+  console.log('예측 TOP5: GEMINI_KEY 미등록 — 생략');
+}
+
 fs.mkdirSync(path.join(root, 'data'), { recursive: true });
 /* ══════════ 누적 이력 적재 — data/history.json ══════════
    trends.json은 매 실행마다 덮어써서 '지금'만 남는다. 추이를 보려면 별도 누적이 필요하다.
@@ -465,6 +498,10 @@ function buildHistoryRecord(o) {
     surge: topSurge,
     export: (o.exportTrends || []).slice(0, 3).map(t => ({ n: t.name, d: t.delta })),
     search: (o.dlTrends || []).slice(0, 3).map(t => ({ n: t.name, d: t.delta })),
+    /* 제형별 점수 — 레터 히트맵의 '어제 대비'·30일 추이 */
+    form: Object.fromEntries((o.formRadar || []).map(f => [f.code, f.score])),
+    /* 예측 TOP5 순위 — 순위 변동(신규 진입·이탈) 추적 */
+    top5: (o.predictions || []).map(p => p.type),
   };
 }
 

@@ -1363,3 +1363,16 @@ table.ht td.num { font-variant-numeric: tabular-nums; }
 .sr-news { margin: 0; padding-left: 14px; font-size: 11px; line-height: 1.5; }
 .sr-news em { font-style: normal; color: var(--ink3); font-size: 9px; }
 .sr-news a { color: var(--ink); }
+
+/* ══ 레터 보관함 ══ */
+.lt-sheet { max-width: 1040px; }
+.lt-body { display: grid; grid-template-columns: 200px 1fr; min-height: 70vh; }
+.lt-list { list-style: none; margin: 0; padding: 8px; border-right: .5px solid var(--bg3); overflow-y: auto; max-height: 80vh; }
+.lt-list button { width: 100%; text-align: left; border: 0; background: none; padding: 7px 8px; border-radius: 6px; cursor: pointer; font-family: inherit; display: flex; flex-direction: column; gap: 1px; }
+.lt-list button b { font-size: 12px; color: var(--ink); }
+.lt-list button span { font-size: 9.5px; color: var(--ink3); }
+.lt-list button:hover { background: var(--bg); }
+.lt-list button.on { background: var(--navy2); }
+.lt-empty { font-size: 11px; color: var(--ink3); padding: 8px; }
+.lt-frame { width: 100%; height: 80vh; border: 0; background: var(--bg); }
+@media (max-width: 720px) { .lt-body { grid-template-columns: 1fr; } .lt-list { max-height: 140px; border-right: 0; border-bottom: .5px solid var(--bg3); } }
