@@ -6372,6 +6372,110 @@ function showCollectedData() {
 }
 
 /* ════ INIT ════ */
+/* ════ 04 시장 통계 레이더 — data/stats.json (GitHub Actions 수집) ════
+   공표 통계(관세청·KOSIS·관광공사·CPI)와 선행 지표(논문·조회수·특허·소비층·환율)를
+   소스별 카드로 보여준다. 소스가 실패하면 그 이유를 카드에 그대로 노출한다. */
+function sparkSvg(vals, w = 120, h = 28) {
+  const v = (vals || []).filter(Number.isFinite);
+  if (v.length < 2) return '';
+  const mn = Math.min(...v), mx = Math.max(...v), r = mx - mn || 1;
+  const pts = v.map((x, i) => `${(i / (v.length - 1) * (w - 4) + 2).toFixed(1)},${(h - 3 - (x - mn) / r * (h - 6)).toFixed(1)}`);
+  const up = v.at(-1) >= v[0];
+  return `<svg class="sr-spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">`
+    + `<polyline fill="none" stroke="${up ? 'var(--acc)' : 'var(--red)'}" stroke-width="1.6" points="${pts.join(' ')}"/>`
+    + `<circle cx="${pts.at(-1).split(',')[0]}" cy="${pts.at(-1).split(',')[1]}" r="2.2" fill="${up ? 'var(--acc)' : 'var(--red)'}"/></svg>`;
+}
+const fmtBig = (n, unit = '') => {
+  if (!Number.isFinite(n)) return '—';
+  if (unit === 'USD') return n >= 1e8 ? `$${(n / 1e8).toFixed(2)}억` : `$${Math.round(n / 1e4).toLocaleString()}만`;
+  if (unit === '백만원') return n >= 1e6 ? `${(n / 1e6).toFixed(2)}조원` : `${(n / 100).toFixed(0)}억원`;
+  if (unit === '명') return n >= 1e4 ? `${(n / 1e4).toFixed(1)}만명` : `${n.toLocaleString()}명`;
+  return `${(Math.round(n * 10) / 10).toLocaleString()}${unit && !/=/.test(unit) ? unit : ''}`;
+};
+const deltaTag = (d, suffix = '%') => !Number.isFinite(d) ? '<span class="sr-d">—</span>'
+  : `<span class="sr-d ${d > 0 ? 'up' : d < 0 ? 'dn' : ''}">${d > 0 ? '▲' : d < 0 ? '▼' : '='} ${Math.abs(d)}${suffix}</span>`;
+const ymLabel = p => !p ? '' : p.length === 6 ? `${p.slice(2, 4)}.${p.slice(4)}` : p.length === 5 ? `${p.slice(2, 4)}년 ${p.slice(4)}Q` : p;
+
+function srCardBody(id, src) {
+  const d = src.data;
+  if (!d) return '';
+  if (id === 'export') {
+    const t = d.total || [];
+    const last = t.at(-1) || {};
+    const hsName = { 3303: '향수', 3304: '기초·색조', 3305: '두발', 3307: '면도·목욕' };
+    return `<div class="sr-big">${fmtBig(last.v, 'USD')} ${deltaTag(last.yoy)}<small>${ymLabel(last.ym)} · 전년동월비</small></div>`
+      + sparkSvg(t.map(x => x.v), 240, 34)
+      + `<div class="sr-rows">${Object.entries(d.byHs || {}).map(([hs, s]) => { const l = s.at(-1) || {};
+          return `<div><span>${hsName[hs] || hs}</span>${sparkSvg(s.map(x => x.v), 70, 16)}<b>${fmtBig(l.v, 'USD')}</b>${deltaTag(l.yoy)}</div>`; }).join('')}</div>`
+      + `<div class="sr-sub">국가별 최근 12개월 · 전년비</div><div class="sr-rows">${(d.countries || []).slice(0, 8).map(c =>
+          `<div><span>${escHtml(c.name)}</span>${sparkSvg(c.recent, 70, 16)}<b>${fmtBig(c.last12, 'USD')}</b>${deltaTag(c.yoy)}</div>`).join('')}</div>`;
+  }
+  if (['online', 'overseas', 'retail', 'cpi', 'tourism'].includes(id)) {
+    const series = (d.series || []).slice(0, id === 'overseas' ? 10 : 6);
+    return `<div class="sr-rows">${series.map(s => `<div><span title="${escHtml(s.name)}">${escHtml(s.name.replace(/화장품 · |· 거래액|· 판매액지수/g, '').slice(0, 22))}</span>`
+      + `${sparkSvg((s.points || []).map(x => x.v), 70, 16)}<b>${fmtBig(s.last, d.unit)}</b>${deltaTag(s.yoy)}</div>`).join('')}</div>`
+      + `<div class="sr-sub">최근 ${ymLabel(series[0]?.lastP)} · 단위 ${escHtml(d.unit || '')} · 증감은 전년 동기비</div>`;
+  }
+  if (id === 'ingredients') {
+    const rows = (d.rows || []).slice().sort((a, b) => (b.viewsMom ?? -999) - (a.viewsMom ?? -999));
+    return `<div class="sr-rows sr-ing"><div class="sr-h"><span>성분</span><span>해외 조회 3개월</span><span>논문 12개월</span></div>${rows.map(r =>
+      `<div><span>${escHtml(r.ko)}</span>${sparkSvg(r.views, 60, 16)}${deltaTag(r.viewsMom)}<b>${Number.isFinite(r.papers) ? r.papers.toLocaleString() + '편' : '—'}</b>${deltaTag(r.papersYoy)}</div>`).join('')}</div>`
+      + `<div class="sr-sub">조회수: 영문 Wikipedia 월간(최근 3개월 vs 직전 3개월) · 논문: PubMed 최근 12개월 vs 직전 12개월</div>`;
+  }
+  if (id === 'ingredientsKr') {
+    const rows = (d.rows || []).slice().sort((a, b) => (b.mom ?? -999) - (a.mom ?? -999));
+    return `<div class="sr-rows">${rows.map(r => `<div><span>${escHtml(r.ko)}</span>${sparkSvg(r.ratios, 70, 16)}<b></b>${deltaTag(r.mom)}</div>`).join('')}</div>`
+      + `<div class="sr-sub">네이버 검색 상대지수 · 최근 3개월 vs 직전 3개월</div>`;
+  }
+  if (id === 'exportNews') {
+    return `<div class="sr-chips">${(d.mentions || []).slice(0, 8).map(m => `<span>${escHtml(m.n)} ${m.c}</span>`).join('') || '<span>국가 언급 없음</span>'}</div>`
+      + `<ul class="sr-news">${(d.items || []).slice(0, 5).map(i => `<li><a href="${escHtml(safeUrl(i.link)) || '#'}" target="_blank" rel="noopener">${escHtml(i.title)}</a> <em>${escHtml(i.date)}</em></li>`).join('')}</ul>`;
+  }
+  if (id === 'patents') {
+    const s = d.series || [];
+    const l3 = s.slice(-3).reduce((a, x) => a + x.v, 0), p3 = s.slice(-6, -3).reduce((a, x) => a + x.v, 0);
+    return `<div class="sr-big">${l3.toLocaleString()}건 ${deltaTag(p3 ? Math.round((l3 - p3) / p3 * 1000) / 10 : null)}<small>최근 3개월 공개 · 직전 3개월비</small></div>`
+      + sparkSvg(s.map(x => x.v), 240, 34) + `<div class="sr-sub">${escHtml(d.ipc)} · ${escHtml(d.basis)} 기준 월별</div>`;
+  }
+  if (id === 'demographics') {
+    const bar = x => `<div><span>${escHtml(x.label)}</span><i class="sr-bar"><i style="width:${Math.min(100, x.share)}%"></i></i><b>${x.share}%</b>${deltaTag(x.shiftPp, '%p')}</div>`;
+    return `<div class="sr-rows">${(d.age || []).map(bar).join('')}${(d.gender || []).map(bar).join('')}</div>`
+      + `<div class="sr-sub">${escHtml(d.category)} 쇼핑 클릭 비중 · 최근 3개월 vs 1년 전 3개월</div>`;
+  }
+  if (id === 'fx') {
+    const hist = (window._statsHistory || []).filter(h => h.fx);
+    return `<div class="sr-rows">${Object.entries(d).map(([k, x]) => `<div><span>${escHtml(x.label)}</span>${sparkSvg(hist.map(h => h.fx[k]), 70, 16)}<b>${fmtBig(x.v)}</b><em>${escHtml(x.cycle || '')}</em></div>`).join('')}</div>`
+      + `<div class="sr-sub">${hist.length < 20 ? `기준선 쌓는 중 (${hist.length}/20일) — ` : ''}매일 스냅샷을 누적해 추이를 그립니다</div>`;
+  }
+  return '';
+}
+
+function renderStatsRadar(stats) {
+  const el = document.getElementById('zStats');
+  if (!el) return;
+  if (!stats?.sources) { el.innerHTML = '<div class="z1-placeholder">통계 레이더 데이터가 아직 없습니다 — 다음 자동 수집(매일 06시) 이후 표시됩니다.</div>'; return; }
+  const order = ['export', 'online', 'overseas', 'retail', 'tourism', 'cpi', 'ingredients', 'ingredientsKr', 'patents', 'demographics', 'fx', 'exportNews'];
+  const chip = s => s.status === 'ok' ? '<span class="sr-st ok">정상</span>'
+    : s.data ? `<span class="sr-st stale">이전 값 · ${escHtml(s.staleSince || '')}</span>`
+    : s.status === 'nokey' ? '<span class="sr-st nokey">키 필요</span>' : '<span class="sr-st err">수집 실패</span>';
+  const okN = Object.values(stats.sources).filter(s => s.status === 'ok').length;
+  el.innerHTML = `<div class="sr-head">수집 ${escHtml(stats.date || '')} · ${okN}/${Object.keys(stats.sources).length} 소스 정상</div>`
+    + `<div class="sr-grid">${order.filter(id => stats.sources[id]).map(id => { const s = stats.sources[id];
+      return `<div class="sr-card${s.data ? '' : ' empty'}"><div class="sr-t">${escHtml(s.label)} ${chip(s)}</div>`
+        + (s.status !== 'ok' && s.msg ? `<div class="sr-msg">${escHtml(s.msg)}</div>` : '')
+        + srCardBody(id, s) + '</div>'; }).join('')}</div>`;
+}
+async function loadStatsRadar() {
+  try {
+    const [s, h] = await Promise.all([
+      fetch(`data/stats.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null),
+      fetch(`data/stats-history.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []),
+    ]);
+    window._statsHistory = h; window._stats = s;
+    renderStatsRadar(s);
+  } catch { renderStatsRadar(null); }
+}
+
 function init() {
   loadKeys();
   const purged = purgeLegacyFallbackLedger();
@@ -6383,6 +6487,7 @@ function init() {
   renderZ3();
   renderZ4();
   loadExpoServerSchedule().then(() => renderZ4());
+  loadStatsRadar();
   renderScoreboard();
   renderFunnel();
 

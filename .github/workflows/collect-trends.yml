@@ -8,7 +8,9 @@
 #   NAVER_CLIENT_ID / NAVER_CLIENT_SECRET  (네이버 뉴스·DataLab·쇼핑인사이트)
 #   ECOS_KEY                               (한국은행)
 #   DATAGO_KEY (또는 기존 PUBLIC_KEY)      (data.go.kr 공공데이터)
-#   GEMINI_KEY                             (선택 — TRACK B 사전수집 시 업체명 추출 품질 향상)
+#   GEMINI_KEY                             (예측 TOP5 자동 산출·레터 — TRACK B 업체명 추출에도 사용)
+#   KOSIS_KEY                              (통계 레이더 ②④ — kosis.kr/openapi)
+#   KIPRIS_KEY                             (통계 레이더 C — 특허 공개 건수)
 #   RETAIL_FEEDS                           (선택 — Layer1 글로벌 선행시장 '공식 상품피드')
 #     └ Sephora·Ulta·@cosme는 직접 스크래핑이 이용약관·봇차단으로 불가하다.
 #       제휴/승인을 받으면 아래 형식으로 피드 URL만 등록하면 즉시 실측 전환된다:
@@ -60,11 +62,21 @@ jobs:
           RETAIL_FEEDS: ${{ secrets.RETAIL_FEEDS }}
         run: node scripts/collect-data.mjs
 
+      - name: Collect market statistics (통계 레이더 ①~④·A~E)
+        env:
+          DATAGO_KEY: ${{ secrets.DATAGO_KEY || secrets.PUBLIC_KEY }}
+          KOSIS_KEY: ${{ secrets.KOSIS_KEY }}
+          ECOS_KEY: ${{ secrets.ECOS_KEY }}
+          KIPRIS_KEY: ${{ secrets.KIPRIS_KEY }}
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+        run: node scripts/collect-stats.mjs
+
       - name: Commit data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/trends.json data/trackb-fallback.json data/history.json data/expos.json
+          git add -A data/
           if git diff --cached --quiet; then
             echo "변경 없음 — 커밋 생략"
             exit 0
