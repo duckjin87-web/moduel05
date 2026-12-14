@@ -1,0 +1,389 @@
+{
+ "updatedAt": "2026-12-14T09:32:14.985Z",
+ "date": "2026-12-14",
+ "sources": {
+  "online": {
+   "label": "② KOSIS 온라인쇼핑 화장품 거래액",
+   "status": "nokey",
+   "msg": "KOSIS_KEY 미등록 — kosis.kr/openapi 에서 무료 발급",
+   "ms": 5
+  },
+  "overseas": {
+   "label": "② KOSIS 역직구(해외직접판매) 화장품",
+   "status": "nokey",
+   "msg": "KOSIS_KEY 미등록 — kosis.kr/openapi 에서 무료 발급",
+   "ms": 6
+  },
+  "retail": {
+   "label": "② KOSIS 소매판매액지수 화장품",
+   "status": "nokey",
+   "msg": "KOSIS_KEY 미등록 — kosis.kr/openapi 에서 무료 발급",
+   "ms": 6
+  },
+  "cpi": {
+   "label": "④ 화장품 소비자물가지수",
+   "status": "nokey",
+   "msg": "KOSIS_KEY 또는 ECOS_KEY 필요",
+   "ms": 4
+  },
+  "ingredientsKr": {
+   "label": "A 성분 국내 검색(네이버)",
+   "status": "nokey",
+   "msg": "NAVER_CLIENT_ID/SECRET 미등록",
+   "ms": 3
+  },
+  "patents": {
+   "label": "C 화장품 특허 공개(KIPRIS)",
+   "status": "nokey",
+   "msg": "KIPRIS_KEY 미등록 — plus.kipris.or.kr 무료 회원 키",
+   "ms": 1
+  },
+  "demographics": {
+   "label": "D 소비층 연령·성별(쇼핑인사이트)",
+   "status": "nokey",
+   "msg": "NAVER_CLIENT_ID/SECRET 미등록",
+   "ms": 1
+  },
+  "fx": {
+   "label": "E 환율·수입물가(ECOS)",
+   "status": "nokey",
+   "msg": "ECOS_KEY(한국은행) 미등록",
+   "ms": 1
+  },
+  "exportNews": {
+   "label": "B 수출 현장 뉴스(KOTRA 등)",
+   "status": "ok",
+   "data": {
+    "items": [
+     {
+      "title": "K뷰티 수출 10년… 700억원 이상 판 기업 8곳서 31곳으로 - 조선일보",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNTjNMNE85VnNCSTV2UlJJYnR1SGRrYy1LdlZUTVBaajBGM1dOSk5IQzQ4Qnl5ZDh6WXc0YklsemQxWGFIanA1THZNTXpzUnVNOVpTaERmbmw0bldfc0ZYRm1HWkJ5X3Rvel9YWXc3UTVBMUR2VmFPREdtaTlYWnVFT1NHWkVUcEtaNnZuTUpR?oc=5",
+      "date": "2026-11-29"
+     },
+     {
+      "title": "화장품 | 2027년 K뷰티 수출 성장, 수혜는 글로벌 ODM·부자재로 확대 - 네이버 프리미엄콘텐츠",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOeUtId0E5dV9SLWJxVXpQYTRZZXJSaUEzSjAzX2VqQ1ktZVU4VVA2Zk96Q3A5S3Zvdm1iekJxRDdSWlQyQWxfTUx0MWdJQVh0blVuZUJlbjM2Q1NkTk4xOXpxanZaNVp0OFZ6WW5hcjd6UU5WUWp2Q3A3WWh4ajhjTjFXZ2Y4ZGdX?oc=5",
+      "date": "2026-11-30"
+     },
+     {
+      "title": "내년 K-뷰티 수출 증가액 80.8% 기초화장품에 집중 - 팜뉴스",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9VUjdqZ2wzUDhvbzVjQ3JZYVR4UktUR21rUkFqd0YxbWYtMHJwTkVuRm5WLVhnNS1Sa1hrUmRGblJ6eEFLNUZmUGh2ME5rZ1pkdWxEMnM3VkpZQzEzU2toVGY2UC10X2o4ZEVhOA?oc=5",
+      "date": "2026-12-13"
+     },
+     {
+      "title": "제주 화장품 수출 90% 가까이 껑충… 10개월 만에 지난해 실적 넘었다 - 서울신문",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5Yd0E4VVNXUS11Nl9sem9zRlc4RnA5dGEzQkVRLThNWks5TUg0NFpPSXdPQTd6UE01Y1NjN0FXMTBsSkd0TldYYWxKX2hiVEFOSEY3T2c5TmJaTXpCU2c2ZFNEbjA4TzRiNlNjYWVlSQ?oc=5",
+      "date": "2026-11-26"
+     },
+     {
+      "title": "\"바이오헬스 수출 올해 300억 달러 첫 돌파... 화장품 33% 급증\" - 히트뉴스",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA4UFJfMU93dEltUjNHQkItalpEa2FhSkxNNUp2cE10MF8xN04tQlFXeTBaSUxpMFFHYk1YLV9oaDBmQjFzQmhPcjl0RHdqVkxmNW0xUEZsV2dRaTVWb0dvdk5Eb1o0UFRfOUlN?oc=5",
+      "date": "2026-12-08"
+     },
+     {
+      "title": "화장품·라면도 날았다…K-소비재 수출 역대 최대 - 연합뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBuc056ZXNJTEFyMGFOTEFZTHF0X3lxQlFyNDdwWi0yLTEzcHZXMGNJeEgyWnMwLThBNjRES3ZwemdvSDNPaGwzZWZvT3RtRkswMVF5a0pPU2pDMEnSAWBBVV95cUxOWGI2S0ZCaUtvQTB1YndRVndmUC1NTVQtSFJiZUdkUmtNaGNZYzlsLVFCNUpkdG5Qc2RRRUowMV9ONmVZZU9vYmFNdHNhb0RqT1U4d1FVV1Y1NC1tNlREd18?oc=5",
+      "date": "2026-11-25"
+     },
+     {
+      "title": "\"동국제약, 화장품 수출 물량 공급 부족할 정도로 호조…목표가↑\"-하나 - 한국경제",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1FY3RlRFh0YVdITVFvQ0YyN0ZIbTdFN2pyNGVXU3RCZVBSM3FxWV81cGN3b3hzSFU0RnpTVzVJRnNVSmt6Q0JoaGlhWGFiZkoxQjhqaHdYb0hsUQ?oc=5",
+      "date": "2026-12-09"
+     },
+     {
+      "title": "한중 관계 개선에 수출 호조까지… 연말 성수기 앞둔 화장품주 '방긋' - 머니투데이",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1sZDVSN0d6eVJrRHBITEVEcHNWQW8tdUttTWRwTjRPNHdQYW1NTy1SVTBiSnA2blo4Y1lrNk1HMmlDcWhUNExyM0JGWmxodFhJTjJCLU1jc29Ea0VLWVZ4blJORm52a0RI0gFuQVVfeXFMT0lMRVQ0T0xISU95ZjRzb3BDeGgtbXNMZ01FU2NlRVRwUlVLUFh1cUNOd2xhSFVUaDJHNlJWM2l1aFVvczNUU0NsUGpnTkUzNk1aMjlTNWVMTjJkc3p2UFFtZFlCbHRjb19OWlBUZGc?oc=5",
+      "date": "2026-11-25"
+     },
+     {
+      "title": "연말에도 달리는 화장품…11월 수출 역대 두 번째 - 연합인포맥스",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBSRmdmbUNkZ3FkaUdzWUhVaWRwVXkxaWJCajI3SXY0SnVCaktGSjQ3VkxJTWdqUlhFRkRENXBqOWEyRGVmZzV1dC13S2ZDc1lRclNmeDBKRW05NkpGTjZEQ0ZqWmlRZk5PSE05QVFsZmg?oc=5",
+      "date": "2026-12-02"
+     },
+     {
+      "title": "11월 화장품 수출, 14.5억달러(+53%)... 누계 139억달러로 작년 실적 25억달러 초과 - CNC NEWS",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE52Nl9lREpiZk9aM1VDNDllUEZISWJhOVpPeG12VUxOY2RQbjAwYXdkeVZlamliV1ZqYXczRmhXRDh1STBUeWg1eUdVcGFfNnRyNnlxLWhmTzk2WFprMVZPa1ln?oc=5",
+      "date": "2026-12-01"
+     },
+     {
+      "title": "'화장품이 잘 팔리네' 대구·경북 화장품 수출 5년 연속 증가 - 대구MBC",
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9hTzU1eC03UDBYTE5iSUJQZ1VlN3FTX0xJNVVaUEM4aE9sZmZTekZMLTlkWW9OTm9yRWhzOWo4NnAyT24xOGR4amtLZ1U?oc=5",
+      "date": "2026-12-10"
+     },
+     {
+      "title": "대구경북 화장품 수출 5년 연속 증가…K-뷰티 열풍에 285% 성장 - 매일신문",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBUWFd2M0hoWnRUc0dvSlFyejI3anpFVmw1b2Z2UTRWRm5OOGlDSThUcy1veXlaamhWWi1DMlJ0X3Nyd3BoWFRINzItVmhwSXFIUWQ5dzNkZWtlV3A0eDlVbUVn?oc=5",
+      "date": "2026-12-10"
+     }
+    ],
+    "mentions": []
+   },
+   "okDate": "2026-12-14",
+   "ms": 614
+  },
+  "tourism": {
+   "label": "③ 관광공사 국적별 방한객",
+   "status": "error",
+   "msg": "fetch failed",
+   "ms": 10485
+  },
+  "export": {
+   "label": "① 관세청 화장품 수출(월별·국가별)",
+   "status": "error",
+   "msg": "fetch failed",
+   "ms": 10618
+  },
+  "ingredients": {
+   "label": "A 성분 레이더(PubMed·Wikipedia)",
+   "status": "ok",
+   "msg": "일부 실패 2건",
+   "data": {
+    "rows": [
+     {
+      "ko": "PDRN",
+      "papers": 93,
+      "papersPrev": 68,
+      "papersYoy": 36.8,
+      "views": [
+       1276,
+       1517,
+       1891,
+       2212,
+       2488,
+       2240,
+       2045,
+       2165,
+       2584,
+       2543,
+       3704,
+       154
+      ],
+      "views3m": 6401,
+      "viewsMom": -5.8
+     },
+     {
+      "ko": "엑소좀",
+      "papers": 380,
+      "papersPrev": 377,
+      "papersYoy": 0.8,
+      "views": [
+       3733,
+       3655,
+       3279,
+       3195,
+       3203,
+       3121,
+       3793,
+       2391,
+       1926,
+       2193,
+       2210,
+       1865,
+       46
+      ],
+      "views3m": 4121,
+      "viewsMom": -36.7
+     },
+     {
+      "ko": "나이아신아마이드",
+      "papers": 70,
+      "papersPrev": 67,
+      "papersYoy": 4.5,
+      "views": [
+       11390,
+       19620,
+       13175,
+       13125,
+       12646,
+       11399,
+       8700,
+       7632,
+       8164,
+       8369,
+       8037,
+       7765,
+       275
+      ],
+      "views3m": 16077,
+      "viewsMom": -33.5
+     },
+     {
+      "ko": "레티놀",
+      "papers": 94,
+      "papersPrev": 99,
+      "papersYoy": -5.1,
+      "views": [
+       15961,
+       12369,
+       10249,
+       10272,
+       9764,
+       9102,
+       8834,
+       7607,
+       7352,
+       7009,
+       6837,
+       7114,
+       215
+      ],
+      "views3m": 14166,
+      "viewsMom": -35.5
+     },
+     {
+      "ko": "바쿠치올",
+      "papers": 38,
+      "papersPrev": 34,
+      "papersYoy": 11.8,
+      "views": [
+       1876,
+       1748,
+       1539,
+       1546,
+       1473,
+       1640,
+       1238,
+       1270,
+       1256,
+       1422,
+       1337,
+       1593,
+       49
+      ],
+      "views3m": 2979,
+      "viewsMom": -24.5
+     },
+     {
+      "ko": "병풀(시카)",
+      "papers": 36,
+      "papersPrev": 37,
+      "papersYoy": -2.7,
+      "views": [
+       21650,
+       14351,
+       13295,
+       13940,
+       23147,
+       17527,
+       15045,
+       13373,
+       12406,
+       11467,
+       10716,
+       8915,
+       267
+      ],
+      "views3m": 19898,
+      "viewsMom": -46.6
+     },
+     {
+      "ko": "트라넥삼산",
+      "papers": 84,
+      "papersPrev": 109,
+      "papersYoy": -22.9,
+      "views": [
+       12562,
+       13184,
+       11393,
+       12213,
+       10610,
+       11372,
+       11201,
+       10660,
+       10520,
+       11784,
+       10579,
+       10048,
+       557
+      ],
+      "views3m": 21184,
+      "viewsMom": -35.7
+     },
+     {
+      "ko": "펩타이드",
+      "papers": 487,
+      "papersPrev": 516,
+      "papersYoy": -5.6,
+      "views": [
+       20878,
+       31802,
+       27353,
+       45514,
+       42711,
+       36261,
+       29993,
+       37341,
+       27931,
+       29855,
+       39924,
+       24744,
+       728
+      ],
+      "views3m": 65396,
+      "viewsMom": -31.3
+     },
+     {
+      "ko": "세라마이드",
+      "papers": 103,
+      "papersPrev": 88,
+      "papersYoy": 17,
+      "views": [
+       5569,
+       5769,
+       5132,
+       4829,
+       4622,
+       4440,
+       3819,
+       3404,
+       3663,
+       4580,
+       3958,
+       3850,
+       151
+      ],
+      "views3m": 7959,
+      "viewsMom": -31.7
+     },
+     {
+      "ko": "아젤라산",
+      "papers": 41,
+      "papersPrev": 25,
+      "papersYoy": 64,
+      "views": [
+       7442,
+       8272,
+       7390,
+       7657,
+       7963,
+       8743,
+       11094,
+       11510,
+       10508,
+       11154,
+       8826,
+       8585,
+       292
+      ],
+      "views3m": 17703,
+      "viewsMom": -46.6
+     },
+     {
+      "ko": "글루타치온",
+      "papers": 224,
+      "papersPrev": 242,
+      "papersYoy": -7.4
+     },
+     {
+      "ko": "스쿠알란",
+      "papers": 14,
+      "papersPrev": 17,
+      "papersYoy": -17.6
+     }
+    ]
+   },
+   "okDate": "2026-12-14",
+   "ms": 13039
+  }
+ }
+}
