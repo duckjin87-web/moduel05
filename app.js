@@ -6487,23 +6487,35 @@ async function loadStatsRadar() {
   } catch { renderStatsRadar(null); }
 }
 
-/* ════ 레터 보관함 — 매일 발송된 레터(data/letters)를 날짜별로 ════ */
-async function openLetterArchive() {
+/* ════ 레터 보관함 — 데일리 레터(data/letters)와 주간 브리핑(data/weekly)을 날짜별로 ════ */
+const LETTER_KINDS = {
+  daily:  { dir: 'data/letters', empty: '아직 레터가 없습니다 — 다음 자동 수집(매일 06시) 후 생깁니다.',
+            meta: x => `${x.sentAt ? '발송됨' : x.sendError ? '발송 실패' : '미발송'} · 변화 ${Number(x.changes) || 0}건`, label: x => x.date },
+  weekly: { dir: 'data/weekly', empty: '아직 주간 브리핑이 없습니다 — 매주 금요일 07시에 첫 호가 발행됩니다.',
+            meta: x => `${x.sentAt ? '발송됨' : x.sendError ? '발송 실패' : '미발송'} · 순위 변동 ${Number(x.movers) || 0}건`, label: x => `${x.week || ''} ${x.date}` },
+};
+async function openLetterArchive(kind) {
+  kind = typeof kind === 'string' && Object.hasOwn(LETTER_KINDS, kind) ? kind : 'daily';
+  const K = LETTER_KINDS[kind];
   const ov = document.getElementById('letterOverlay');
   ov.classList.add('open');
+  ov.querySelectorAll('[data-lt]').forEach(b => { b.classList.toggle('on', b.dataset.lt === kind); b.setAttribute('aria-selected', b.dataset.lt === kind); });
   const list = document.getElementById('letterList');
+  const frame = document.getElementById('letterFrame');
+  list.innerHTML = '<li class="lt-empty">불러오는 중…</li>';
+  frame.removeAttribute('src');
   let idx = [];
   try {
-    const r = await fetch(`data/letters/index.json?t=${Date.now()}`, { cache: 'no-store' });
+    const r = await fetch(`${K.dir}/index.json?t=${Date.now()}`, { cache: 'no-store' });
     if (r.ok) idx = await r.json();
   } catch {}
-  if (!idx.length) { list.innerHTML = '<li class="lt-empty">아직 레터가 없습니다 — 다음 자동 수집(매일 06시) 후 생깁니다.</li>'; return; }
-  list.innerHTML = idx.map(x => `<li><button data-d="${escHtml(x.date)}"><b>${escHtml(x.date)}</b>`
-    + `<span>${x.sentAt ? '발송됨' : x.sendError ? '발송 실패' : '미발송'} · 변화 ${Number(x.changes) || 0}건</span></button></li>`).join('');
+  if (!Array.isArray(idx) || !idx.length) { list.innerHTML = `<li class="lt-empty">${K.empty}</li>`; return; }
+  list.innerHTML = idx.map(x => `<li><button data-d="${escHtml(x.date)}"><b>${escHtml(K.label(x))}</b>`
+    + `<span>${escHtml(K.meta(x))}</span>${x.headline ? `<span class="lt-hl">${escHtml(x.headline)}</span>` : ''}</button></li>`).join('');
   const show = d => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
-    const url = `data/letters/${d}.html`;
-    document.getElementById('letterFrame').src = url;
+    const url = `${K.dir}/${d}.html`;
+    frame.src = url;
     document.getElementById('letterOpenNew').href = url;
     list.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.d === d));
   };
@@ -6532,7 +6544,8 @@ function init() {
   /* 버튼 이벤트 */
   document.getElementById('btnApiSet').addEventListener('click', toggleApiPanel);
   document.getElementById('btnRepPanel').addEventListener('click', toggleRepPanel);
-  document.getElementById('btnLetters').addEventListener('click', openLetterArchive);
+  document.getElementById('btnLetters').addEventListener('click', () => openLetterArchive('daily'));
+  document.querySelectorAll('#letterOverlay [data-lt]').forEach(b => b.addEventListener('click', () => openLetterArchive(b.dataset.lt)));
   document.getElementById('btnLetterClose').addEventListener('click', () => document.getElementById('letterOverlay').classList.remove('open'));
   document.getElementById('letterOverlay').addEventListener('click', e => { if (e.target.id === 'letterOverlay') e.currentTarget.classList.remove('open'); });
   document.getElementById('btnRepClose').addEventListener('click', closeReport);

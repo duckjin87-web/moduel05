@@ -32,6 +32,8 @@
   const nowYm = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' }).slice(0, 7);
 
   let B = null;            /* briefing.json */
+  let W = null;            /* data/weekly/latest.json — 주간 브리핑(있으면) */
+  let prevLabel = '지난 브리핑';
   let SUP = null;          /* stats.sources.supply.data */
   const S = {
     month: '2027-03',
@@ -47,6 +49,31 @@
   const LANE_TOP = 5;
   let lastScore = {};      /* 바·숫자 애니메이션 출발점 */
   let root;
+
+  /* ── 주간 보정 반영 — 이번 달 이후 곡선에 주간 adj를 더하고, 비교 기준을 '지난주'로 ── */
+  function applyWeekly() {
+    if (!W) return;
+    const cur = B.months.indexOf(nowYm());
+    const from = cur < 0 ? 0 : cur;
+    const add = (c, a) => c.map((v, k) => k >= from ? Math.max(0, Math.min(100, Math.round(v + a))) : v);
+    let hasPrev = false;
+    for (const it of B.items) {
+      const w = W.items[it.id]; if (!w) continue;
+      it.base = it.curve;
+      it.curve = add(it.base, w.adj || 0);
+      if (W.prevDate && w.adjPrev != null) { it.prev = add(it.base, w.adjPrev); hasPrev = true; }
+    }
+    /* 프리셋은 주간 브리핑의 목표월(오늘+3·+6개월)을 따른다 — 매주 같은 기준으로 비교 */
+    const hz = [['3개월 후', W.horizons?.m3], ['6개월 후', W.horizons?.m6]].filter(([, m]) => B.months.includes(m));
+    if (hz.length === 2) B.presets = hz.map(([label, month]) => ({ label, month }));
+    if (hasPrev) prevLabel = `지난주(${W.prevDate.slice(5).replace('-', '/')})`;
+  }
+  /** 선택 월이 주간 목표월(3·6개월)이면 그 순위 변동 */
+  function weeklyDiff(id) {
+    if (!W) return null;
+    const h = W.horizons.m3 === S.month ? 'm3' : W.horizons.m6 === S.month ? 'm6' : null;
+    return h ? { h, ...W.diff[h][id] } : null;
+  }
 
   /* ── 계산 ── */
   const mi = ym => Math.max(0, B.months.indexOf(ym));
@@ -140,7 +167,7 @@
           <div class="bf-range-row"><button class="bf-play" id="bfPlay" title="1월→8월 자동 재생" aria-label="자동 재생">${S.playing ? '❚❚' : '▶'}</button>
           <input type="range" id="bfRange" min="1" max="${B.months.length - 1}" step="1" value="${i}" aria-valuetext="${S.month}"></div>
           <div class="bf-ticks">${B.months.slice(1).map(m => `<span>${+m.slice(5)}월</span>`).join('')}</div></div>
-        <label class="bf-switch"><input type="checkbox" id="bfCompare"${S.compare ? ' checked' : ''}><i></i>지난 브리핑과 비교</label>
+        <label class="bf-switch"><input type="checkbox" id="bfCompare"${S.compare ? ' checked' : ''}><i></i>${esc(prevLabel)}와 비교</label>
       </div>
       <div class="bf-filters"><div>${laneChips}</div><div>${stChips}</div><div class="bf-ev">${ev}</div></div>
     </div>`;
@@ -170,6 +197,17 @@
       { k: 'now', t: '지금 착수', v: urgent, s: '리드타임상 이번 달까지 시작' },
     ];
   }
+  function renderWeekly() {
+    if (!W) return `<div class="bf-wk bf-wk-empty"><b>주간 브리핑</b><span>매주 금요일 07시 첫 발행 후 여기에 이번 주 순위 변동과 사유가 표시됩니다.</span><button data-weekly="1">주간 브리핑 보관함</button></div>`;
+    const name = id => item(id)?.name || id;
+    const movers = (W.movers || []).slice(0, 8);
+    return `<div class="bf-wk"><div class="bf-wk-hd"><span class="bf-wk-tag">WEEKLY ${esc(W.week.slice(5))}</span><b>${esc(W.text?.headline || '')}</b>
+        <button data-weekly="1">주간 브리핑 열기 ›</button></div>
+      <div class="bf-wk-mv">${movers.length ? movers.map(m => `<button class="bf-mv" data-open="${m.id}" title="${esc((W.text?.items?.[m.id]?.change) || W.reasons[m.id][m.h].change)}">
+        <em>${m.h === 'm3' ? '3M' : '6M'}</em>${esc(name(m.id))}<b class="${m.move > 0 ? 'up' : 'dn'}">${m.move > 0 ? '▲' : '▼'}${Math.abs(m.move)}</b></button>`).join('')
+        : `<span class="bf-wk-none">${W.prevDate ? '지난주 대비 순위 변동 없음' : '첫 주간 브리핑 — 다음 주부터 순위 변동이 표시됩니다'}</span>`}</div></div>`;
+  }
+
   function renderKpi() {
     return `<div class="bf-kpi">${kpis().map(k => `<div class="bf-tile t-${k.k}"><span>${k.t}</span><b data-kpi="${k.k}">${k.v}</b><small>${k.s}</small></div>`).join('')}</div>`;
   }
@@ -184,13 +222,14 @@
     const more = all.length - list.length;
     const cards = list.map((it) => { const r = all.indexOf(it);
       const st = stageAt(it, i), v = it.curve[i], pv = it.prev ? it.prev[i] : null;
-      const si = startInfo(it), sup = supplyOf(it);
+      const si = startInfo(it), sup = supplyOf(it), wd = weeklyDiff(it.id);
+      const wk = wd ? (wd.isNew ? '<em class="bf-wkb new" title="이번 주 새로 진입">주간 NEW</em>' : wd.move ? `<em class="bf-wkb ${wd.move > 0 ? 'up' : 'dn'}" title="지난주 ${wd.prev}위 → ${wd.rank}위">주간 ${wd.move > 0 ? '▲' : '▼'}${Math.abs(wd.move)}</em>` : '') : '';
       const dim = linked && !linked.has(it.id) ? ' dim' : '';
       const foc = S.focus === it.id ? ' focus' : (linked && linked.has(it.id) ? ' link' : '');
       const delta = S.compare ? (pv == null ? '<em class="bf-new">NEW</em>' : `<em class="bf-dl ${v - pv > 0 ? 'up' : v - pv < 0 ? 'dn' : ''}">${v - pv > 0 ? '▲' : v - pv < 0 ? '▼' : '='}${Math.abs(v - pv)}</em>`) : '';
       return `<article class="bf-card st-${st}${dim}${foc}" data-id="${it.id}" tabindex="0" style="--i:${r};--c:${LANE_COLOR[key]}" aria-label="${esc(it.name)} ${STAGE[st].t} ${v}">
         <div class="bf-c1"><span class="bf-rk">${r + 1}</span><span class="bf-nm">${esc(it.name)}<small>${esc(it.sub)}</small></span>
-          <span class="bf-st"><b>${STAGE[st].i}</b>${STAGE[st].t}</span></div>
+          <span class="bf-stw"><span class="bf-st"><b>${STAGE[st].i}</b>${STAGE[st].t}</span>${wk}</span></div>
         <div class="bf-c2"><span class="bf-bar"><i data-w="${v}" style="width:${lastScore[it.id] ?? 0}%"></i>${S.compare && pv != null ? `<u style="left:${pv}%"></u>` : ''}</span>
           <b class="bf-sc" data-v="${v}">${lastScore[it.id] ?? 0}</b>${delta}</div>
         <div class="bf-c3">${spark(it)}<span class="bf-meta"><span>피크 ${ymLabel(peakYm(it))}</span><span class="bf-start ${si.cls}">${si.t}</span>
@@ -291,6 +330,7 @@
         <div><span>피크</span><b>${ymLabel(peakYm(it))}</b></div><div class="bf-start ${si.cls}"><span>리드타임 ${it.lead}개월</span><b>${si.t.replace(/ · .*/, '')}</b></div></div>
       ${spark(it, 420, 70).replace('class="bf-sp"', 'class="bf-sp bf-sp-lg"')}
       <p class="bf-dw-why">${esc(it.why)}</p>
+      ${weeklyDrawer(it)}
       <h5>근거</h5><dl>${it.evidence.map(e => `<dt>${esc(e.k)}</dt><dd>${esc(e.v)}</dd>`).join('')}
         ${sup ? `<dt>식약처 등록(매일 수집)</dt><dd>${sup.n.toLocaleString()}품목${sup.d7 != null ? ` · 최근 7일 ${sup.d7 > 0 ? '+' : ''}${sup.d7}` : ' · 7일치가 쌓이면 증가분 표시'}</dd>` : ''}</dl>
       <h5>생산 액션</h5><p class="bf-dw-act">${esc(it.action)}</p>
@@ -300,6 +340,22 @@
     dw.hidden = false;
     requestAnimationFrame(() => dw.classList.add('open'));
     document.getElementById('bfDwClose').focus();
+  }
+  function weeklyDrawer(it) {
+    if (!W || !W.reasons?.[it.id]) return '';
+    const T = W.text?.items?.[it.id];
+    const w = W.items[it.id];
+    const row = h => { const d = W.diff[h][it.id], R = W.reasons[it.id][h];
+      const ch = (T && T.change) || R.change;
+      return `<div class="bf-dw-wkrow"><span>${h === 'm3' ? '3개월' : '6개월'} 후 · ${W.horizons[h].replace('-', '.')}</span>
+        <b>${d.rank}위${d.prev ? ` <small>(지난주 ${d.prev}위)</small>` : d.isNew ? ' <small>NEW</small>' : ''}</b>
+        ${ch ? `<p class="chg">${esc(ch)}</p>` : '<p class="same">지난주와 같은 순위</p>'}</div>`; };
+    return `<details class="bf-dw-wk" open><summary>이번 주 순위 변동과 사유 <small>${esc(W.week)} · ${esc(W.date)}</small></summary>
+      ${row('m3')}${row('m6')}
+      <p class="bf-dw-wkwhy"><b>예측 사유</b> ${esc((T && T.reason) || W.reasons[it.id].m3.reason)}</p>
+      <p class="bf-dw-wkn">주간 보정 ${w.adj > 0 ? '+' : ''}${w.adj}${w.adjPrev != null ? ` (지난주 ${w.adjPrev})` : ''}${w.news7 != null ? ` · 업계 뉴스 ${w.news7}건${w.newsPrev != null ? `(지난주 ${w.newsPrev})` : ''}` : ''}${w.supD7 != null ? ` · 식약처 신규 ${w.supD7}` : ''}</p>
+      ${w.heads?.length ? `<ul class="bf-dw-src">${w.heads.map(x => safe(x.u) ? `<li><a href="${esc(safe(x.u))}" target="_blank" rel="noopener">${esc(x.t)}</a> <small>${esc(x.src)} ${esc(x.d)}</small></li>` : `<li>${esc(x.t)}</li>`).join('')}</ul>` : ''}
+    </details>`;
   }
   function closeDrawer() {
     const dw = document.getElementById('bfDrawer');
@@ -313,7 +369,7 @@
     const body = root.querySelector('.bf-body');
     const doIt = () => {
       if (opts.keepTop) syncTop(); else root.querySelector('.bf-head').innerHTML = renderTop();
-      body.innerHTML = renderKpi() + renderLanes() + renderCombos() + renderChart() + renderGaps();
+      body.innerHTML = renderWeekly() + renderKpi() + renderLanes() + renderCombos() + renderChart() + renderGaps();
     };
     if (opts.flip) flip(body, doIt); else doIt();
     /* 바·숫자는 이전 값에서 새 값으로 */
@@ -393,6 +449,7 @@
       if (t.dataset.series) { const id = t.dataset.series; S.hidden.has(id) ? S.hidden.delete(id) : S.hidden.add(id); render(); return; }
       if (t.dataset.combo) { S.focus = S.focus === t.dataset.combo ? null : t.dataset.combo; render({ flip: true }); return; }
       if (t.dataset.open) { openDrawer(t.dataset.open); return; }
+      if (t.dataset.weekly) { if (typeof window.openLetterArchive === 'function') window.openLetterArchive('weekly'); return; }
       if (t.id === 'bfPlay') { togglePlay(); return; }
       if (t.id === 'bfZoomReset') { S.zoom = null; render(); return; }
       if (t.id === 'bfDwClose') { closeDrawer(); return; }
@@ -430,9 +487,11 @@
       const [b, st] = await Promise.all([
         fetch(`data/briefing.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null),
         fetch(`data/stats.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
-      ]);
+        fetch(`data/weekly/latest.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
+      ]).then(([b, st, w]) => { W = w && w.items ? w : null; return [b, st]; });
       if (!b || !Array.isArray(b.items)) throw new Error('briefing.json 없음');
       B = b; SUP = st?.sources?.supply?.data || null;
+      applyWeekly();
       S.month = B.presets?.[0]?.month || B.months[3];
     } catch (e) {
       root.innerHTML = `<div class="z1-placeholder">브리핑을 불러오지 못했습니다 (${esc(e.message)})</div>`;

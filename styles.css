@@ -1596,3 +1596,38 @@ table.ht td.num { font-variant-numeric: tabular-nums; }
 }
 .bf-morelane { margin-top: 7px; width: 100%; border: 1px dashed var(--sf3); background: transparent; border-radius: 8px; padding: 6px; font-size: 11px; color: var(--tx2); }
 .bf-morelane:hover { background: var(--sf2); color: var(--tx); }
+
+/* ── 주간 브리핑 띠 · 카드 배지 · 서랍 '이번 주 변동' ── */
+.bf-wk { background: var(--sf2); border: 1px solid var(--sf3); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; display: flex; flex-direction: column; gap: 8px; }
+.bf-wk-empty { flex-direction: row; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 11.5px; color: var(--tx3); }
+.bf-wk-empty b { color: var(--tx2); }
+.bf-wk-hd { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.bf-wk-hd b { font-size: 13px; flex: 1; min-width: 200px; line-height: 1.45; }
+.bf-wk-tag { font-size: 9.5px; font-weight: 800; letter-spacing: .14em; color: #0b1410; background: #338ced; border-radius: 4px; padding: 2px 6px; }
+.bf-wk button[data-weekly] { border: 1px solid #4a5550; background: transparent; color: var(--tx); border-radius: 7px; padding: 5px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.bf-wk button[data-weekly]:hover { background: var(--sf3); }
+.bf-wk-mv { display: flex; flex-wrap: wrap; gap: 6px; }
+.bf-wk-none { font-size: 11px; color: var(--tx3); }
+.bf-mv { border: 1px solid var(--sf3); background: var(--sf); color: var(--tx2); border-radius: 99px; padding: 3px 10px 3px 4px; font-size: 11.5px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; transition: border-color .2s, transform .2s; }
+.bf-mv:hover { border-color: #4a5550; transform: translateY(-1px); }
+.bf-mv em { font-style: normal; font-size: 9px; font-weight: 800; color: var(--tx3); background: var(--sf3); border-radius: 99px; padding: 1px 6px; }
+.bf-mv b { font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.bf-mv b.up, .bf-wkb.up { color: var(--good); } .bf-mv b.dn, .bf-wkb.dn { color: var(--crit); }
+.bf-wkb { font-style: normal; font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 99px; background: var(--sf3); white-space: nowrap; margin-left: 4px; }
+.bf-wkb.new { color: #338ced; }
+.bf-dw-wk { background: #1e2522; border-radius: 10px; padding: 8px 12px 10px; margin: 12px 0 4px; border: 1px solid #2a332f; }
+.bf-dw-wk summary { cursor: pointer; font-size: 12.5px; font-weight: 800; padding: 3px 0; }
+.bf-dw-wk summary small { font-weight: 500; color: #7f8b84; margin-left: 6px; }
+.bf-dw-wkrow { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 8px 0; border-bottom: 1px solid #2a332f; font-size: 12px; }
+.bf-dw-wkrow span { color: #b4bfb8; }
+.bf-dw-wkrow b small { font-weight: 500; color: #7f8b84; }
+.bf-dw-wkrow p { grid-column: 1 / -1; margin: 2px 0 0; line-height: 1.55; font-size: 12px; }
+.bf-dw-wkrow p.same { color: #7f8b84; }
+.bf-dw-wkwhy { font-size: 12px; line-height: 1.6; margin: 8px 0 4px; }
+.bf-dw-wkn { font-size: 10.5px; color: #7f8b84; margin: 0 0 4px; }
+.lt-tabs { display: inline-flex; gap: 2px; background: var(--bg); border-radius: 7px; padding: 2px; margin-left: 10px; }
+.lt-tabs button { border: 0; background: none; font: inherit; font-size: 11.5px; font-weight: 700; color: var(--ink3); padding: 4px 10px; border-radius: 5px; cursor: pointer; }
+.lt-tabs button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.lt-list button span.lt-hl { color: var(--ink2, #555); font-size: 10px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.bf-stw { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; } .bf-stw .bf-wkb { margin-left: 0; }
+@media (max-width: 860px) { .bf-wk-mv .bf-mv:nth-child(n+5) { display: none; } .bf-wk-hd b { font-size: 12.5px; } }

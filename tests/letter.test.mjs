@@ -53,4 +53,9 @@ test('kick: CRON_SECRET 없거나 다르면 401, 맞으면 GitHub dispatch 호�
   assert.equal(r.code, 200);
   assert.match(called.u, /actions\/workflows\/collect-trends\.yml\/dispatches$/);
   assert.equal(JSON.parse(called.o.body).ref, 'main');
+  /* 주간 브리핑 — 허용된 이름만 */
+  globalThis.fetch = async (u, o) => { called = { u, o }; return new Response(null, { status: 204 }); };
+  try { r = res(); await kick({ headers: { authorization: 'Bearer s3' }, query: { wf: 'weekly' } }, r); } finally { globalThis.fetch = real; }
+  assert.match(called.u, /weekly-briefing\.yml\/dispatches$/);
+  r = res(); await kick({ headers: { authorization: 'Bearer s3' }, query: { wf: '../evil' } }, r); assert.equal(r.code, 400);
 });

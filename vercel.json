@@ -24,6 +24,10 @@
     {
       "path": "/api/kick",
       "schedule": "0 21 * * *"
+    },
+    {
+      "path": "/api/kick?wf=weekly",
+      "schedule": "0 22 * * 4"
     }
   ]
 }

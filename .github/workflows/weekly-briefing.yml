@@ -1,0 +1,79 @@
+# 주간 트렌드 브리핑 — 매주 금요일 07:00 KST
+# ─────────────────────────────────────────────
+# 한 주의 업계 뉴스 + 카테고리별 수집 신호를 data/briefing.json 전망에 더해
+# 3개월·6개월 후 제형/구성/패키징 순위를 다시 매기고, 지난주 대비 변동과 사유를 남긴다.
+#   data/weekly/YYYY-MM-DD.html  (웹 보관함 — 순위 사유 펼쳐보기)
+#   data/weekly/latest.json      (대시보드 00 브리핑이 읽는다)
+#
+# 정시 실행은 Vercel Cron(api/kick.js?wf=weekly)이 목 22:00 UTC(= 금 07:00 KST)에 깨운다.
+# 아래 예약은 백업 — 같은 주에 두 번 돌아도 메일은 한 통(data/weekly/index.json의 sentAt).
+#
+# Secrets(모두 기존 것 재사용, 새로 필요한 것 없음):
+#   GMAIL_USER / GMAIL_APP_PASSWORD / LETTER_TO   발송 (WEEKLY_TO가 있으면 그 주소로)
+#   ANTHROPIC_API_KEY (선택)  순위 사유 문장을 Claude가 작성 — 없으면 GEMINI_KEY, 둘 다 없으면 규칙 문장
+#   GEMINI_KEY (선택) · SITE_URL (선택)
+name: Weekly trend briefing
+
+on:
+  schedule:
+    - cron: '17 22 * * 4'          # UTC 목 22:17 = KST 금 07:17 (백업)
+  workflow_dispatch:
+    inputs:
+      force_send:
+        description: '이번 주 브리핑을 이미 보냈어도 다시 발송'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-trends            # 데일리 수집과 같은 그룹 — data/ 커밋이 겹치지 않게
+  cancel-in-progress: false
+
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Seoul
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Self-test
+        run: node --test tests/*.test.mjs
+
+      - name: Build weekly briefing
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+        run: |
+          if [ -n "$ANTHROPIC_API_KEY" ]; then
+            npm install --no-save --no-package-lock --no-audit --no-fund @anthropic-ai/sdk > /dev/null
+          fi
+          node scripts/build-weekly.mjs
+
+      - name: Send weekly briefing
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          LETTER_TO: ${{ secrets.LETTER_TO }}
+          WEEKLY_TO: ${{ secrets.WEEKLY_TO }}
+          FORCE_WEEKLY: ${{ inputs.force_send && '1' || '' }}
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund nodemailer@6 > /dev/null
+          node scripts/send-weekly.mjs
+
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/weekly
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "chore: 주간 트렌드 브리핑 ($(date '+%Y-%m-%d %H:%M') KST)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
