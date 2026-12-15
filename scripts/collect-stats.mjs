@@ -63,11 +63,17 @@ async function get(url, { timeout = 15000, headers = {}, method = 'GET', body } 
   const ctrl = new AbortController();
   const tid = setTimeout(() => ctrl.abort(), timeout);
   try {
-    const r = await fetch(url, { method, body, signal: ctrl.signal,
-      headers: { 'User-Agent': 'CosmeDB-collector/1.0 (trend research; GitHub Actions)', ...headers } });
+    /* 식별용 User-Agent는 요구하는 곳(Wikimedia·NCBI)에만 — 공공기관 방화벽은 낯선 UA의 연결을 끊는다 */
+    const ua = /wikimedia\.org|ncbi\.nlm\.nih\.gov/.test(url) ? { 'User-Agent': 'CosmeDB-collector/1.0 (trend research; GitHub Actions)' } : {};
+    const r = await fetch(url, { method, body, signal: ctrl.signal, headers: { ...ua, ...headers } });
     const text = await r.text();
     if (!r.ok) throw new Error(`HTTP ${r.status} ${snippet(text)}`);
     return text;
+  } catch (e) {
+    /* 'fetch failed'만으로는 원인을 알 수 없다 — 하위 원인(ECONNRESET·인증서 등)을 붙인다 */
+    if (e.cause) e.message = `${e.message} (${e.cause.code || e.cause.message || e.cause})`;
+    if (e.name === 'AbortError') e.message = `타임아웃 ${timeout / 1000}초`;
+    throw e;
   } finally { clearTimeout(tid); }
 }
 const getJson = async (url, opt) => JSON.parse(await get(url, opt));
@@ -217,7 +223,8 @@ async function srcTourism() {
     for (const ym of months) {
       const url = `https://openapi.tour.go.kr/openapi/service/EdrcntTourismStatsService/getEdrcntTourismStatsList`
         + `?serviceKey=${encodeURIComponent(KEYS.datago)}&YM=${ym}&NAT_CD=${n.cd}&ED_CD=E`;
-      const txt = await get(url);
+      /* 관광공사 구형 엔드포인트는 https 미지원인 경우가 있어 http로 한 번 더 */
+      const txt = await get(url).catch(() => get(url.replace(/^https:/, 'http:')));
       if (authError(txt)) throw new Error(`공공데이터 키 거부 — '한국관광공사_출입국관광통계서비스' 활용신청 확인: ${snippet(txt)}`);
       const it = xmlItems(txt)[0];
       const v = parseFloat(it?.num);
@@ -268,7 +275,9 @@ async function srcIngredients() {
       const s = `${now.getUTCFullYear() - 1}${String(now.getUTCMonth() + 1).padStart(2, '0')}0100`;
       const e = `${now.getUTCFullYear()}${String(now.getUTCMonth() + 1).padStart(2, '0')}0100`;
       const j = await getJson(`https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/${encodeURIComponent(ing.wiki)}/monthly/${s}/${e}`);
-      const v = (j?.items || []).map(x => x.views);
+      /* 이번 달은 아직 진행 중이라 조회수가 작다 — 넣으면 모든 성분이 하락으로 보인다 */
+      const curYm = `${now.getUTCFullYear()}${String(now.getUTCMonth() + 1).padStart(2, '0')}`;
+      const v = (j?.items || []).filter(x => !String(x.timestamp || '').startsWith(curYm)).map(x => x.views);
       row.views = v;
       const r3 = v.slice(-3).reduce((a, b) => a + b, 0), p3 = v.slice(-6, -3).reduce((a, b) => a + b, 0);
       row.views3m = r3; row.viewsMom = pct(r3, p3);
