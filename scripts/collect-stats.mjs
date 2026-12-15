@@ -360,7 +360,65 @@ async function srcPatents() {
     series.push({ p: ym, v: Number.isFinite(n) ? n : 0 });
     await sleep(200);
   }
-  return { status: 'ok', data: { ipc: 'A61Q(화장품)', basis: '공개일', series } };
+  /* 패키징 특허 — 용기·도포구(A45D34)·스틱 케이스(A45D40)·분사 용기(B65D83).
+     무료 한도(월 약 1,000건)를 지키려고 최근 3개월만. 분류 표기 방식은 실키로 아직 미검증 →
+     실패해도 화장품(A61Q) 결과는 살린다. */
+  const pkg = [];
+  for (const [ipc, name] of [['A45D34', '용기·도포구'], ['A45D40', '스틱 케이스'], ['B65D83', '분사·디스펜서']]) {
+    const s = [];
+    try {
+      for (const ym of months.slice(-3)) {
+        const p = new URLSearchParams({ ipcNumber: ipc, openDate: `${ym}01~${ym}${lastDay(ym)}`,
+          patent: 'true', utility: 'true', pageNo: '1', numOfRows: '1', accessKey: KEYS.kipris });
+        const txt = await get(`http://plus.kipris.or.kr/openapi/rest/patUtiModInfoSearchSevice/getAdvancedSearch?${p}`);
+        const n = +(txt.match(/<totalCount>(\d+)<\/totalCount>/) || [])[1];
+        s.push({ p: ym, v: Number.isFinite(n) ? n : 0 });
+        await sleep(200);
+      }
+      pkg.push({ ipc, name, series: s });
+    } catch { /* 패키징 분류만 실패 — 무시 */ }
+  }
+  return { status: 'ok', data: { ipc: 'A61Q(화장품)', basis: '공개일', series, pkg } };
+}
+
+/* ════ F 공급 신호 — 식약처 등록 품목 수(제형·구성·패키징 키워드) ════
+   브라우저 수집(collectMFDSSupply)은 그때그때 보여주기만 하고 쌓이지 않았다.
+   매일 같은 키워드의 '등록 품목 누적 수'를 남기면 하루·1주 증가분 = 새로 등록된 품목 수가 된다.
+   제품명(prdlst_nm) 부분일치 — '세트'·'리필'처럼 구성 단어도 제품명에 들어가므로 구성 신호로 쓴다. */
+export const SUPPLY_KW = {
+  form: ['선세럼', '선스틱', '선스프레이', '선쿠션', '톤업', '젤리', '쿨링', '패드', '앰플', 'PDRN', '두피', '미스트', '파우더'],
+  set:  ['기획', '세트', '키트', '리필', '미니', '듀오', '트래블'],
+  pkg:  ['에어리스', '튜브', '스틱', '스프레이', '쿠션', '펌프', '캡슐'],
+};
+
+/** 오늘 값과 history의 n일 전 값으로 증가분 — 기록이 없으면 null */
+export function supplyDelta(hist, kw, today, days) {
+  const base = new Date(today + 'T00:00:00Z'); base.setUTCDate(base.getUTCDate() - days);
+  const cut = base.toISOString().slice(0, 10);
+  const rec = [...hist].reverse().find(h => h.date <= cut && h.supply && h.supply[kw] != null);
+  return rec ? rec.supply[kw] : null;
+}
+
+async function srcSupply() {
+  if (!KEYS.datago) return { status: 'nokey', msg: 'DATAGO_KEY(공공데이터) 미등록' };
+  const counts = {};
+  const errs = [];
+  for (const kws of Object.values(SUPPLY_KW)) {
+    for (const kw of kws) {
+      try {
+        const u = `https://apis.data.go.kr/1471000/CsmtcsPrductInfoService01/getCsmtcsPrductInfo?serviceKey=${encodeURIComponent(KEYS.datago)}&prdlst_nm=${encodeURIComponent(kw)}&numOfRows=1&pageNo=1&type=json`;
+        const t = await get(u);
+        if (authError(t)) throw new Error(`공공데이터 키 거부 — '식약처_화장품 관련 정보' 활용신청 확인: ${snippet(t)}`);
+        let j; try { j = JSON.parse(t); } catch { throw new Error(`JSON 아님: ${snippet(t)}`); }
+        const rc = j?.header?.resultCode || j?.response?.header?.resultCode;
+        if (rc && rc !== '00') throw new Error(`resultCode ${rc}`);
+        counts[kw] = +(j?.body?.totalCount ?? j?.response?.body?.totalCount ?? 0);
+      } catch (e) { errs.push(`${kw}: ${e.message}`); }
+      await sleep(120);
+    }
+  }
+  if (!Object.keys(counts).length) throw new Error(errs.slice(0, 2).join(' / ') || '응답 없음');
+  return { status: 'ok', msg: errs.length ? `일부 실패 ${errs.length}건` : '', data: { counts } };
 }
 
 /* ════ B 수출 현장 뉴스 — KOTRA·수출 (Google News RSS, 최근 30일) ════ */
@@ -415,6 +473,7 @@ export const SOURCES = {
   ingredientsKr:{ label: 'A 성분 국내 검색(네이버)', run: srcNaverIngredients },
   exportNews:   { label: 'B 수출 현장 뉴스(KOTRA 등)', run: srcExportNews },
   patents:      { label: 'C 화장품 특허 공개(KIPRIS)', run: srcPatents },
+  supply:       { label: 'F 제형·구성·패키징 등록 품목(식약처)', run: srcSupply },
   demographics: { label: 'D 소비층 연령·성별(쇼핑인사이트)', run: srcDemographics },
   fx:           { label: 'E 환율·수입물가(ECOS)', run: srcEcos },
 };
@@ -449,11 +508,22 @@ async function main() {
   let hist = [];
   try { hist = JSON.parse(fs.readFileSync(histPath, 'utf8')); } catch {}
   const S = out.sources;
+  /* 공급 신호 — 1일·7일·30일 전 기록과 비교해 '새로 등록된 품목 수' */
+  if (S.supply?.status === 'ok') {
+    const c = S.supply.data.counts;
+    S.supply.data.delta = Object.fromEntries(Object.keys(c).map(kw => {
+      const at = d => { const v = supplyDelta(hist, kw, today, d); return v == null ? null : c[kw] - v; };
+      return [kw, { d1: at(1), d7: at(7), d30: at(30) }];
+    }));
+    S.supply.data.groups = SUPPLY_KW;
+    fs.writeFileSync(prevPath, JSON.stringify(out, null, 1));
+  }
   const rec = {
     date: today,
     fx: S.fx?.status === 'ok' ? Object.fromEntries(Object.entries(S.fx.data).map(([k, v]) => [k, v.v])) : null,
     exportLatest: S.export?.status === 'ok' ? S.export.data.total.at(-1) : null,
     newsNations: S.exportNews?.status === 'ok' ? S.exportNews.data.mentions.slice(0, 5) : null,
+    supply: S.supply?.status === 'ok' ? S.supply.data.counts : null,
     ok: Object.entries(S).filter(([, v]) => v.status === 'ok').map(([k]) => k),
   };
   hist = hist.filter(h => h.date !== today).concat(rec).sort((a, b) => a.date.localeCompare(b.date)).slice(-400);

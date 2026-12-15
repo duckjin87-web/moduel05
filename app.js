@@ -6435,7 +6435,18 @@ function srCardBody(id, src) {
     const s = d.series || [];
     const l3 = s.slice(-3).reduce((a, x) => a + x.v, 0), p3 = s.slice(-6, -3).reduce((a, x) => a + x.v, 0);
     return `<div class="sr-big">${l3.toLocaleString()}건 ${deltaTag(p3 ? Math.round((l3 - p3) / p3 * 1000) / 10 : null)}<small>최근 3개월 공개 · 직전 3개월비</small></div>`
-      + sparkSvg(s.map(x => x.v), 240, 34) + `<div class="sr-sub">${escHtml(d.ipc)} · ${escHtml(d.basis)} 기준 월별</div>`;
+      + sparkSvg(s.map(x => x.v), 240, 34) + `<div class="sr-sub">${escHtml(d.ipc)} · ${escHtml(d.basis)} 기준 월별</div>`
+      + ((d.pkg || []).length ? `<div class="sr-sub">패키징 특허 · 최근 3개월</div><div class="sr-rows">${d.pkg.map(x =>
+          `<div><span>${escHtml(x.name)}</span>${sparkSvg(x.series.map(y => y.v), 70, 16)}<b>${x.series.reduce((a, y) => a + y.v, 0).toLocaleString()}건</b></div>`).join('')}</div>` : '');
+  }
+  if (id === 'supply') {
+    const c = d.counts || {}, dl = d.delta || {}, g = d.groups || {};
+    const lane = { form: '제형', set: '구성', pkg: '패키징' };
+    const inc = v => v == null ? '<em>기준선</em>' : `<em class="${v > 0 ? 'sr-up' : ''}">${v > 0 ? '+' : ''}${v.toLocaleString()}</em>`;
+    return Object.entries(g).map(([k, kws]) => `<div class="sr-sub">${lane[k] || k} · 등록 누적 / 7일 신규</div><div class="sr-rows sr-rows3">${kws.filter(kw => c[kw] != null)
+        .sort((a, b) => (dl[b]?.d7 ?? -1) - (dl[a]?.d7 ?? -1) || c[b] - c[a]).slice(0, 6)
+        .map(kw => `<div><span>${escHtml(kw)}</span><b>${c[kw].toLocaleString()}</b>${inc(dl[kw]?.d7)}</div>`).join('')}</div>`).join('')
+      + `<div class="sr-sub">제품명 키워드 일치 품목 수 · 매일 누적해 증가분 = 새로 등록된 품목</div>`;
   }
   if (id === 'demographics') {
     const bar = x => `<div><span>${escHtml(x.label)}</span><i class="sr-bar"><i style="width:${Math.min(100, x.share)}%"></i></i><b>${x.share}%</b>${deltaTag(x.shiftPp, '%p')}</div>`;
@@ -6454,7 +6465,7 @@ function renderStatsRadar(stats) {
   const el = document.getElementById('zStats');
   if (!el) return;
   if (!stats?.sources) { el.innerHTML = '<div class="z1-placeholder">통계 레이더 데이터가 아직 없습니다 — 다음 자동 수집(매일 06시) 이후 표시됩니다.</div>'; return; }
-  const order = ['export', 'online', 'overseas', 'retail', 'tourism', 'cpi', 'ingredients', 'ingredientsKr', 'patents', 'demographics', 'fx', 'exportNews'];
+  const order = ['export', 'online', 'overseas', 'retail', 'tourism', 'cpi', 'ingredients', 'ingredientsKr', 'supply', 'patents', 'demographics', 'fx', 'exportNews'];
   const chip = s => s.status === 'ok' ? '<span class="sr-st ok">정상</span>'
     : s.data ? `<span class="sr-st stale">이전 값 · ${escHtml(s.staleSince || '')}</span>`
     : s.status === 'nokey' ? '<span class="sr-st nokey">키 필요</span>' : '<span class="sr-st err">수집 실패</span>';

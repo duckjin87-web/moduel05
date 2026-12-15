@@ -141,6 +141,17 @@
 <!-- ── 워치독 배너: 모멘텀 문턱 초과 시 접속 알림 ── -->
 <div class="watchdog-bar" id="watchdogBar" style="display:none"></div>
 
+<!-- ══ 0. 유행 예정 브리핑 — 제형 / 구성 / 패키징을 한눈에 (briefing.js) ══ -->
+<section class="stage stage-brief">
+  <div class="stage-hd">
+    <span class="stage-no">00</span>
+    <span class="stage-t">유행 예정 브리핑</span>
+    <span class="stage-s">3개월·6개월 후 뜰 제형 · 구성 · 패키징 — 카드를 누르면 짝이 되는 조합만 남습니다</span>
+  </div>
+  <div id="zBrief"><div class="z1-placeholder">브리핑 불러오는 중…</div></div>
+  <div class="bf-drawer" id="bfDrawer" hidden></div>
+</section>
+
 <!-- ══ 1. 트렌드 라이프사이클 — 4대 영역 분석 → 태동·성장 단계 분류 ══
      의사결정 순서대로 배치: 무엇이 움직이는가(신호) → 어느 단계인가(라이프사이클)
      → 어떤 제형인가(레이더) → 무엇을 만들 것인가(예측 TOP5) -->
@@ -400,5 +411,6 @@
 <div class="print-report" id="printReport"></div>
 
 <script src="app.js"></script>
+<script src="briefing.js"></script>
 </body>
 </html>
