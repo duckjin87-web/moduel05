@@ -116,7 +116,8 @@ export function ruleReason(it, s, prevS, d, horizonKey, prevHorizonYm, horizonYm
 /* ── 수집 ── */
 async function get(url, timeout = 15000) {
   const c = new AbortController(); const t = setTimeout(() => c.abort(), timeout);
-  try { const r = await fetch(url, { signal: c.signal }); if (!r.ok) throw new Error(`HTTP ${r.status}`); return await r.text(); }
+  /* 기본 UA(node)는 Google News가 거절한다 — 데일리 수집과 같은 식별 UA */
+  try { const r = await fetch(url, { signal: c.signal, headers: { 'User-Agent': 'cosmedb-collector/1.0 (+feed reader)' } }); if (!r.ok) throw new Error(`HTTP ${r.status}`); return await r.text(); }
   finally { clearTimeout(t); }
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -134,8 +135,9 @@ export function parseRss(xml) {
   }).filter(x => x.t);
 }
 async function gnews(q) {
-  const xml = await get(`https://news.google.com/rss/search?q=${encodeURIComponent(`${q} when:7d`)}&hl=ko&gl=KR&ceid=KR:ko`);
-  return parseRss(xml);
+  const url = `https://news.google.com/rss/search?q=${encodeURIComponent(`${q} when:7d`)}&hl=ko&gl=KR&ceid=KR:ko`;
+  try { return parseRss(await get(url)); }
+  catch { await sleep(2500); return parseRss(await get(url)); }   // 일시 거절(429·503)은 한 번 더
 }
 const TRADE_FEEDS = [
   'https://www.cosinkorea.com/rss/allArticle.xml', 'https://www.jangup.com/rss/allArticle.xml',
@@ -152,7 +154,7 @@ async function collectNews(B, since) {
       const rows = (await gnews(it.q || it.name)).filter(x => !(x.ts < since));
       byItem[it.id] = { n: rows.length, heads: dedupe(rows).slice(0, 4) };
     } catch (e) { errs.push(`${it.id}: ${e.message}`); byItem[it.id] = null; }
-    await sleep(350);
+    await sleep(800);
   }
   const industry = [];
   for (const q of INDUSTRY_Q) {
@@ -469,7 +471,7 @@ async function main() {
 
   const since = Date.parse(today + 'T00:00:00+09:00') - 7 * 864e5;
   let news = null;
-  try { news = await collectNews(B, since); console.log(` 뉴스: 업계 ${news.industry.length}건 · 전문지 ${news.tradeN}건 · 실패 ${news.errs.length}`); }
+  try { news = await collectNews(B, since); console.log(` 뉴스: 업계 ${news.industry.length}건 · 전문지 ${news.tradeN}건 · 실패 ${news.errs.length}`); for (const e of news.errs.slice(0, 6)) console.log(`   ! ${e}`); }
   catch (e) { console.log(` 뉴스 수집 실패: ${e.message}`); }
   const stats = read('data/stats.json', {});
   const history = read('data/history.json', []);
