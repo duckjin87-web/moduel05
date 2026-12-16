@@ -4,7 +4,7 @@
    GitHub의 schedule 이벤트는 수 시간씩 늦게 도는 일이 잦다(최근 한 달 2~20시간 지연).
    Vercel Cron이 정해진 시각에 이 함수를 부르면, 수집 워크플로를 즉시 실행시킨다.
    레터는 하루 1통만 나가므로(index.json sentAt) GitHub 예약 실행은 지각 시 백업으로 남겨 둔다.
-   ?wf=weekly → 주간 브리핑 워크플로(금 07:00 KST). 허용 목록 밖의 이름은 받지 않는다.
+   ?wf=weekly → 주간 브리핑 워크플로(금 06시대 KST 데이터 생성). 허용 목록 밖의 이름은 받지 않는다.
 
    Vercel 환경변수:
      CRON_SECRET        — 임의의 긴 문자열. Vercel이 크론 호출에 'Authorization: Bearer <값>'을 붙인다

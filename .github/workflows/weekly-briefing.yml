@@ -1,26 +1,32 @@
-# 주간 트렌드 브리핑 — 매주 금요일 07:00 KST
+# 주간 트렌드 브리핑 — 매주 금요일 06시대 데이터 생성 → 07시 Claude 예약 작업이 읽고 브리핑
 # ─────────────────────────────────────────────
 # 한 주의 업계 뉴스 + 카테고리별 수집 신호를 data/briefing.json 전망에 더해
 # 3개월·6개월 후 제형/구성/패키징 순위를 다시 매기고, 지난주 대비 변동과 사유를 남긴다.
 #   data/weekly/YYYY-MM-DD.html  (웹 보관함 — 순위 사유 펼쳐보기)
 #   data/weekly/latest.json      (대시보드 00 브리핑이 읽는다)
 #
-# 정시 실행은 Vercel Cron(api/kick.js?wf=weekly)이 목 22:00 UTC(= 금 07:00 KST)에 깨운다.
-# 아래 예약은 백업 — 같은 주에 두 번 돌아도 메일은 한 통(data/weekly/index.json의 sentAt).
+# 정시 실행은 Vercel Cron(api/kick.js?wf=weekly)이 목 21:00 UTC(= 금 06시대 KST)에 깨운다.
+# 아래 예약은 백업. 브리핑 전달은 메일이 아니라 Claude 예약 작업(금 07:05 KST)이
+# data/weekly/latest.json을 읽어 Claude 대화로 알려 준다.
 #
-# Secrets(모두 기존 것 재사용, 새로 필요한 것 없음):
-#   GMAIL_USER / GMAIL_APP_PASSWORD / LETTER_TO   발송 (WEEKLY_TO가 있으면 그 주소로)
+# 메일 발송은 기본 꺼짐 — 저장소 Variables에 WEEKLY_EMAIL=on 을 두거나 수동 실행 때 send_mail을 켤 때만.
+# Secrets(선택):
+#   GMAIL_USER / GMAIL_APP_PASSWORD / LETTER_TO   메일을 켤 때만 (WEEKLY_TO가 있으면 그 주소로)
 #   ANTHROPIC_API_KEY (선택)  순위 사유 문장을 Claude가 작성 — 없으면 GEMINI_KEY, 둘 다 없으면 규칙 문장
 #   GEMINI_KEY (선택) · SITE_URL (선택)
 name: Weekly trend briefing
 
 on:
   schedule:
-    - cron: '17 22 * * 4'          # UTC 목 22:17 = KST 금 07:17 (백업)
+    - cron: '37 21 * * 4'          # UTC 목 21:37 = KST 금 06:37 (백업)
   workflow_dispatch:
     inputs:
+      send_mail:
+        description: '메일로도 발송(기본 꺼짐 — Claude 예약 작업이 브리핑)'
+        type: boolean
+        default: false
       force_send:
-        description: '이번 주 브리핑을 이미 보냈어도 다시 발송'
+        description: '메일을 켠 경우, 이번 주에 이미 보냈어도 다시 발송'
         type: boolean
         default: false
 
@@ -57,7 +63,8 @@ jobs:
           fi
           node scripts/build-weekly.mjs
 
-      - name: Send weekly briefing
+      - name: Send weekly briefing (opt-in)
+        if: ${{ vars.WEEKLY_EMAIL == 'on' || inputs.send_mail }}
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
