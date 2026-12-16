@@ -1,16 +1,16 @@
 {
-  "collectedAt": "2026-12-15T15:26:26.855Z",
+  "collectedAt": "2026-12-16T09:30:37.067Z",
   "sig": {
     "climate": {
-      "score": 3,
-      "interpret": "겨울철 저온 기조 → 보습·고영양 크림 수요 우위 · 평년 기준 전망: 1개월 후(1월) 평균최고 3.3℃ · 3개월 후(3월) 평균최고 10.7℃ · 6개월 후(6월) 평균최고 31.4℃",
+      "score": 2.9,
+      "interpret": "겨울철 저온 기조 → 보습·고영양 크림 수요 우위 · 16일 단기예보 하강추세(-6.7℃, 참고용) → 보습라인 전환 고려 · 평년 기준 전망: 1개월 후(1월) 평균최고 3.3℃ · 3개월 후(3월) 평균최고 10.7℃ · 6개월 후(6월) 평균최고 31.4℃",
       "chips": [
-        "기온 5.1℃",
-        "PM10 5㎍/㎥",
-        "PM2.5 3㎍/㎥",
+        "기온 4.6℃",
+        "PM10 —",
+        "습도 93%",
         "UV 0",
-        "평년대비 +1.6℃",
-        "16일추세 -1.7℃",
+        "평년대비 +1.2℃",
+        "16일추세 -6.7℃",
         "평년전망 1m 3.3℃/3m 10.7℃/6m 31.4℃"
       ],
       "_sample": false
@@ -39,20 +39,20 @@
       "score": 3,
       "method": "v2",
       "components": [],
-      "interpret": "뷰티미디어 4개 매체 기사 160건 수집 · 키워드 47종 언급 집계 · 축 분포 소비>제형>기능 · 최다 \"수출·메이크업·크림·보습·오일\" — 증감 축(검색·구매·수출)이 없어 점수는 중립 3.0 (네이버 키 등록 시 변화율 산출)",
+      "interpret": "뷰티미디어 4개 매체 기사 160건 수집 · 키워드 43종 언급 집계 · 축 분포 소비>제형>기능 · 최다 \"수출·더마·올리브영·메이크업·크림\" — 증감 축(검색·구매·수출)이 없어 점수는 중립 3.0 (네이버 키 등록 시 변화율 산출)",
       "chips": [
         "기사 160건",
         "모멘텀 미측정",
-        "수출 13건",
-        "메이크업 10건",
-        "크림 7건"
+        "수출 15건",
+        "더마 6건",
+        "올리브영 6건"
       ],
       "_sample": true
     }
   },
   "sdots": {
     "sd-climate": "ok",
-    "sd-air": "ok",
+    "sd-air": "warn",
     "sd-ecos": "off",
     "sd-datalab": "off",
     "sd-news": "off",
@@ -66,20 +66,20 @@
       {
         "platform": "Sephora",
         "mode": "뉴스 대리",
-        "ok": false,
-        "note": "HTTP 429"
+        "ok": true,
+        "items": 77
       },
       {
         "platform": "Ulta",
         "mode": "뉴스 대리",
         "ok": true,
-        "items": 78
+        "items": 79
       },
       {
         "platform": "@cosme",
         "mode": "뉴스 대리",
         "ok": true,
-        "items": 48
+        "items": 50
       },
       {
         "platform": "샤오홍슈",
@@ -89,6 +89,14 @@
       }
     ],
     "formulations": [
+      {
+        "code": "ESS",
+        "name": "에센스·세럼",
+        "mentions": 1,
+        "platforms": [
+          "Sephora"
+        ]
+      },
       {
         "code": "STK",
         "name": "스틱·밤",
@@ -125,63 +133,63 @@
   "newsTrends": [
     {
       "name": "수출",
-      "count": 13,
-      "axis": "소비"
-    },
-    {
-      "name": "메이크업",
-      "count": 10,
-      "axis": "소비"
-    },
-    {
-      "name": "크림",
-      "count": 7,
-      "axis": "제형"
-    },
-    {
-      "name": "보습",
-      "count": 6,
-      "axis": "기능"
-    },
-    {
-      "name": "오일",
-      "count": 5,
-      "axis": "제형"
-    },
-    {
-      "name": "향수",
-      "count": 5,
-      "axis": "소비"
-    },
-    {
-      "name": "앰플",
-      "count": 4,
-      "axis": "제형"
-    },
-    {
-      "name": "장벽",
-      "count": 4,
-      "axis": "기능"
-    },
-    {
-      "name": "에센스",
-      "count": 3,
-      "axis": "제형"
-    },
-    {
-      "name": "퍼퓸",
-      "count": 3,
-      "axis": "소비"
-    },
-    {
-      "name": "K뷰티",
-      "count": 3,
+      "count": 15,
       "axis": "소비"
     },
     {
       "name": "더마",
+      "count": 6,
+      "axis": "소비"
+    },
+    {
+      "name": "올리브영",
+      "count": 6,
+      "axis": "소비"
+    },
+    {
+      "name": "메이크업",
+      "count": 6,
+      "axis": "소비"
+    },
+    {
+      "name": "크림",
+      "count": 5,
+      "axis": "제형"
+    },
+    {
+      "name": "K뷰티",
+      "count": 4,
+      "axis": "소비"
+    },
+    {
+      "name": "글로우",
+      "count": 3,
+      "axis": "기능"
+    },
+    {
+      "name": "앰플",
+      "count": 3,
+      "axis": "제형"
+    },
+    {
+      "name": "장벽",
+      "count": 3,
+      "axis": "기능"
+    },
+    {
+      "name": "오일",
+      "count": 3,
+      "axis": "제형"
+    },
+    {
+      "name": "향수",
       "count": 3,
       "axis": "소비"
+    },
+    {
+      "name": "캡슐",
+      "count": 2,
+      "axis": "제형"
     }
   ],
   "rssFeedStatus": [
@@ -294,8 +302,8 @@
         "via": "news"
       },
       {
-        "title": "트렌디어AI, ‘트렌드 검증 AI’ 공개… \"글로벌 시장 트렌드 검증 하룻만에 가능\" - CNC NEWS",
-        "desc": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE1fQlNGRWJtVWs1RDM3b2ktdEtaZ2VhMG9val9NRk55bFB1YWdGUVhrd205MnhWSXV3c245WWdYLXJvZU04ekVHS2NxaVhjRllWNmttTzd0cnVBNjJicklDa2N2VEw?oc=5\" target=\"_blank\">트렌디어AI, ‘트렌드 검증 AI’ 공개… \"글로벌 시장 트렌드 검증 하룻만에 가능\"</a> <font color=\"#6f6f6f\">CNC NEWS</font>",
+        "title": "트렌디어AI, ‘트렌드 검증 AI’ 공개… \"글로벌 시장 트렌드 검증 하룻만에 가능\" - cncnews.co.kr",
+        "desc": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE1fQlNGRWJtVWs1RDM3b2ktdEtaZ2VhMG9val9NRk55bFB1YWdGUVhrd205MnhWSXV3c245WWdYLXJvZU04ekVHS2NxaVhjRllWNmttTzd0cnVBNjJicklDa2N2VEw?oc=5\" target=\"_blank\">트렌디어AI, ‘트렌드 검증 AI’ 공개… \"글로벌 시장 트렌드 검증 하룻만에 가능\"</a> <font color=\"#6f6f6f\">cncnews.co.kr</font>",
         "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1fQlNGRWJtVWs1RDM3b2ktdEtaZ2VhMG9val9NRk55bFB1YWdGUVhrd205MnhWSXV3c245WWdYLXJvZU04ekVHS2NxaVhjRllWNmttTzd0cnVBNjJicklDa2N2VEw?oc=5",
         "date": "Tue, 03 Mar 2026 08:00:00 GMT",
         "pub": 1772524800000,
@@ -312,30 +320,21 @@
         "via": "news"
       },
       {
+        "title": "K-뷰티, PDRN 등 임상 검증된 성분으로 ‘인기’ - 주간신문씨엠엔",
+        "desc": "<a href=\"https://news.google.com/rss/articles/CBMia0FVX3lxTFBrWlNFb0Z6QnhvZ0g1TUpWU3hGRWtIZG1GMVpiY1kyb1ZlNHY5XzB6XzhFYm1CektLZGIxbk9oRWlDZm1wNEJ6bE4tNHVpRkdLRmlyRlA3UUcwdl9QNVI3LUlQdEtMa2RuYUpn?oc=5\" target=\"_blank\">K-뷰티, PDRN 등 임상 검증된 성분으로 ‘인기’</a> <font color=\"#6f6f6f\">주간신문씨엠엔</font>",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBrWlNFb0Z6QnhvZ0g1TUpWU3hGRWtIZG1GMVpiY1kyb1ZlNHY5XzB6XzhFYm1CektLZGIxbk9oRWlDZm1wNEJ6bE4tNHVpRkdLRmlyRlA3UUcwdl9QNVI3LUlQdEtMa2RuYUpn?oc=5",
+        "date": "Fri, 24 Oct 2025 07:00:00 GMT",
+        "pub": 1761289200000,
+        "publisher": "트렌디어 라이브러리",
+        "via": "news"
+      },
+      {
         "title": "트렌디어 AI, ‘K-뷰티 트렌드 서밋 2025’ 개막 - 코스인코리아닷컴",
         "desc": "<a href=\"https://news.google.com/rss/articles/CBMiY0FVX3lxTE9YN3NrOFVUTm5OM2hxUzFZb3ZMX2trN3poRXgtUnVsTWVSWkZrWFlyRDRyd0F4d2lRbTQ1M3RkUE1CTkpZSTdWMjNwdVVQQUlzc2YtTm9FZ08xd19rNEVIaGZncw?oc=5\" target=\"_blank\">트렌디어 AI, ‘K-뷰티 트렌드 서밋 2025’ 개막</a> <font color=\"#6f6f6f\">코스인코리아닷컴</font>",
         "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9YN3NrOFVUTm5OM2hxUzFZb3ZMX2trN3poRXgtUnVsTWVSWkZrWFlyRDRyd0F4d2lRbTQ1M3RkUE1CTkpZSTdWMjNwdVVQQUlzc2YtTm9FZ08xd19rNEVIaGZncw?oc=5",
         "date": "Mon, 03 Nov 2025 08:00:00 GMT",
         "pub": 1762156800000,
         "publisher": "트렌디어 라이브러리",
-        "via": "news"
-      },
-      {
-        "title": "트렌디어 AI, ‘K-뷰티 트렌드 서밋 2025’ 개막 - 약업신문",
-        "desc": "<a href=\"https://news.google.com/rss/articles/CBMid0FVX3lxTE1lc2QtZ0hBTVlWTEdpSXNwUVV1eXhra3NQclVXZjJDdEFPeEswbTdnenhsTUQyT3FWZF9lVmZWUE5oR0lwZVFOZFJhT1ZETEZSdUNvdXh5ZWVVaUgtSWRLOUdJSnZsZ3dZYmVzWnhIRVFnMU1hS0Zj?oc=5\" target=\"_blank\">트렌디어 AI, ‘K-뷰티 트렌드 서밋 2025’ 개막</a> <font color=\"#6f6f6f\">약업신문</font>",
-        "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1lc2QtZ0hBTVlWTEdpSXNwUVV1eXhra3NQclVXZjJDdEFPeEswbTdnenhsTUQyT3FWZF9lVmZWUE5oR0lwZVFOZFJhT1ZETEZSdUNvdXh5ZWVVaUgtSWRLOUdJSnZsZ3dZYmVzWnhIRVFnMU1hS0Zj?oc=5",
-        "date": "Tue, 04 Nov 2025 08:00:00 GMT",
-        "pub": 1762243200000,
-        "publisher": "트렌디어 라이브러리",
-        "via": "news"
-      },
-      {
-        "title": "자주(JAJU), 홈 셀프케어 위한 마사지 아이템 출시…관련 제품 확대 - 신세계그룹 뉴스룸",
-        "desc": "<a href=\"https://news.google.com/rss/articles/CBMifkFVX3lxTE1NaDFLdDNtS0hYcHh1UzVLazRXYzFYckZMOVpoUnZVLXhfY3NOem1wZWM2UnNZdTBLVDdHb1Fib1NJUmJSRzEyRUdZMTNmV2lQY29HeWtBSHNqOWI0LWVIb0MwQUtfeTZnMFZOVTY5RkVBLUhwbGhianZ3cDNuZw?oc=5\" target=\"_blank\">자주(JAJU), 홈 셀프케어 위한 마사지 아이템 출시…관련 제품 확대</a> <font color=\"#6f6f6f\">신세계그룹 뉴스룸</font>",
-        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1NaDFLdDNtS0hYcHh1UzVLazRXYzFYckZMOVpoUnZVLXhfY3NOem1wZWM2UnNZdTBLVDdHb1Fib1NJUmJSRzEyRUdZMTNmV2lQY29HeWtBSHNqOWI0LWVIb0MwQUtfeTZnMFZOVTY5RkVBLUhwbGhianZ3cDNuZw?oc=5",
-        "date": "Wed, 11 Nov 2026 08:00:00 GMT",
-        "pub": 1794384000000,
-        "publisher": "화해 비즈니스 인사이트",
         "via": "news"
       },
       {
@@ -353,6 +352,15 @@
         "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBfR2NCVkZvWWpBMTd3Ym1vYUx4Q3d1UmR2SHdMWlQtZDlLWFRTYmlOTXRlTHEtc185aHhFVkJySzR5RF9ucDVHbm91M2x0S2hGbXQycElNWmdCYmxzZjZXMENRZkNqaUpVSU5QVENR?oc=5",
         "date": "Tue, 24 Feb 2026 06:02:51 GMT",
         "pub": 1771912971000,
+        "publisher": "화해 비즈니스 인사이트",
+        "via": "news"
+      },
+      {
+        "title": "자주(JAJU), 홈 셀프케어 위한 마사지 아이템 출시…관련 제품 확대 - 신세계그룹 뉴스룸",
+        "desc": "<a href=\"https://news.google.com/rss/articles/CBMifkFVX3lxTE1NaDFLdDNtS0hYcHh1UzVLazRXYzFYckZMOVpoUnZVLXhfY3NOem1wZWM2UnNZdTBLVDdHb1Fib1NJUmJSRzEyRUdZMTNmV2lQY29HeWtBSHNqOWI0LWVIb0MwQUtfeTZnMFZOVTY5RkVBLUhwbGhianZ3cDNuZw?oc=5\" target=\"_blank\">자주(JAJU), 홈 셀프케어 위한 마사지 아이템 출시…관련 제품 확대</a> <font color=\"#6f6f6f\">신세계그룹 뉴스룸</font>",
+        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1NaDFLdDNtS0hYcHh1UzVLazRXYzFYckZMOVpoUnZVLXhfY3NOem1wZWM2UnNZdTBLVDdHb1Fib1NJUmJSRzEyRUdZMTNmV2lQY29HeWtBSHNqOWI0LWVIb0MwQUtfeTZnMFZOVTY5RkVBLUhwbGhianZ3cDNuZw?oc=5",
+        "date": "Wed, 11 Nov 2026 08:00:00 GMT",
+        "pub": 1794384000000,
         "publisher": "화해 비즈니스 인사이트",
         "via": "news"
       },
@@ -411,15 +419,6 @@
         "via": "news"
       },
       {
-        "title": "CJ올리브영, ’26 하반기 신입사원 채용… ‘일자리 확대’ 넘어 ‘인재 육성’ 가속화 - CJ올리브영",
-        "desc": "<a href=\"https://news.google.com/rss/articles/CBMiXkFVX3lxTE92WHdvWG1Uc01HOTlCdUNoZ0dGOGNHdkxydnotbnJSUWFPNGNka2RvZHBRNkYteDVFNVNySXk2d05Bbi05WEF2NjdwU09YRlhERjdlcFNUVm1NWmZrMFE?oc=5\" target=\"_blank\">CJ올리브영, ’26 하반기 신입사원 채용… ‘일자리 확대’ 넘어 ‘인재 육성’ 가속화</a> <font color=\"#6f6f6f\">CJ올리브영</font>",
-        "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE92WHdvWG1Uc01HOTlCdUNoZ0dGOGNHdkxydnotbnJSUWFPNGNka2RvZHBRNkYteDVFNVNySXk2d05Bbi05WEF2NjdwU09YRlhERjdlcFNUVm1NWmZrMFE?oc=5",
-        "date": "Thu, 17 Sep 2026 07:00:00 GMT",
-        "pub": 1789628400000,
-        "publisher": "올리브영 인사이트 스튜디오",
-        "via": "news"
-      },
-      {
         "title": "[뷰스컴퍼니] 2025년 12월 올리브영 & 다이소 트렌드 리포트 - 아이보스",
         "desc": "<a href=\"https://news.google.com/rss/articles/CBMiTkFVX3lxTE9wVEVER1N3WmVMZHMydjJIRm9NNnVmQ0xhaVJTLVpEQm5uYmpKQ0xRNm5tQm1IeWpUdWtnZ3J3NzRpdGlUVFg0cl9jR0d0UQ?oc=5\" target=\"_blank\">[뷰스컴퍼니] 2025년 12월 올리브영 & 다이소 트렌드 리포트</a> <font color=\"#6f6f6f\">아이보스</font>",
         "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9wVEVER1N3WmVMZHMydjJIRm9NNnVmQ0xhaVJTLVpEQm5uYmpKQ0xRNm5tQm1IeWpUdWtnZ3J3NzRpdGlUVFg0cl9jR0d0UQ?oc=5",
@@ -429,20 +428,20 @@
         "via": "news"
       },
       {
+        "title": "CJ올리브영, ’26 하반기 신입사원 채용… ‘일자리 확대’ 넘어 ‘인재 육성’ 가속화 - CJ올리브영",
+        "desc": "<a href=\"https://news.google.com/rss/articles/CBMiXkFVX3lxTE92WHdvWG1Uc01HOTlCdUNoZ0dGOGNHdkxydnotbnJSUWFPNGNka2RvZHBRNkYteDVFNVNySXk2d05Bbi05WEF2NjdwU09YRlhERjdlcFNUVm1NWmZrMFE?oc=5\" target=\"_blank\">CJ올리브영, ’26 하반기 신입사원 채용… ‘일자리 확대’ 넘어 ‘인재 육성’ 가속화</a> <font color=\"#6f6f6f\">CJ올리브영</font>",
+        "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE92WHdvWG1Uc01HOTlCdUNoZ0dGOGNHdkxydnotbnJSUWFPNGNka2RvZHBRNkYteDVFNVNySXk2d05Bbi05WEF2NjdwU09YRlhERjdlcFNUVm1NWmZrMFE?oc=5",
+        "date": "Thu, 17 Sep 2026 07:00:00 GMT",
+        "pub": 1789628400000,
+        "publisher": "올리브영 인사이트 스튜디오",
+        "via": "news"
+      },
+      {
         "title": "‘온전한 나’를 향한 소비 트렌드 부상 - 주간신문씨엠엔",
         "desc": "<a href=\"https://news.google.com/rss/articles/CBMia0FVX3lxTE9fYlJvOUJ4UloyLTB0eUZ1b2F2NHBNNW52VnBfRDJtX2ZEV2F4UUN3a0cwNjJRSlZqQTRKQnNUd2x2NlpMMXJtVzBBMXNiVlo3blRpc1JfRjVLZnJWUjY0bU5kazA4bTVZbGhr?oc=5\" target=\"_blank\">‘온전한 나’를 향한 소비 트렌드 부상</a> <font color=\"#6f6f6f\">주간신문씨엠엔</font>",
         "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9fYlJvOUJ4UloyLTB0eUZ1b2F2NHBNNW52VnBfRDJtX2ZEV2F4UUN3a0cwNjJRSlZqQTRKQnNUd2x2NlpMMXJtVzBBMXNiVlo3blRpc1JfRjVLZnJWUjY0bU5kazA4bTVZbGhr?oc=5",
         "date": "Sat, 20 Dec 2025 08:00:00 GMT",
         "pub": 1766217600000,
-        "publisher": "올리브영 인사이트 스튜디오",
-        "via": "news"
-      },
-      {
-        "title": "올리브영, 뷰티&헬스 분석 ‘트렌드 리포트’ 펴낸다 - 코스모닝",
-        "desc": "<a href=\"https://news.google.com/rss/articles/CBMiY0FVX3lxTFAzLVdkYnRibHh0Sm1sTndpcWotRlBBTC1RM1IxM1pQX3V2ZU5vMlRvYzdmT09TNlpEVXg1TlJiR1BtYjQ3eXB0SnU5OXp4Wk8yM0dGQzlwSmh5NS1TenhYUHBCdw?oc=5\" target=\"_blank\">올리브영, 뷰티&헬스 분석 ‘트렌드 리포트’ 펴낸다</a> <font color=\"#6f6f6f\">코스모닝</font>",
-        "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFAzLVdkYnRibHh0Sm1sTndpcWotRlBBTC1RM1IxM1pQX3V2ZU5vMlRvYzdmT09TNlpEVXg1TlJiR1BtYjQ3eXB0SnU5OXp4Wk8yM0dGQzlwSmh5NS1TenhYUHBCdw?oc=5",
-        "date": "Tue, 14 Oct 2025 07:00:00 GMT",
-        "pub": 1760425200000,
         "publisher": "올리브영 인사이트 스튜디오",
         "via": "news"
       },
@@ -465,6 +464,15 @@
         "via": "news"
       },
       {
+        "title": "[트렌드 인사이트] 코스모닝 8월 독자의 관심기사 - 코스모닝",
+        "desc": "<a href=\"https://news.google.com/rss/articles/CBMiY0FVX3lxTE9TV01YdFhiTHpPeTYtd0JmWGNHRWRUZWp2Q1Vsai1hS01CcURla3ptd1Fvd2VUd204U0MyX1dBRW9hMHhPVTB6Um8tNXM2eUtqdUdUYzAtYmVhZHkwVUpScDMwcw?oc=5\" target=\"_blank\">[트렌드 인사이트] 코스모닝 8월 독자의 관심기사</a> <font color=\"#6f6f6f\">코스모닝</font>",
+        "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9TV01YdFhiTHpPeTYtd0JmWGNHRWRUZWp2Q1Vsai1hS01CcURla3ptd1Fvd2VUd204U0MyX1dBRW9hMHhPVTB6Um8tNXM2eUtqdUdUYzAtYmVhZHkwVUpScDMwcw?oc=5",
+        "date": "Thu, 10 Sep 2026 07:00:00 GMT",
+        "pub": 1789023600000,
+        "publisher": "올리브영 인사이트 스튜디오",
+        "via": "news"
+      },
+      {
         "title": "'뷰티 보물섬 탐험'…노들섬서 역대 최대 '올리브영 페스타' - 연합뉴스",
         "desc": "<a href=\"https://news.google.com/rss/articles/CBMiW0FVX3lxTE9xVjdIczM0ellPS2dXcWpSYjZhLTZLaDhDbXhDZmpqVUhuZDkyQ282bU9lZW41dEVhX2pUZjN1Zk9VV1hIcTZ2WmFic1E4M2IyNVpBaDA3c1NqYU3SAWBBVV95cUxQX3BrVy1ZQURja2dpZTBYN19zWDZ4RFN1VTRscFVKSi1lcXgzekZXbUxtZGktQUlHRTZ3TW1ESXM1Sl92Q29sRmR4RE5XTUJ1QS1RcnNLXzRpRXJKWnRudks?oc=5\" target=\"_blank\">'뷰티 보물섬 탐험'…노들섬서 역대 최대 '올리브영 페스타'</a> <font color=\"#6f6f6f\">연합뉴스</font>",
         "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9xVjdIczM0ellPS2dXcWpSYjZhLTZLaDhDbXhDZmpqVUhuZDkyQ282bU9lZW41dEVhX2pUZjN1Zk9VV1hIcTZ2WmFic1E4M2IyNVpBaDA3c1NqYU3SAWBBVV95cUxQX3BrVy1ZQURja2dpZTBYN19zWDZ4RFN1VTRscFVKSi1lcXgzekZXbUxtZGktQUlHRTZ3TW1ESXM1Sl92Q29sRmR4RE5XTUJ1QS1RcnNLXzRpRXJKWnRudks?oc=5",
@@ -483,20 +491,29 @@
         "via": "news"
       },
       {
-        "title": "“피부특성 분석부터 원료 국산화까지”... K뷰티 글로벌 경쟁력 높인다 - 시장경제신문",
-        "desc": "<a href=\"https://news.google.com/rss/articles/CBMicEFVX3lxTE5FN0w1Z2JmaUszOFg2alB4SEhRZG5vck5fWGlEZzFIeEZyQWJCWDJKdHZhb1E2R0tOQ0FyanZjOW1hMkdEZTFSMkNkMGlBZmNTSXFHOGdlYm5vQldMdmdYcE9nT0NwN21TdWg1RlgtSmc?oc=5\" target=\"_blank\">“피부특성 분석부터 원료 국산화까지”... K뷰티 글로벌 경쟁력 높인다</a> <font color=\"#6f6f6f\">시장경제신문</font>",
-        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5FN0w1Z2JmaUszOFg2alB4SEhRZG5vck5fWGlEZzFIeEZyQWJCWDJKdHZhb1E2R0tOQ0FyanZjOW1hMkdEZTFSMkNkMGlBZmNTSXFHOGdlYm5vQldMdmdYcE9nT0NwN21TdWg1RlgtSmc?oc=5",
-        "date": "Thu, 26 Nov 2026 09:23:28 GMT",
-        "pub": 1795685008000,
-        "publisher": "대한화장품산업연구원",
-        "via": "news"
-      },
-      {
         "title": "대한화장품산업연구원, ‘2026 피부특성 정보 활용 세미나’ 개최... 9월 29일 - CNC NEWS",
         "desc": "<a href=\"https://news.google.com/rss/articles/CBMiYkFVX3lxTE1KRXZ4UWtFTFduOEFpNXBiWEdneWhTa3AzYkt3MEd5QzFBUXRER2hFS0hzaWs3bHprSUdHSmMzaWg1cm1QVXN4b05DMXJ1NmhwZjhRRldoX1dIYV9SRnpKWUhn?oc=5\" target=\"_blank\">대한화장품산업연구원, ‘2026 피부특성 정보 활용 세미나’ 개최... 9월 29일</a> <font color=\"#6f6f6f\">CNC NEWS</font>",
         "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1KRXZ4UWtFTFduOEFpNXBiWEdneWhTa3AzYkt3MEd5QzFBUXRER2hFS0hzaWs3bHprSUdHSmMzaWg1cm1QVXN4b05DMXJ1NmhwZjhRRldoX1dIYV9SRnpKWUhn?oc=5",
         "date": "Mon, 14 Sep 2026 07:00:00 GMT",
         "pub": 1789369200000,
+        "publisher": "대한화장품산업연구원",
+        "via": "news"
+      },
+      {
+        "title": "화장품 수출·안전성 평가도 AI 시대... 연구원, '코스뷰AI' 공개 - 시장경제신문",
+        "desc": "<a href=\"https://news.google.com/rss/articles/CBMicEFVX3lxTE9IbDFzWkRyVUcySExTTmJfV1BOcHNTZVlTNWNnQlZHX3Z5SUhVZ09MWU9ONHhMb1lENFotck0wNTRmVDlBZmF4TlpFTmgxVEw5M1lUbUZBek9HT3BEVWFlVnZfNzBIYW0tNXhhUEg5dWE?oc=5\" target=\"_blank\">화장품 수출·안전성 평가도 AI 시대... 연구원, '코스뷰AI' 공개</a> <font color=\"#6f6f6f\">시장경제신문</font>",
+        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9IbDFzWkRyVUcySExTTmJfV1BOcHNTZVlTNWNnQlZHX3Z5SUhVZ09MWU9ONHhMb1lENFotck0wNTRmVDlBZmF4TlpFTmgxVEw5M1lUbUZBek9HT3BEVWFlVnZfNzBIYW0tNXhhUEg5dWE?oc=5",
+        "date": "Thu, 26 Nov 2026 08:00:00 GMT",
+        "pub": 1795680000000,
+        "publisher": "대한화장품산업연구원",
+        "via": "news"
+      },
+      {
+        "title": "화장품 업계, 안전성 평가 의무 강화…한국 2028년 시행 - 대한데일리",
+        "desc": "<a href=\"https://news.google.com/rss/articles/CBMiakFVX3lxTE50bWRib3VZNjdUNVczaUdDMGZveFNuLUFIeENEWUxQWjdIWExKOHJKWlNXWlFwclIzVnd1VUM3RmlaLUFmUVZuTWJqcmNWdXcydTBtbERvRUdzZ3VjRU9oNk5XcUZxdnBqM2c?oc=5\" target=\"_blank\">화장품 업계, 안전성 평가 의무 강화…한국 2028년 시행</a> <font color=\"#6f6f6f\">대한데일리</font>",
+        "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE50bWRib3VZNjdUNVczaUdDMGZveFNuLUFIeENEWUxQWjdIWExKOHJKWlNXWlFwclIzVnd1VUM3RmlaLUFmUVZuTWJqcmNWdXcydTBtbERvRUdzZ3VjRU9oNk5XcUZxdnBqM2c?oc=5",
+        "date": "Fri, 03 Jul 2026 07:00:00 GMT",
+        "pub": 1783062000000,
         "publisher": "대한화장품산업연구원",
         "via": "news"
       },
@@ -510,11 +527,11 @@
         "via": "news"
       },
       {
-        "title": "화장품 수출·안전성 평가도 AI 시대... 연구원, '코스뷰AI' 공개 - 시장경제신문",
-        "desc": "<a href=\"https://news.google.com/rss/articles/CBMicEFVX3lxTE9IbDFzWkRyVUcySExTTmJfV1BOcHNTZVlTNWNnQlZHX3Z5SUhVZ09MWU9ONHhMb1lENFotck0wNTRmVDlBZmF4TlpFTmgxVEw5M1lUbUZBek9HT3BEVWFlVnZfNzBIYW0tNXhhUEg5dWE?oc=5\" target=\"_blank\">화장품 수출·안전성 평가도 AI 시대... 연구원, '코스뷰AI' 공개</a> <font color=\"#6f6f6f\">시장경제신문</font>",
-        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9IbDFzWkRyVUcySExTTmJfV1BOcHNTZVlTNWNnQlZHX3Z5SUhVZ09MWU9ONHhMb1lENFotck0wNTRmVDlBZmF4TlpFTmgxVEw5M1lUbUZBek9HT3BEVWFlVnZfNzBIYW0tNXhhUEg5dWE?oc=5",
-        "date": "Thu, 26 Nov 2026 08:00:00 GMT",
-        "pub": 1795680000000,
+        "title": "“피부특성 분석부터 원료 국산화까지”... K뷰티 글로벌 경쟁력 높인다 - 시장경제신문",
+        "desc": "<a href=\"https://news.google.com/rss/articles/CBMicEFVX3lxTE5FN0w1Z2JmaUszOFg2alB4SEhRZG5vck5fWGlEZzFIeEZyQWJCWDJKdHZhb1E2R0tOQ0FyanZjOW1hMkdEZTFSMkNkMGlBZmNTSXFHOGdlYm5vQldMdmdYcE9nT0NwN21TdWg1RlgtSmc?oc=5\" target=\"_blank\">“피부특성 분석부터 원료 국산화까지”... K뷰티 글로벌 경쟁력 높인다</a> <font color=\"#6f6f6f\">시장경제신문</font>",
+        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5FN0w1Z2JmaUszOFg2alB4SEhRZG5vck5fWGlEZzFIeEZyQWJCWDJKdHZhb1E2R0tOQ0FyanZjOW1hMkdEZTFSMkNkMGlBZmNTSXFHOGdlYm5vQldMdmdYcE9nT0NwN21TdWg1RlgtSmc?oc=5",
+        "date": "Thu, 26 Nov 2026 09:23:28 GMT",
+        "pub": 1795685008000,
         "publisher": "대한화장품산업연구원",
         "via": "news"
       },
@@ -535,15 +552,6 @@
         "pub": 1789369200000,
         "publisher": "대한화장품산업연구원",
         "via": "news"
-      },
-      {
-        "title": "대한화장품산업연구원 2026년 사업계획 프리뷰 - 코스모닝",
-        "desc": "<a href=\"https://news.google.com/rss/articles/CBMiY0FVX3lxTE14X2FnSHpNUkF2ZXVSRXJwT01qZHV1MlNmV1hlTzNSUEVmY2QxSGJqVk9jTEVHemdFTEZqdWxlTUNjWlJlcnBMdEhyaXVPbWJORDBVek1SeldlLWlUS25vU1lPTQ?oc=5\" target=\"_blank\">대한화장품산업연구원 2026년 사업계획 프리뷰</a> <font color=\"#6f6f6f\">코스모닝</font>",
-        "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE14X2FnSHpNUkF2ZXVSRXJwT01qZHV1MlNmV1hlTzNSUEVmY2QxSGJqVk9jTEVHemdFTEZqdWxlTUNjWlJlcnBMdEhyaXVPbWJORDBVek1SeldlLWlUS25vU1lPTQ?oc=5",
-        "date": "Mon, 26 Jan 2026 08:00:00 GMT",
-        "pub": 1769414400000,
-        "publisher": "대한화장품산업연구원",
-        "via": "news"
       }
     ],
     "keywords": [
@@ -551,6 +559,11 @@
         "name": "수출",
         "count": 2,
         "axis": "소비"
+      },
+      {
+        "name": "PDRN",
+        "count": 1,
+        "axis": "성분"
       },
       {
         "name": "다이소",
@@ -567,75 +580,75 @@
   "kwVolume": [
     {
       "name": "수출",
-      "count": 13,
-      "axis": "소비"
-    },
-    {
-      "name": "메이크업",
-      "count": 10,
-      "axis": "소비"
-    },
-    {
-      "name": "크림",
-      "count": 7,
-      "axis": "제형"
-    },
-    {
-      "name": "보습",
-      "count": 6,
-      "axis": "기능"
-    },
-    {
-      "name": "오일",
-      "count": 5,
-      "axis": "제형"
-    },
-    {
-      "name": "향수",
-      "count": 5,
-      "axis": "소비"
-    },
-    {
-      "name": "앰플",
-      "count": 4,
-      "axis": "제형"
-    },
-    {
-      "name": "장벽",
-      "count": 4,
-      "axis": "기능"
-    },
-    {
-      "name": "에센스",
-      "count": 3,
-      "axis": "제형"
-    },
-    {
-      "name": "퍼퓸",
-      "count": 3,
-      "axis": "소비"
-    },
-    {
-      "name": "K뷰티",
-      "count": 3,
+      "count": 15,
       "axis": "소비"
     },
     {
       "name": "더마",
+      "count": 6,
+      "axis": "소비"
+    },
+    {
+      "name": "올리브영",
+      "count": 6,
+      "axis": "소비"
+    },
+    {
+      "name": "메이크업",
+      "count": 6,
+      "axis": "소비"
+    },
+    {
+      "name": "크림",
+      "count": 5,
+      "axis": "제형"
+    },
+    {
+      "name": "K뷰티",
+      "count": 4,
+      "axis": "소비"
+    },
+    {
+      "name": "글로우",
+      "count": 3,
+      "axis": "기능"
+    },
+    {
+      "name": "앰플",
+      "count": 3,
+      "axis": "제형"
+    },
+    {
+      "name": "장벽",
+      "count": 3,
+      "axis": "기능"
+    },
+    {
+      "name": "오일",
+      "count": 3,
+      "axis": "제형"
+    },
+    {
+      "name": "향수",
       "count": 3,
       "axis": "소비"
+    },
+    {
+      "name": "캡슐",
+      "count": 2,
+      "axis": "제형"
     }
   ],
   "kwSurge": null,
   "kwHighFreq": null,
-  "rssText": "식약처 규제외교, K-뷰티 수출길 넓혔다 식품의약품안전처(처장 오유경)는 최근 인도네시아, 베트남, 브라질 등 주요 수출국 규제당국과 적극적인 규제외교를 추진하여 우리 화장품 기업의 수출 애로를 해소하고 K-뷰티의 글로벌 경쟁력을 높이는 실질적인 성과를 거두었다고 밝혔다.우리나라 화장품 수출액은 2025년 114.2억 달러로 역대 최대 수출액을 기록하며 프랑스에 이어 세계 2위 화장품 수출국으로 도약한데 이어, 올해는 작년 수출액을 넘어서 약 30% 이상 증가할 것으로 예상된다. 특히, 브라질의 경우 올해 2월 정상외교 후속조치로 식약처의 규제협력이 본격 추진되면서 전년 트리엔바이오, 차세대 안티에이징 ‘LONGAVIA® NI-Coffee Biome 최근 뷰티 업계에서는 인류의 오랜 염원인 ‘건강한 노화(Well-aging)’를 실현하기 위해 세계적인 장수촌 ‘블루존(Blue Zone)’의 생태 환경과 식습관에서 영감을 얻은 뷰티 원료 개발이 활발히 진행되고 있다.블루존이란 전 세계적으로 100세 이상 인구 비율이 높고 노화로 인한 질병 발병률이 낮으며, 삶의 질이 높은 장수 인구 집단이 밀집한 지역을 의미한다. 현재 일본 오키나와, 그리스 이카리아, 이탈리아 사르데냐 등과 함께 전 세계 6대 블루존으로 꼽히는 곳 중 하나가 바로 중미 코스타리카의 ‘니코야(Nicoya)’ 반도 K-뷰티 수출 순항…내년 화장품 수출액 190억 달러 전망 K-뷰티가 글로벌 시장에서 가파른 성장세를 이어가며 내년 화장품 수출 190억 달러 시대를 열 전망이다. 전체 바이오헬스산업 수출에서 화장품이 차지하는 비중 역시 50%에 바짝 다가서며 핵심 성장축으로 자리매김하고 있다.한국보건산업진흥원(원장 고상백, 이하 진흥원)이 최근 발표한 ‘2026년 바이오헬스산업 수출 동향 및 2027년 전망’에 따르면, 올해 바이오헬스산업 전체 수출은 전년 대비 21.0% 증가한 337억 달러로 사상 첫 300억 달러 돌파가 예상되며, 내년에는 15.1% 늘어난 388억 달러에 이를 것으로 전망됐다. 내 엘로리아, 카카오톡 선물하기 공식 입점…국내 소비자 접점 확대 한국의 향 문화를 현대적으로 재해석하는 프리미엄 모던 프래그런스 브랜드 엘로리아(ELOREA)가 12월 14일 카카오톡 선물하기에 공식 입점하며 국내 온라인 유통 채널 확대에 나선다.엘로리아는 이번 카카오톡 선물하기 입점을 통해 브랜드의 시그니처 향을 더욱 간편하게 경험하고 소중한 이에게 선물할 수 있도록 ‘카카오 단독 구성(Kakao Exclusive)’을 포함한 4가지 기프트 에디션을 선보인다. 모든 기프트 세트는 한국 전통 문양의 양각 디테일과 브라운 리본이 어우러진 엘로리아만의 시그니처 기프트 패키징으로 제공되어 연말연시 선 마녀공장, 연말 맞아 주요 온라인 채널서 홀리데이 프로모션 전개 글로벌 뷰티 브랜드 ‘마녀공장’이 연말 홀리데이 시즌을 맞아 쿠팡, 네이버, 공식몰 등 주요 온라인 채널에서 다채로운 프로모션을 전개한다.이번 프로모션은 고객들이 마녀공장의 인기 제품을 합리적인 가격에 만나볼 수 있도록 마련됐다. 브랜드 대표 클렌징 제품부터 스킨케어 제품까지 폭넓은 라인업을 구성했으며, 채널별 특별 할인과 1+1, 추가 증정 등 풍성한 혜택을 제공한다.먼저 오는 20일까지 진행되는 쿠팡 ‘메가 뷰티쇼’에서는 마녀공장의 인기 제품을 최대 65% 할인된 가격에 선보인다. ‘비피다 바이옴 앰플 로션’과 ‘판테놀 세라마이 오하입, 2026 무신사 뷰티 어워즈 트리트먼트·팩 부문 수상 일상의 루틴에 감각을 더하는 데일리 헤어케어 브랜드 오하입(ohype)의 ‘본딩 알파 케라틴 헤어팩 누드머스크’가 2026 무신사 뷰티 어워즈 트리트먼트·팩 부문 1위로 선정됐다.무신사 뷰티 어워즈는 입점 브랜드와 상품의 연간 거래액과 판매량, 고객 리뷰 등 다양한 데이터를 종합적으로 평가해 우수 브랜드와 제품을 선정하고 있다. 실제 소비자의 구매 성과와 만족도를 바탕으로 수상작을 선정한다는 점에서 국내 뷰티 시장의 트렌드와 소비자 선호도를 보여주는 주요 지표로도 주목받고 있다.오하입의 본딩 알파 케라틴 헤어팩은 K-뷰티 수출 30% 성장 전망…규제외교도 한몫  문신사 위생·안전교육 ‘8대 핵심영역’ 제안  이퀄베리, 미국 아마존 블랙프라이데이 매출 2배 성장 이퀄베리가 미국 아마존 블랙프라이데이·사이버먼데이 행사에서 전년 대비 약 2배의 매출을 기록했다. ⓒ부스터스 브랜드 커머스 기업 부스터스(대표 최윤호)는 자사 글로벌 스킨케어 브랜드 이퀄베리가 현지 시간 지난달 19~30일 열린 미국 아마존 '블랙프라이데이·사이버먼데이(BFCM)' 행사에서 전년 행사 대비 96.4% 증가한 매출을 기록했다고 15일 밝혔다. 블랙프라이데이·사이버먼데이는 미국 연중 최대 규모의 쇼핑 시즌으로, 연말 소비 흐름을 가늠하는 대표 지표로 꼽힌다. 이퀄베리는 이번 행사 성과에 힘입어 11월 월간 매출이 올해 최대치를 기록했다. 이번 성장은 NAD+ 라인이 이끌었다. 행사 기간 판매량은 △NAD+ 펩타이드 부스팅 크림 △NAD+ 펩타이드 부스팅 세럼 △비타민 일루미네이팅 세럼 △바쿠치올 플럼핑 세럼 △비타민 일루미네이팅 크림 순으로 집계됐다. 특히 NAD+ 펩타이드 부스팅 크림은 지난달 미국 아마존 넥&데콜테(Neck & Décolleté) 카테고리 베스트셀러 1위에 올랐다. 이퀄베리는 지난 10월 열린 '프라임 빅 딜 데이즈(Prime Big Deal Days)'에서도 이틀간 매출이 전년 행사 대비 401% 증가했다. 같은 달 아마존코 올리브영 글로벌몰, 월간 이용자 900만명 돌파  에스트라, 코리아더마서 민감 피부 장벽 연구 성과 발표  향수 시장에 '말차 열풍'…우유 향도 뜬다  LVMH 북유럽 스킨케어 브랜드 ‘아마존’ 입점  네슬레 ‘네스카페’ 눈 주위 보습용 마스크 제품을..  [기업분석] 코스메틱·뷰티 기업 3분기 매출 18.7% 증가  겨울철 피부 보습·메이크업, 밀착에 초점  주가로 읽는 K-뷰티 중견주: 역대 최고 수출에도 소외...토니모리 주가 1년새 '반토막' 국내 화장품 수출이 역대 최고 실적을 경신하며 호조세를 이어가고 있지만, 화장품 업종 내 주가와 외국인 투자 동향은 기업군별로 뚜렷한 차이를 보이고 있다.식품의약품안전처에 따르면 화장품 수출은 2025년 114.2억 달러로 역대 최대 수출액을 기록하며 프랑스에 이어 세계 2위 화장품 수출국으로 도약한데 이어, 올해는 작년 수출액을 넘어서 약 30% 이상 증가(26.11월 기준 131.6억 달러)할 것으로 예상했다. 이 같은 수출 호조 속에서 전통 브랜드주와 ODM(제조업자개발생산)주, 신흥 성장주는 외국인 보유 비중이 대체로 확대되 “내가 과천 직원이라도 영천 안 온다”… 한국마사회 본사 유치 공약에 흔들리는 민심 민선 9기경북 영천시의 핵심 역점 사업으로 ‘한국마사회 본사 유치’에 총력을 기울이고 있으나, 수도권 기반 임직원과 노동조합의 정주 여건을 이유로 한 반대에 봉착해 유치여정에 빨간불이 켜졌다. 김병삼 영천시장은 취임 하자마자 지난 7월 우희종 한국마사회장에게 본사 영천 이전을 공식 제안한 데 이어, 올해 9월 개장한 ‘렛츠런파크 영천(영천경마공원)’을 발판으로 유치전에 속도를 내고 있다.최근에는 국회 정책 포럼을 열어 ‘본사는 영천으로 이전하되 기존 과천 경마장 운영은 유지하는 분리 운영 방안’을 제시하는 등 전국 지자체 간 유치 인도네시아·베트남·중국, K-뷰티 진입 장벽 완화 한국 화장품의 해외시장 진출을 가로막아 온 주요 수출국의 규제장벽이 잇따라 완화되고 있다. 인도네시아의 할랄 인증 의무화가 2년 연기되고 베트남의 화장품 인허가 규제 6건이 개선되는 등 국내 기업의 수출 부담을 줄이는 제도적 변화가 나타나고 있다.식품의약품안전처는 주요 수출국 규제당국과의 협력을 통해 이 같은 성과를 거뒀다고 15일 밝혔다.가장 주목되는 변화는 인도네시아의 할랄 인증 의무화 연기다. 당초 2026년 10월 시행 예정이었던 화장품 할랄 인증 의무화가 2028년 10월 18일로 2년 연기됐다.또한 국내 인증기관에서 자격 “산불 딛고 천년 유산 지켰다”… 의성군, 경북도 ‘국가유산 평가’ 특별상 영예 개청이래 최악의 산불 상황을 이겨내고 경북 의성군이 경상북도가 주관한",
+  "rssText": "디엠코스메틱스, 주한 타지키스탄 수출청과 ‘K-COLOR’ 사업협력 화장품 전문 제조기업 ㈜디엠코스메틱스는 지난 12월 15일 주한 타지키스탄 수출청에서 곽민종 부대표와 조승아 주한 타지키스탄 수출청장이 참석한 가운데 ‘K-COLOR 사업협력을 위한 전략적 업무협약(MOU)’을 체결했다.이번 업무협약은 지난 11월 홍콩에서 개최된 ‘2026 코스모프로프 아시아(Cosmoprof Asia)’에서 곽민종 디엠코스메틱스 부대표와 조승아 주한 타지키스탄 수출청장의 만남을 계기로 추진됐다.양측은 한국 화장품의 우수한 제조 기술과 글로벌 경쟁력, 중앙아시아 뷰티 시장의 성장 가능성에 대한 공감대를 형성하고, 코스맥스, 한국 기업 최초 日 SCCJ 학술대회 구두 발표 글로벌 화장품 ODM(연구·개발·생산) 기업 코스맥스가 한국 기업 최초로 일본화장품기술자회(SCCJ) 학술대회 구두 발표에 이름을 올렸다. 코스맥스는 이번 발표를 통해 캡슐형 자외선 차단제의 안정성과 효능을 향상시키는 기술을 선보였다.코스맥스는 최근 일본 고베에서 열린 ‘제4회 일본화장품기술자회 학술대회(SCCJ 2026)’에서 가나가와대학과 공동 개발한 자외선 차단 성분 캡슐화 기술을 선보였다고 16일 밝혔다. 한국 기업이 참여한 공동 연구 성과가 SCCJ 학술대회에서 구두로 발표된 것은 이번이 처음이다.SCCJ는 화장품 기업과 미샤, 英 6개 거점 돌며 소비자 만났다… 현지 공략 본격화 글로벌 뷰티 기업 에이블씨엔씨(Able C&C, 대표 신유정)의 브랜드 미샤(MISSHA)가 영국 주요 유통 채널 입점에 이어 대규모 소비자 체험 캠페인을 전개하며 현지 시장에서 브랜드 저변을 넓히고 있다.에이블씨엔씨 미샤는 지난 11월 26일부터 29일까지 영국 대표 뷰티 리테일러 부츠(Boots)의 브리스톨 매장에서 첫 현지 브랜드 팝업을 열었다. 이와 연계해 27~28일 양일간 런던과 글래스고 등 주요 도시 5개 매장에서도 제품 체험 프로모션을 진행했다. 브리스톨 팝업과 주요 거점 매장에서 진행된 이번 캠페인에는 총 4,540 파마리서치 리쥬란코스메틱, 국내외 연말 뷰티 어워즈서 잇단 수상 파마리서치의 프리미엄 더마코스메틱 브랜드 리쥬란코스메틱은 ‘2026 올리브영 어워즈’와 일본 ‘큐텐 메가 뷰티 어워즈 2026’, 홍콩 ‘왓슨스 HWB 어워즈 2026’에서 잇따라 수상하며 국내외 시장에서 브랜드 경쟁력을 입증했다고 16일 밝혔다.먼저 국내에서는 ‘포어 타이트닝 토너 패드’가 ‘2026 올리브영 어워즈’ 정통 부문 패드 카테고리에서 수상했다. 지난해 ‘리쥬란 힐러 스킨 프로텍션 마스크’가 트렌드 부문 슬로우에이징 카테고리에서 수상한 데 이은 성과다. 올해 트렌드 부문에서는 ‘리쥬란 이너닷 디엔에이 글로우 부스팅’과 티르티르, 2026년 글로벌 유통망 확대… 제품·브랜드 경쟁력 강화 글로벌 메이크업 브랜드 티르티르(TIRTIR)가 올해 글로벌 유통 채널 다변화와 제품 포트폴리오 확대를 통해 해외 시장에서의 브랜드 입지를 강화했다.티르티르는 올해 미주와 유럽을 중심으로 주요 리테일러와의 파트너십을 강화하며 오프라인 유통망을 넓혔다. 미국 얼타뷰티(Ulta Beauty) 내 입점 매장을 확대하는 한편, 캐나다 샤퍼스 드럭마트(Shoppers Drug Mart), 브라질 세포라(Sephora), 멕시코 엘 팔라시오 데 이에로(El Palacio de Hierro)와 리버풀(Liverpool) 등 주요 유통 채널에 진 화이트타월, 성수동서 첫 오프라인 팝업스토어 진행 바디케어 전문 브랜드 화이트타월(WHITE TOWEL)이 오는 18일부터 20일까지 서울 성수동에서 첫 오프라인 팝업스토어 진행 소식을 알렸다.이번 팝업스토어는 ‘쉼(PAUSE)’을 주제로, 한해 동안 바쁘게 달려온 일상 속에서 잠시 멈춰 자신만의 시간을 누리고 일상에 작은 여유를 더할 수 있는 공간으로 기획됐다.온라인을 중심으로 고객과 소통해온 화이트타월이 처음으로 오프라인에서 브랜드의 필로소피와 제품을 직접 선보이는 자리인 만큼 더욱 특별한 의미를 갖는다.방문객들은 기존 온라인에서만 만나볼 수 있었던 화이트타월의 코스맥스, 자외선 차단 성분 캡슐화 효율 개선  리쥬란코스메틱, 한·일·홍콩 뷰티 어워즈 잇단 수상  올리브영, K-뷰티 수출기업 금융 지원  대봉엘에스, 의료기기 크림 국내외 사업화 본격화  미샤, 영국 6개 거점서 소비자 체험 캠페인 전개  [뷰티누리×민텔] 화장품 패키지, 3초 안에 비싼 이유 설득해야  獨 심라이즈, 주식시장 상장 20주년..매출 4배로  ‘까샤렐’ 창립자이자 서래마을 공원 제안자 타계  2027년 뷰티 트렌드, 개성 표현에 더 과감해진다  [기업분석] 뷰티기업 3Q 영업익 26.2% 증가, 전기 대비는 감소  ‘울산~경산 고속도로’ 3.3조 국가계획 반영… 조현일 경산시장 ‘뚝심 세일즈 행정’ 빛났다 경북 경산시와 울산광역시를 최단 거리로 잇는 ‘울산~경산 고속도로’ 신설과 상습 정체 구간인 국도 4호선 확장 사업이 정부의 국가 도로건설계획에 최종 반영됐다.이를 두고 지역사회에서는 취임 이후 광역 교통망 확충을 시정 최우선 과제로 내걸고 중앙부처를 수시로 드나든 조현일 경산시장의 ‘발로 뛰는 세일즈 행정’이 지역 자동차 부품 산업의 오랜 숙원을 현실로 끌어냈다는 평가가 지배적이다.경상북도와 경산시는 16일 국토교통부 도로정책심의위원회 심의를 거쳐 ‘울산~경산 고속도로 신설(50.4km·3조 3144억 원)’이 ‘제3차 고속도로 경북 도로망 ‘12.8조’ 대수술… 동해안·신공항·산단 잇는 22개 사업 국가계획 반영 경북의 동해안 남북축과 대구경북신공항 연결망, 산업단지·생활권 도로 22개 사업(총연장 354.5km, 사업비 12조 8544억 원)이 국가 도로건설계획에 최종 반영됐다.고속도로 사업비만 11조 9,388억 원으로 직전 계획(8조 769억 원)보다 3조 8,619억 원 늘어난 역대 최대 규모다.고속도로 7개 사업(277.8km·11조 9388억 원)과 국도·국지도 15개 사업(76.7km·9156억 원)이 국토교통부 도로정책심의위원회 심의를 거쳐 ‘제3차 고속도로 건설계획(2026~2030)’과 ‘제6차 국도·국지도 건설계획(202 중국 화장품 시장, 11월 첫 마이너스 성장...10개월 성장세 꺾여 중국 화장품 시장이 역성장했다. 중국 화장품 시장은 올해 10월까지 매월 전년 동월 대비 플러스 성장세를 이어왔으나 11월 들어 처음으로 마이너스 성장으로 전환했다. 연초부터 지속된 성장 흐름이 11월에 꺾이면서 중국 화장품 소비시장에 변화가 나타났다.최근 중국 국가통계국이 12월 15일 발표한 소비 통계에 따르면, 2026년 11월 화장품 소매판매액은 454억 위안으로 전년 동월 대비 3.3% 감소했다.올해 중국 화장품 소매판매액은 1월부터 10월까지 매월 전년 동월 대비 증가세를 기록했다. 특히 6월에는 12.6% 증가하며 올해 밀양시, 국가유산청 '근현대문화유산지구 지정지원' 공모 선정 경남 밀양시(시장 안병구)는 국가유산청이 주관한 '2027년도 근현대문화유산지구 지정지원 사업' 공모에 '밀양 삼랑진읍 근현대문화유산지구 지정지원' 사업이 최종 선정돼 국비 1억 원을 확보했다고 16일 밝혔다.근현대문화유산지구는 등록문화유산이 있는 지역을 주변 지역과 함께 보존하고 활용하기 위해 국가유산청장이 지정하는 구역이다. 2023년 '근현대문화유산의 보존 및 활용에 관한 법률' 제정으로 새로 도입된 제도로, 이번 공모는 지구 지정에 필요한 기초조사와 계획 수립 비용을 지원하는 첫 사업이다.공모에서는 밀양시를 비롯해 충북 청주 포항시, 연말연시 해맞이 인파 대비 안전점검 돌입… 영일대에 AI 인파분석 투입 경북 포항시가 연말연시 해맞이 기간 대규모 인파 운집에 대비해 주요 명소의 안전관리 체계를 전면 점검한다.16일 포항시에 따르면 시는 이날 시청 재난안전종합상황실에서 배용수 부시장 주재로 안전관리실무위원회를 열고 ‘제29회 호미곶한민족해맞이축전’을 비롯한 주요 해맞이 행사 안전관리계획을 심의했다. 회의에는 포항남·북부경찰서, 포항해양경찰서, 포항남·북부소방서, 한국전기·가스안전공사, 포항지역건축사회, 남·북구보건소 등 유관기관 관계자들이 참석해 인파 사고 예방 대책을 논의했다.시는 ‘재난",
   "climateTrend": {
     "trend16": {
-      "week1": 4.8,
-      "week2": 3.1,
-      "delta": -1.7
+      "week1": 4.2,
+      "week2": -2.4,
+      "delta": -6.7
     },
-    "deviation": 1.6
+    "deviation": 1.2
   },
   "formRadar": [
     {
@@ -649,6 +662,19 @@
         "search": null,
         "launch": 95,
         "global": null
+      }
+    },
+    {
+      "code": "ESS",
+      "name": "에센스·세럼",
+      "score": 95,
+      "grade": "데이터 부족",
+      "coverage": 10,
+      "comp": {
+        "sns": null,
+        "search": null,
+        "launch": null,
+        "global": 95
       }
     },
     {
@@ -667,26 +693,26 @@
     {
       "code": "AMP",
       "name": "앰플",
-      "score": 71,
+      "score": 73,
       "grade": "데이터 부족",
       "coverage": 25,
       "comp": {
         "sns": null,
         "search": null,
-        "launch": 71,
+        "launch": 73,
         "global": null
       }
     },
     {
-      "code": "ESS",
-      "name": "에센스·세럼",
-      "score": 64,
+      "code": "CAP",
+      "name": "캡슐",
+      "score": 62,
       "grade": "데이터 부족",
       "coverage": 25,
       "comp": {
         "sns": null,
         "search": null,
-        "launch": 64,
+        "launch": 62,
         "global": null
       }
     }
