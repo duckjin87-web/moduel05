@@ -1,18 +1,18 @@
 {
- "updatedAt": "2026-12-16T09:30:37.137Z",
- "date": "2026-12-16",
+ "updatedAt": "2026-12-17T01:47:15.752Z",
+ "date": "2026-12-17",
  "sources": {
   "online": {
    "label": "② KOSIS 온라인쇼핑 화장품 거래액",
    "status": "nokey",
    "msg": "KOSIS_KEY 미등록 — kosis.kr/openapi 에서 무료 발급",
-   "ms": 7
+   "ms": 6
   },
   "overseas": {
    "label": "② KOSIS 역직구(해외직접판매) 화장품",
    "status": "nokey",
    "msg": "KOSIS_KEY 미등록 — kosis.kr/openapi 에서 무료 발급",
-   "ms": 8
+   "ms": 7
   },
   "retail": {
    "label": "② KOSIS 소매판매액지수 화장품",
@@ -24,7 +24,7 @@
    "label": "④ 화장품 소비자물가지수",
    "status": "nokey",
    "msg": "KOSIS_KEY 또는 ECOS_KEY 필요",
-   "ms": 5
+   "ms": 6
   },
   "ingredientsKr": {
    "label": "A 성분 국내 검색(네이버)",
@@ -66,19 +66,9 @@
       "date": "2026-11-30"
      },
      {
-      "title": "K뷰티 수출 10년… 700억원 이상 판 기업 8곳서 31곳으로 - 조선일보",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNTjNMNE85VnNCSTV2UlJJYnR1SGRrYy1LdlZUTVBaajBGM1dOSk5IQzQ4Qnl5ZDh6WXc0YklsemQxWGFIanA1THZNTXpzUnVNOVpTaERmbmw0bldfc0ZYRm1HWkJ5X3Rvel9YWXc3UTVBMUR2VmFPREdtaTlYWnVFT1NHWkVUcEtaNnZuTUpR?oc=5",
-      "date": "2026-11-29"
-     },
-     {
       "title": "11월 화장품 수출, 14.5억달러(+53%)... 누계 139억달러로 작년 실적 25억달러 초과 - CNC NEWS",
       "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE52Nl9lREpiZk9aM1VDNDllUEZISWJhOVpPeG12VUxOY2RQbjAwYXdkeVZlamliV1ZqYXczRmhXRDh1STBUeWg1eUdVcGFfNnRyNnlxLWhmTzk2WFprMVZPa1ln?oc=5",
       "date": "2026-12-01"
-     },
-     {
-      "title": "\"동국제약, 화장품 수출 물량 공급 부족할 정도로 호조…목표가↑\"-하나 - 한국경제",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1FY3RlRFh0YVdITVFvQ0YyN0ZIbTdFN2pyNGVXU3RCZVBSM3FxWV81cGN3b3hzSFU0RnpTVzVJRnNVSmt6Q0JoaGlhWGFiZkoxQjhqaHdYb0hsUQ?oc=5",
-      "date": "2026-12-09"
      },
      {
       "title": "내년 K-뷰티 수출 증가액 80.8% 기초화장품에 집중 - 팜뉴스",
@@ -91,14 +81,19 @@
       "date": "2026-12-10"
      },
      {
-      "title": "'화장품이 잘 팔리네' 대구·경북 화장품 수출 5년 연속 증가 - 대구MBC",
-      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9hTzU1eC03UDBYTE5iSUJQZ1VlN3FTX0xJNVVaUEM4aE9sZmZTekZMLTlkWW9OTm9yRWhzOWo4NnAyT24xOGR4amtLZ1U?oc=5",
-      "date": "2026-12-10"
-     },
-     {
       "title": "11월 화장품 수출 14.5억 달러 ‘또 신기록’ - 주간신문씨엠엔",
       "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9LVHYxVWFWNDJjOS1SclVVbWZRTVp2RWFQVldYbDJGeVNTTDFWRU5Nc0JOZ1oxQkJxUDltZGFYSncyZjFxNkhaa3VJSVVhWWpvN19ncWk1T0xqMi1ldlRxRDR5Y2lWRGh6bEE0?oc=5",
       "date": "2026-12-01"
+     },
+     {
+      "title": "\"동국제약, 화장품 수출 물량 공급 부족할 정도로 호조…목표가↑\"-하나 - 한국경제",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1FY3RlRFh0YVdITVFvQ0YyN0ZIbTdFN2pyNGVXU3RCZVBSM3FxWV81cGN3b3hzSFU0RnpTVzVJRnNVSmt6Q0JoaGlhWGFiZkoxQjhqaHdYb0hsUQ?oc=5",
+      "date": "2026-12-09"
+     },
+     {
+      "title": "'화장품이 잘 팔리네' 대구·경북 화장품 수출 5년 연속 증가 - 대구MBC",
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9hTzU1eC03UDBYTE5iSUJQZ1VlN3FTX0xJNVVaUEM4aE9sZmZTekZMLTlkWW9OTm9yRWhzOWo4NnAyT24xOGR4amtLZ1U?oc=5",
+      "date": "2026-12-10"
      },
      {
       "title": "K-뷰티 수출, AI가 돕는다…복지부, 화장품 수출 통합정보 플랫폼 ‘코스뷰에이아이’ 가동 - 인공지능신문",
@@ -114,24 +109,29 @@
       "title": "복지부, 화장품 수출·규제 대응 지원 AI 플랫폼 '코스뷰AI' 가동 - 의학신문",
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9kQXdpTFF2SHBCM2dkWmNTT1VQdUxYSVNaWXlOMTlMNjNvNlRROE5ZOXJHbGhKd0UtdHJaR3lEb3FlLW9TOUNoYWxmV2hXZzBmYnN1Rk5UejVFYVhjRV9aNlJYdWxXZlhSbGc?oc=5",
       "date": "2026-12-02"
+     },
+     {
+      "title": "'K-뷰티 열풍 무섭네' 대구·경북 화장품 수출 5년 새 '4배 증가' - 뉴스1",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1vYXJnc3YzOHpXZF9KaWE4RmhXOTZDZHJGNm5EVW9KQXpqMTBFZTdteE56cUw3cTNJQXRlSXVoZXVIR3ZBRkxkNVlObmZ4M1Z2Ql9lRE5rWTJseS1JZFRz?oc=5",
+      "date": "2026-12-10"
      }
     ],
     "mentions": []
    },
-   "okDate": "2026-12-16",
-   "ms": 463
+   "okDate": "2026-12-17",
+   "ms": 588
   },
   "export": {
    "label": "① 관세청 화장품 수출(월별·국가별)",
    "status": "error",
    "msg": "fetch failed (UND_ERR_SOCKET)",
-   "ms": 10360
+   "ms": 10471
   },
   "tourism": {
    "label": "③ 관광공사 국적별 방한객",
    "status": "error",
-   "msg": "공공데이터 키 거부 — '한국관광공사_출입국관광통계서비스' 활용신청 확인: <?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><response><header><responseTime>2026-12-16T18:30:35.609+09:00</responseTime><resultCode>30</resultCode><r",
-   "ms": 11731
+   "msg": "공공데이터 키 거부 — '한국관광공사_출입국관광통계서비스' 활용신청 확인: <?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><response><header><responseTime>2026-12-17T10:47:27.092+09:00</responseTime><resultCode>30</resultCode><r",
+   "ms": 11962
   },
   "ingredients": {
    "label": "A 성분 레이더(PubMed·Wikipedia)",
@@ -141,9 +141,9 @@
     "rows": [
      {
       "ko": "PDRN",
-      "papers": 92,
+      "papers": 93,
       "papersPrev": 68,
-      "papersYoy": 35.3,
+      "papersYoy": 36.8,
       "views": [
        1276,
        1517,
@@ -162,9 +162,9 @@
      },
      {
       "ko": "엑소좀",
-      "papers": 377,
+      "papers": 375,
       "papersPrev": 380,
-      "papersYoy": -0.8,
+      "papersYoy": -1.3,
       "views": [
        3733,
        3655,
@@ -294,9 +294,9 @@
      },
      {
       "ko": "펩타이드",
-      "papers": 488,
-      "papersPrev": 518,
-      "papersYoy": -5.8,
+      "papers": 487,
+      "papersPrev": 519,
+      "papersYoy": -6.2,
       "views": [
        20878,
        31802,
@@ -316,9 +316,9 @@
      },
      {
       "ko": "세라마이드",
-      "papers": 104,
+      "papers": 103,
       "papersPrev": 89,
-      "papersYoy": 16.9,
+      "papersYoy": 15.7,
       "views": [
        5569,
        5769,
@@ -361,25 +361,25 @@
      {
       "ko": "글루타치온",
       "papers": 223,
-      "papersPrev": 245,
-      "papersYoy": -9
+      "papersPrev": 244,
+      "papersYoy": -8.6
      },
      {
       "ko": "스쿠알란",
-      "papers": 14,
+      "papers": 13,
       "papersPrev": 17,
-      "papersYoy": -17.6
+      "papersYoy": -23.5
      }
     ]
    },
-   "okDate": "2026-12-16",
-   "ms": 15721
+   "okDate": "2026-12-17",
+   "ms": 15336
   },
   "supply": {
    "label": "F 제형·구성·패키징 등록 품목(식약처)",
    "status": "error",
    "msg": "선세럼: fetch failed (UND_ERR_SOCKET) / 선스틱: HTTP 400 { \"OpenAPI_ServiceResponse\": { \"cmmMsgHeader\": { \"errMsg\": \"NO_OPENAPI_SERVICE_ERROR\", \"returnAuthMsg\": \"해당 오픈API 서비스가 없거나 폐기됨\", \"returnReasonCode\": \"12\" } } } ",
-   "ms": 17205
+   "ms": 17603
   }
  }
 }
