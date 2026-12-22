@@ -1,54 +1,54 @@
 {
- "updatedAt": "2026-12-21T00:24:52.372Z",
- "date": "2026-12-21",
+ "updatedAt": "2026-12-22T02:41:22.627Z",
+ "date": "2026-12-22",
  "sources": {
   "online": {
    "label": "② KOSIS 온라인쇼핑 화장품 거래액",
    "status": "nokey",
    "msg": "KOSIS_KEY 미등록 — kosis.kr/openapi 에서 무료 발급",
-   "ms": 4
+   "ms": 6
   },
   "overseas": {
    "label": "② KOSIS 역직구(해외직접판매) 화장품",
    "status": "nokey",
    "msg": "KOSIS_KEY 미등록 — kosis.kr/openapi 에서 무료 발급",
-   "ms": 5
+   "ms": 7
   },
   "retail": {
    "label": "② KOSIS 소매판매액지수 화장품",
    "status": "nokey",
    "msg": "KOSIS_KEY 미등록 — kosis.kr/openapi 에서 무료 발급",
-   "ms": 5
+   "ms": 7
   },
   "cpi": {
    "label": "④ 화장품 소비자물가지수",
    "status": "nokey",
    "msg": "KOSIS_KEY 또는 ECOS_KEY 필요",
-   "ms": 4
+   "ms": 6
   },
   "ingredientsKr": {
    "label": "A 성분 국내 검색(네이버)",
    "status": "nokey",
    "msg": "NAVER_CLIENT_ID/SECRET 미등록",
-   "ms": 3
+   "ms": 5
   },
   "patents": {
    "label": "C 화장품 특허 공개(KIPRIS)",
    "status": "nokey",
    "msg": "KIPRIS_KEY 미등록 — plus.kipris.or.kr 무료 회원 키",
-   "ms": 2
+   "ms": 3
   },
   "demographics": {
    "label": "D 소비층 연령·성별(쇼핑인사이트)",
    "status": "nokey",
    "msg": "NAVER_CLIENT_ID/SECRET 미등록",
-   "ms": 1
+   "ms": 2
   },
   "fx": {
    "label": "E 환율·수입물가(ECOS)",
    "status": "nokey",
    "msg": "ECOS_KEY(한국은행) 미등록",
-   "ms": 1
+   "ms": 2
   },
   "exportNews": {
    "label": "B 수출 현장 뉴스(KOTRA 등)",
@@ -61,6 +61,16 @@
       "date": "2026-12-13"
      },
      {
+      "title": "대구·경북 화장품 수출 5년 연속 증가 - KBS 뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1PN1gyc2h0dURCNmg3djFka2NPZmlHVkxOSm5HcFRmNlg0LW1aZVlYWlR1S3YtMi1LZ1c4S3F0dWtZY0JmNF9QT0tlU2FqeDRuSFBPZFNFbHFiaHM2ODkwMG93bzMydw?oc=5",
+      "date": "2026-12-11"
+     },
+     {
+      "title": "화장품 | 11월 수출 53% 급증, 2027년 ODM 증설 효과가 관건 - 네이버 프리미엄콘텐츠",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQUk9MQlhEWklwa1FLczRHWUhRcXhIZFpUZEkyaXhNV29VdHVPYjREcDJiemdUM1ZfZ042amRhZ3dqM0hYd2pnWE9EZFhvWllZTzQxcDJHa0VRaHFGOVkzdGZKd0JwTGliSDBKSnNROXpFZkp1NU1PckozYkUtWjdlbEdPdUpoV2VO?oc=5",
+      "date": "2026-12-08"
+     },
+     {
       "title": "내년 바이오헬스 수출 400억달러 육박 … 화장품 질주·의약품 숨고르기 - 뉴데일리 경제",
       "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9GUFNGY2hyemFaV1FpdGluSEtUSHEtVDNIU0dFM1lkZEZqaUtyNUppV3VJMTVSZ1VUQ0gzZ3A5Z3NGUlFGM1VmY3YtVEJIRTJ4bEhrclplZC1lczRJTldfR3RmZ1ZBc0VrWHFVcFl1UnY1TFVIVXZQS1lOc9IBgAFBVV95cUxOa1IwcHo1NGgtd0pzWEl0VWtNTFBjLUo3OG95Q0pwbmkwTFgwWURveW1PcmVlMkhwOEhrRTlvT2VhT0tBTUZSaW81Z0haN1NFYWhaMzNQcmlSV3AyQjRZbmdHZTVPdm5wYVVPV2xBVE9VSTZkb3Q5T3lrUUN0YWZveQ?oc=5",
       "date": "2026-12-10"
@@ -71,33 +81,13 @@
       "date": "2026-12-10"
      },
      {
-      "title": "동국제약, 화장품 수출 급증…내년 본사 매출 절반은 헬스케어 - 메디파나뉴스",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBLWGJHbjVJN2hfVVlrSDhEdXZ3Zm9SbUM1N21CQlp0Wlh6LUZuUFNyTl9UalV1eE9faTY0dVRzV0R2YmRlbVNUaFZtc210a1lzZGNxQnM3bHZxWDVRM3BMQUs1SnQxalB0eEhr?oc=5",
-      "date": "2026-12-10"
+      "title": "'첫 10억 달러' 굳힌 제주 수출...농수산물.화장품도 힘 보탰다 - 헤드라인제주",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA0OUlyS1JYU3E2OVJFTmgydXM4Rlk2bHpjV05ncGFoNU52QVNMT0NWRldoY3RBYlJaRF8xcjdmVmRTNEJNQnFoUlFqaFQzZ2JtTnRzRFRLbVlsWUpvRTAzU21HNHl6X3YzZmp4TzVTS2xOclk?oc=5",
+      "date": "2026-12-21"
      },
      {
       "title": "\"동국제약, 화장품 수출 물량 공급 부족할 정도로 호조…목표가↑\"-하나 - 한국경제",
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1FY3RlRFh0YVdITVFvQ0YyN0ZIbTdFN2pyNGVXU3RCZVBSM3FxWV81cGN3b3hzSFU0RnpTVzVJRnNVSmt6Q0JoaGlhWGFiZkoxQjhqaHdYb0hsUQ?oc=5",
-      "date": "2026-12-09"
-     },
-     {
-      "title": "화장품 | 11월 수출 53% 급증, 2027년 ODM 증설 효과가 관건 - 네이버 프리미엄콘텐츠",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQUk9MQlhEWklwa1FLczRHWUhRcXhIZFpUZEkyaXhNV29VdHVPYjREcDJiemdUM1ZfZ042amRhZ3dqM0hYd2pnWE9EZFhvWllZTzQxcDJHa0VRaHFGOVkzdGZKd0JwTGliSDBKSnNROXpFZkp1NU1PckozYkUtWjdlbEdPdUpoV2VO?oc=5",
-      "date": "2026-12-08"
-     },
-     {
-      "title": "대구·경북 화장품 수출 5년 연속 증가세 - Tbc.co.kr",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNd2hQdzh5eWR6STR0NXktVFYwbF85ZmpSYTJNcHpuSGpfMndJYWFVVF95SDFFS1NtU05vSnJFSk9mcEt4dUYzMzVTczR2Ni1rR1E0bE5TREh1TGlNV182UldBUkE5SEtUZldkMm5wTklKWGhxMy1ENExHU2RySl9mWklncFY2UQ?oc=5",
-      "date": "2026-12-11"
-     },
-     {
-      "title": "'화장품이 잘 팔리네' 대구·경북 화장품 수출 5년 연속 증가 - 대구MBC",
-      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9hTzU1eC03UDBYTE5iSUJQZ1VlN3FTX0xJNVVaUEM4aE9sZmZTekZMLTlkWW9OTm9yRWhzOWo4NnAyT24xOGR4amtLZ1U?oc=5",
-      "date": "2026-12-10"
-     },
-     {
-      "title": "\"바이오헬스 수출 올해 300억 달러 첫 돌파... 화장품 33% 급증\" - 히트뉴스",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA4UFJfMU93dEltUjNHQkItalpEa2FhSkxNNUp2cE10MF8xN04tQlFXeTBaSUxpMFFHYk1YLV9oaDBmQjFzQmhPcjl0RHdqVkxmNW0xUEZsV2dRaTVWb0dvdk5Eb1o0UFRfOUlN?oc=5",
       "date": "2026-12-10"
      },
      {
@@ -106,25 +96,35 @@
       "date": "2026-12-10"
      },
      {
+      "title": "'화장품이 잘 팔리네' 대구·경북 화장품 수출 5년 연속 증가 - 대구MBC",
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9hTzU1eC03UDBYTE5iSUJQZ1VlN3FTX0xJNVVaUEM4aE9sZmZTekZMLTlkWW9OTm9yRWhzOWo4NnAyT24xOGR4amtLZ1U?oc=5",
+      "date": "2026-12-10"
+     },
+     {
       "title": "제주 화장품 수출 90% 가까이 껑충… 10개월 만에 지난해 실적 넘었다 - www.twig24.com",
       "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBLbG1YY0cyWVU2WW5ZcVkzeFp3ZmliMmpyU09rTXh2R1A2RjRGdU43emFFU19LdnhOTVRtdjV1N05xUlZ0NWI5REhHSXhMVWItNjR5aFBpdUxoMi05bW1NMlByUQ?oc=5",
       "date": "2026-11-26"
      },
      {
-      "title": "키움證 \"국내 화장품 수출 하반기 들어 더 늘었다\"⋯中 수출 4년만에 증가세 - 이투데이",
-      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9DY3BpcVVJVWtaLTA2ckJya2NXT1ZadjZWajZ1N0xEeWdRV1R5a1NZMXJQM0lmWHpia3hEb1pocmtBMUhNODRrVm9OcEpvdnY5NjhSLQ?oc=5",
-      "date": "2026-12-07"
+      "title": "\"바이오헬스 수출 올해 300억 달러 첫 돌파... 화장품 33% 급증\" - 히트뉴스",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA4UFJfMU93dEltUjNHQkItalpEa2FhSkxNNUp2cE10MF8xN04tQlFXeTBaSUxpMFFHYk1YLV9oaDBmQjFzQmhPcjl0RHdqVkxmNW0xUEZsV2dRaTVWb0dvdk5Eb1o0UFRfOUlN?oc=5",
+      "date": "2026-12-10"
+     },
+     {
+      "title": "K바이오헬스 수출 내년 51조원 전망… 화장품 비중 절반 육박 - IT조선",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBaSGRQcFdsVWRWczlLVkE5aTAyNTNPR2Rvd0wwQXRYbWlnUnR4dUNEblBIWFZPYmJRRTBpbzNqWGdqbEF6dXVBTENWQmFyNDNFeGNTamxRYnFPZFl3djlhZlh6R2JkQWY4dHN4X1BUMWPSAXRBVV95cUxQd1JQeVNVaHg5dEJPMkg4WTFMTmtQcVNweEhWVmZXTldaQjZrM09UVUpaRzZweGFGMmVKRG1yV2d1S1dXZjJBNHFsV014MlZlT0tZbjhkME1HQmx2VEQ5c1gtMmU3eTNBTlBhWFQwdlBfRFpCUw?oc=5",
+      "date": "2026-12-10"
      }
     ],
     "mentions": []
    },
-   "okDate": "2026-12-21",
-   "ms": 436
+   "okDate": "2026-12-22",
+   "ms": 383
   },
   "export": {
    "label": "① 관세청 화장품 수출(월별·국가별)",
    "status": "error",
-   "msg": "fetch failed (UND_ERR_CONNECT_TIMEOUT)",
+   "msg": "fetch failed (UND_ERR_SOCKET)",
    "data": {
     "unit": "USD",
     "latest": "202611",
@@ -900,18 +900,18 @@
     ]
    },
    "staleSince": "2026-12-19",
-   "ms": 10543
+   "ms": 10437
   },
   "tourism": {
    "label": "③ 관광공사 국적별 방한객",
    "status": "error",
-   "msg": "공공데이터 키 거부 — '한국관광공사_출입국관광통계서비스' 활용신청 확인: <?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><response><header><responseTime>2026-12-21T09:24:55.678+09:00</responseTime><resultCode>30</resultCode><r",
-   "ms": 11001
+   "msg": "공공데이터 키 거부 — '한국관광공사_출입국관광통계서비스' 활용신청 확인: <?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><response><header><responseTime>2026-12-22T11:41:23.785+09:00</responseTime><resultCode>30</resultCode><r",
+   "ms": 11424
   },
   "ingredients": {
    "label": "A 성분 레이더(PubMed·Wikipedia)",
    "status": "ok",
-   "msg": "",
+   "msg": "일부 실패 2건",
    "data": {
     "rows": [
      {
@@ -937,8 +937,8 @@
      },
      {
       "ko": "엑소좀",
-      "papers": 374,
-      "papersPrev": 383,
+      "papers": 375,
+      "papersPrev": 384,
       "papersYoy": -2.3,
       "views": [
        3733,
@@ -981,9 +981,9 @@
      },
      {
       "ko": "레티놀",
-      "papers": 95,
+      "papers": 94,
       "papersPrev": 99,
-      "papersYoy": -4,
+      "papersYoy": -5.1,
       "views": [
        15961,
        12369,
@@ -1069,9 +1069,9 @@
      },
      {
       "ko": "펩타이드",
-      "papers": 490,
-      "papersPrev": 516,
-      "papersYoy": -5,
+      "papers": 491,
+      "papersPrev": 519,
+      "papersYoy": -5.4,
       "views": [
        20878,
        31802,
@@ -1137,56 +1137,24 @@
       "ko": "글루타치온",
       "papers": 223,
       "papersPrev": 245,
-      "papersYoy": -9,
-      "views": [
-       17517,
-       17721,
-       17824,
-       16687,
-       13905,
-       13789,
-       11188,
-       12026,
-       10442,
-       12083,
-       11294,
-       10201
-      ],
-      "views3m": 33578,
-      "viewsMom": -0.2
+      "papersYoy": -9
      },
      {
       "ko": "스쿠알란",
       "papers": 13,
       "papersPrev": 16,
-      "papersYoy": -18.7,
-      "views": [
-       2866,
-       2702,
-       2389,
-       2424,
-       2286,
-       2374,
-       2106,
-       2374,
-       2207,
-       2371,
-       2417,
-       2350
-      ],
-      "views3m": 7138,
-      "viewsMom": 6.7
+      "papersYoy": -18.7
      }
     ]
    },
-   "okDate": "2026-12-21",
-   "ms": 15376
+   "okDate": "2026-12-22",
+   "ms": 13454
   },
   "supply": {
    "label": "F 제형·구성·패키징 등록 품목(식약처)",
    "status": "error",
-   "msg": "선세럼: fetch failed (UND_ERR_CONNECT_TIMEOUT) / 선스틱: fetch failed (UND_ERR_CONNECT_TIMEOUT)",
-   "ms": 286476
+   "msg": "선세럼: fetch failed (UND_ERR_SOCKET) / 선스틱: HTTP 400 { \"OpenAPI_ServiceResponse\": { \"cmmMsgHeader\": { \"errMsg\": \"NO_OPENAPI_SERVICE_ERROR\", \"returnAuthMsg\": \"해당 오픈API 서비스가 없거나 폐기됨\", \"returnReasonCode\": \"12\" } } } ",
+   "ms": 18375
   }
  }
 }
