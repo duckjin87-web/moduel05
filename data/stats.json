@@ -1,30 +1,30 @@
 {
- "updatedAt": "2026-12-23T01:24:38.712Z",
- "date": "2026-12-23",
+ "updatedAt": "2026-12-24T01:29:16.564Z",
+ "date": "2026-12-24",
  "sources": {
   "online": {
    "label": "② KOSIS 온라인쇼핑 화장품 거래액",
    "status": "nokey",
    "msg": "KOSIS_KEY 미등록 — kosis.kr/openapi 에서 무료 발급",
-   "ms": 7
+   "ms": 9
   },
   "overseas": {
    "label": "② KOSIS 역직구(해외직접판매) 화장품",
    "status": "nokey",
    "msg": "KOSIS_KEY 미등록 — kosis.kr/openapi 에서 무료 발급",
-   "ms": 8
+   "ms": 9
   },
   "retail": {
    "label": "② KOSIS 소매판매액지수 화장품",
    "status": "nokey",
    "msg": "KOSIS_KEY 미등록 — kosis.kr/openapi 에서 무료 발급",
-   "ms": 8
+   "ms": 9
   },
   "cpi": {
    "label": "④ 화장품 소비자물가지수",
    "status": "nokey",
    "msg": "KOSIS_KEY 또는 ECOS_KEY 필요",
-   "ms": 5
+   "ms": 7
   },
   "ingredientsKr": {
    "label": "A 성분 국내 검색(네이버)",
@@ -36,13 +36,13 @@
    "label": "C 화장품 특허 공개(KIPRIS)",
    "status": "nokey",
    "msg": "KIPRIS_KEY 미등록 — plus.kipris.or.kr 무료 회원 키",
-   "ms": 2
+   "ms": 3
   },
   "demographics": {
    "label": "D 소비층 연령·성별(쇼핑인사이트)",
    "status": "nokey",
    "msg": "NAVER_CLIENT_ID/SECRET 미등록",
-   "ms": 1
+   "ms": 2
   },
   "fx": {
    "label": "E 환율·수입물가(ECOS)",
@@ -91,14 +91,9 @@
       "date": "2026-12-21"
      },
      {
-      "title": "\"동국제약, 화장품 수출 물량 공급 부족할 정도로 호조…목표가↑\"-하나 - 한국경제",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1FY3RlRFh0YVdITVFvQ0YyN0ZIbTdFN2pyNGVXU3RCZVBSM3FxWV81cGN3b3hzSFU0RnpTVzVJRnNVSmt6Q0JoaGlhWGFiZkoxQjhqaHdYb0hsUQ?oc=5",
-      "date": "2026-12-10"
-     },
-     {
-      "title": "K-뷰티 11월 기준 화장품 수출 131.6억 달러, 전년보다 27% 증가 - https://www.medicalworldnews.co.kr/",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9SRTVrazdCcmpFWnR2WTdhdzc3UTZvZW14TnR2M2t6VzJIdlUtV2d4VzlQYjBQZ0FVU3FQUGg0c3lFQXd0UnpzSUR2T1VuUEkydXZBdjdjRWFOTXg0bFBMVVBJU2NVM3ZHeWRyMVp4Wk81M2s3TUR3UUx3?oc=5",
-      "date": "2026-12-15"
+      "title": "대구·경북 화장품 수출 5년 연속 증가세 - Tbc.co.kr",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNd2hQdzh5eWR6STR0NXktVFYwbF85ZmpSYTJNcHpuSGpfMndJYWFVVF95SDFFS1NtU05vSnJFSk9mcEt4dUYzMzVTczR2Ni1rR1E0bE5TREh1TGlNV182UldBUkE5SEtUZldkMm5wTklKWGhxMy1ENExHU2RySl9mWklncFY2UQ?oc=5",
+      "date": "2026-12-11"
      },
      {
       "title": "'화장품이 잘 팔리네' 대구·경북 화장품 수출 5년 연속 증가 - 대구MBC",
@@ -111,21 +106,26 @@
       "date": "2026-12-10"
      },
      {
-      "title": "화장품 넘어 건기식도 잘나가네…코스맥스엔비티, 美 수출 403%↑ - 이투데이",
-      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5TNE5BU2tRZzJBQ0ZBNjIyN3M2M2N3ZHBUOGt6ZlpvZzVVeXg0N3NOeGx5WnhFazQzdFkzY3BaSmpCTFdUTVNtOHkzUW1QQ0ZLYmdXaQ?oc=5",
-      "date": "2026-12-21"
+      "title": "\"동국제약, 화장품 수출 물량 공급 부족할 정도로 호조…목표가↑\"-하나 - 한국경제",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1FY3RlRFh0YVdITVFvQ0YyN0ZIbTdFN2pyNGVXU3RCZVBSM3FxWV81cGN3b3hzSFU0RnpTVzVJRnNVSmt6Q0JoaGlhWGFiZkoxQjhqaHdYb0hsUQ?oc=5",
+      "date": "2026-12-10"
+     },
+     {
+      "title": "보산진, 2027년 화장품 수출 190억달러 25%↑ 전망... 기초 152억달러로 80% 비중 - 코스인코리아닷컴",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBiU0swbERydXZJRzlPamxNZ1JDTkpEMXdaa0ZjZUhPTXZMRGM0UlREb1AtYTVzQ1NSclZhNjJ5elU0VWlRZHRUN1g5ZE5XVG5KZnZoMkZFQUlxWWV4eEpSa0ppZw?oc=5",
+      "date": "2026-12-10"
      }
     ],
     "mentions": []
    },
-   "okDate": "2026-12-23",
-   "ms": 776
+   "okDate": "2026-12-24",
+   "ms": 768
   },
   "tourism": {
    "label": "③ 관광공사 국적별 방한객",
    "status": "error",
-   "msg": "공공데이터 키 거부 — '한국관광공사_출입국관광통계서비스' 활용신청 확인: <?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><response><header><responseTime>2026-12-23T10:24:38.112+09:00</responseTime><resultCode>30</resultCode><r",
-   "ms": 11898
+   "msg": "공공데이터 키 거부 — '한국관광공사_출입국관광통계서비스' 활용신청 확인: <?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><response><header><responseTime>2026-12-24T10:29:27.682+09:00</responseTime><resultCode>30</resultCode><r",
+   "ms": 11744
   },
   "ingredients": {
    "label": "A 성분 레이더(PubMed·Wikipedia)",
@@ -136,8 +136,8 @@
      {
       "ko": "PDRN",
       "papers": 93,
-      "papersPrev": 68,
-      "papersYoy": 36.8,
+      "papersPrev": 69,
+      "papersYoy": 34.8,
       "views": [
        1276,
        1517,
@@ -156,9 +156,9 @@
      },
      {
       "ko": "엑소좀",
-      "papers": 375,
+      "papers": 374,
       "papersPrev": 386,
-      "papersYoy": -2.8,
+      "papersYoy": -3.1,
       "views": [
        3733,
        3655,
@@ -178,9 +178,9 @@
      },
      {
       "ko": "나이아신아마이드",
-      "papers": 76,
+      "papers": 77,
       "papersPrev": 66,
-      "papersYoy": 15.2,
+      "papersYoy": 16.7,
       "views": [
        11390,
        19620,
@@ -200,9 +200,9 @@
      },
      {
       "ko": "레티놀",
-      "papers": 94,
+      "papers": 93,
       "papersPrev": 99,
-      "papersYoy": -5.1,
+      "papersYoy": -6.1,
       "views": [
        15961,
        12369,
@@ -245,8 +245,8 @@
      {
       "ko": "병풀(시카)",
       "papers": 37,
-      "papersPrev": 37,
-      "papersYoy": 0,
+      "papersPrev": 38,
+      "papersYoy": -2.6,
       "views": [
        21650,
        14351,
@@ -289,8 +289,8 @@
      {
       "ko": "펩타이드",
       "papers": 493,
-      "papersPrev": 520,
-      "papersYoy": -5.2,
+      "papersPrev": 521,
+      "papersYoy": -5.4,
       "views": [
        20878,
        31802,
@@ -310,9 +310,9 @@
      },
      {
       "ko": "세라마이드",
-      "papers": 103,
-      "papersPrev": 90,
-      "papersYoy": 14.4,
+      "papers": 104,
+      "papersPrev": 91,
+      "papersYoy": 14.3,
       "views": [
        5569,
        5769,
@@ -354,26 +354,26 @@
      },
      {
       "ko": "글루타치온",
-      "papers": 225,
-      "papersPrev": 246,
-      "papersYoy": -8.5
+      "papers": 224,
+      "papersPrev": 247,
+      "papersYoy": -9.3
      },
      {
       "ko": "스쿠알란",
       "papers": 14,
-      "papersPrev": 16,
-      "papersYoy": -12.5
+      "papersPrev": 15,
+      "papersYoy": -6.7
      }
     ]
    },
-   "okDate": "2026-12-23",
-   "ms": 12626
+   "okDate": "2026-12-24",
+   "ms": 16807
   },
   "supply": {
    "label": "F 제형·구성·패키징 등록 품목(식약처)",
    "status": "error",
    "msg": "선세럼: fetch failed (UND_ERR_SOCKET) / 선스틱: HTTP 400 { \"OpenAPI_ServiceResponse\": { \"cmmMsgHeader\": { \"errMsg\": \"NO_OPENAPI_SERVICE_ERROR\", \"returnAuthMsg\": \"해당 오픈API 서비스가 없거나 폐기됨\", \"returnReasonCode\": \"12\" } } } ",
-   "ms": 19442
+   "ms": 17872
   },
   "export": {
    "label": "① 관세청 화장품 수출(월별·국가별)",
@@ -1152,8 +1152,8 @@
      }
     ]
    },
-   "okDate": "2026-12-23",
-   "ms": 28091
+   "okDate": "2026-12-24",
+   "ms": 23489
   }
  }
 }
